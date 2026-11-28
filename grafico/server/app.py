@@ -371,6 +371,10 @@ def llms():
 def google_verifica():   # verifica Google Search Console: il file così com'è, senza lingua né redirect
     return send_from_directory(os.path.dirname(HERE), "google28cbfe81b4fcee3d.html", mimetype="text/html")
 
+@app.get("/BingSiteAuth.xml")
+def bing_verifica():   # verifica Bing Webmaster Tools: il file così com'è, senza lingua né redirect
+    return send_from_directory(os.path.dirname(HERE), "BingSiteAuth.xml", mimetype="text/xml")
+
 # indirizzi che le persone provano a mano: niente 404
 @app.get("/terms")
 @app.get("/terms/")
