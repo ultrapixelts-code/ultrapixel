@@ -13,8 +13,9 @@
   var EV={quote:'quote_request',specialist:'quote_request',samples:'sample_request',partner:'partner_request'};
   function conversion(data,hasFile){
     if(!window.upTag)return;var t=data.request_type||'quote';
+    var em=data.email||(/@/.test(data.contact||'')?data.contact:'');
     (window.dataLayer=window.dataLayer||[]).push({event:EV[t]||'quote_request',form_topic:t,sector:data.sector_name||'',country:data.country||'',
-      page_language:document.documentElement.lang,has_file:hasFile,user_data:{email:String(data.email||'').trim().toLowerCase()}});
+      page_language:document.documentElement.lang,has_file:hasFile,user_data:{email:String(em).trim().toLowerCase()}});
   }
   var forms=d.querySelectorAll('form[data-form]');
   if(!forms.length){put('up_prev',location.pathname);return}
@@ -26,10 +27,15 @@
     var t=q.get('topic'),sel=f.querySelector('[name=request_type]');if(t&&sel&&sel.querySelector('option[value="'+t+'"]'))sel.value=t;
     var qm=q.get('msg'),ta=f.querySelector('[name=message]');if(qm&&ta)ta.value=qm;
     var sq=q.get('sector'),sc=f.querySelector('[name=sector]');if(sq&&sc)[].forEach.call(sc.options,function(o){if(o.text===sq||o.value===sq)sc.value=o.value});
-    var started=false;f.addEventListener('input',function(){if(!started){started=true;window.upTrack&&upTrack('form_start',{form:location.pathname})}});
+    var started=false;f.addEventListener('input',function(){if(!started){started=true;window.upTrack&&upTrack('form_start',{form:f.dataset.track||location.pathname})}});
     var msg=f.querySelector('.form-msg'),say=function(k){msg.textContent=f.dataset[k];msg.hidden=false},btn=f.querySelector('[type=submit]'),busy=false;
+    /* short request box: one field for email or phone, and the button says what will happen */
+    var cin=f.querySelector('[name=contact]'),okc=function(v){v=v.trim();return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)||(/^[+\d\s().\/-]+$/.test(v)&&v.replace(/\D/g,'').length>=6)};
+    var label=function(){var r=f.querySelector('[name=request_type][data-btn]:checked');if(r&&btn)btn.textContent=r.dataset.btn+' \u2197'};
+    if(cin)cin.addEventListener('input',function(){cin.setCustomValidity('')});
+    [].forEach.call(f.querySelectorAll('[name=request_type][data-btn]'),function(r){r.addEventListener('change',label)});label();
     f.addEventListener('submit',function(e){
-      e.preventDefault();if(busy||!f.reportValidity())return;
+      e.preventDefault();if(cin)cin.setCustomValidity(okc(cin.value)?'':(f.dataset.bad||'!'));if(busy||!f.reportValidity())return;
       set('timestamp',new Date().toISOString());set('gclid',gc());
       var data={};new FormData(f).forEach(function(v,k){if(typeof v==='string')data[k]=v});
       if(f.dataset.endpoint){
@@ -41,8 +47,8 @@
         fetch(f.dataset.endpoint,{method:'POST',headers:{Accept:'application/json'},body:fd})
           .then(function(r){if(r.status===413)throw 413;if(!r.ok)throw 0;return r.json().catch(function(){return{}})})
           .then(function(j){
-            var sc=f.querySelector('[name=sector]'),so=sc&&sc.options[sc.selectedIndex];data.sector_name=so?(so.getAttribute('data-en')||so.text):'';
-            f.reset();f.classList.add('sent');say('sent');window.upTrack&&upTrack('form_success',{request_type:data.request_type,sector:data.sector,file:!!fl});
+            var sc=f.querySelector('[name=sector]'),so=sc&&sc.options?sc.options[sc.selectedIndex]:null;data.sector_name=so?(so.getAttribute('data-en')||so.text):(sc?sc.value:'');
+            f.reset();label();f.classList.add('sent');say('sent');window.upTrack&&upTrack('form_success',{request_type:data.request_type,sector:data.sector,file:!!fl});
             if(j&&j.ok&&j.accepted!==false&&!data.website)conversion(data,!!fl);
           })
           .catch(function(x){say(x===413?'big':'error');window.upTrack&&upTrack('form_error',{request_type:data.request_type})})

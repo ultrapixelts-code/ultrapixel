@@ -509,3 +509,16 @@ main>section.sec,main>.ms,footer.ftr2{content-visibility:auto;contain-intrinsic-
 .ckb-btn:hover,.ckb-btn:focus-visible{background:var(--white);color:var(--ink)}
 .ckb-btn.ckb-l{flex:0 0 100%;background:none;border-color:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:4px;padding:8px 0 2px}
 body.ck-open .lhint{display:none}
+/* short request box (wine page) and optional-field marker */
+.form .opt{font-size:10px;letter-spacing:.1em;color:var(--gra);opacity:.8}
+.qbox fieldset{border:0;margin:0;padding:0;min-width:0}
+.qbox legend{font:400 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gra);margin-bottom:12px}
+.qbox .chips{display:flex;flex-wrap:wrap;gap:10px}
+.qbox .chip{display:block;cursor:pointer;font:inherit;text-transform:none;letter-spacing:0}
+.qbox .chip input{position:absolute;opacity:0;width:1px;height:1px}
+.qbox .chip span{display:inline-block;padding:11px 18px;border:1px solid var(--hair);border-radius:999px;font:400 15px var(--body);color:var(--ink);transition:border-color .2s,background .2s}
+.qbox .chip input:checked+span{border-color:var(--ink);background:var(--ink);color:var(--cer)}
+.qbox .chip input:focus-visible+span{outline:2px solid #6F5BE8;outline-offset:2px}
+.qbox .alt{margin:0;text-transform:none;letter-spacing:.02em;font-size:13px}
+.qbox .alt a{color:var(--ink)}
+.quick .lead{max-width:34ch}

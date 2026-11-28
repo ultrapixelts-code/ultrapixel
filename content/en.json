@@ -136,7 +136,8 @@
     "hqRole": "Headquarters and production",
     "countryIT": "Italy",
     "countryFR": "France",
-    "studioNav": "Design your label"
+    "studioNav": "Design your label",
+    "optional": "optional"
   },
   "form": {
     "name": "Name",
@@ -3426,5 +3427,20 @@
     "analyticsP": "Google Analytics: how many people visit, which pages they read and where they come from.",
     "marketing": "Marketing",
     "marketingP": "Google Ads: measures which ads lead to a request and lets Google show our ads to people who have visited this site."
+  },
+  "quick": {
+    "eyebrow": "Free sample kit",
+    "need": "What do you need?",
+    "samples": "Free samples kit",
+    "quote": "A price for my label",
+    "specialist": "Call me back",
+    "contact": "Email or phone",
+    "contactBad": "Enter an email address or a phone number.",
+    "company": "Winery or company",
+    "btnSamples": "Send me the samples",
+    "btnQuote": "Ask for a price",
+    "btnSpecialist": "Call me back",
+    "alt": "Prefer to talk?",
+    "sent": "Thank you. We will get back to you shortly."
   }
 }

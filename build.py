@@ -516,14 +516,34 @@ def frame(C, code, caption, image="", note=""):
     return f'<figure class="frame"><b>{e(code)}</b><span>{e(caption)}</span><span class="mi dim">{e(C["wine"]["slot"])}</span></figure>'
 
 
+def quick_ml(C, P, sector, h2, p):
+    """Three-field request box: email or phone, what they need, company. Sent to the same endpoint as the forms, marked short=1."""
+    q, s, ui = C["quick"], C["site"], C["ui"]
+    if not (FORM_ENDPOINT or s["formEndpoint"]):
+        return ""
+    radios = "".join(f'<label class="chip"><input type="radio" name="request_type" value="{k}" data-btn="{e(q[b])}"{" checked" if k == "samples" else ""}><span>{e(q[k])}</span></label>'
+                     for k, b in (("samples", "btnSamples"), ("quote", "btnQuote"), ("specialist", "btnSpecialist")))
+    reach = f'<a href="{e(wa_url(C))}" target="_blank" rel="noopener">WhatsApp</a> · ' if s.get("whatsapp") else ""
+    reach += f'<a href="tel:{e(s["phone"].replace(" ", ""))}">{e(s["phone"])}</a>' if s.get("phone") else ""
+    form = (f'<form class="form qbox" data-form data-here data-track="quick-{sector}" {form_data(C, q["sent"])} data-bad="{e(q["contactBad"])}">'
+            f'<fieldset class="full need"><legend>{e(q["need"])}</legend><div class="chips">{radios}</div></fieldset>'
+            f'<label>{e(q["contact"])}<input name="contact" autocomplete="email" required></label><label>{e(q["company"])}<input name="company" autocomplete="organization" required></label>'
+            f'<input type="hidden" name="sector" value="{e(sector)}"><input type="hidden" name="short" value="1">{HIDDEN()}'
+            f'<div class="full"><button class="cta pill" type="submit">{e(q["btnSamples"])} ↗</button></div><p class="form-msg mi" hidden></p>'
+            f'<p class="full mi alt">{e(q["alt"])} {reach}</p></form>')
+    return (f'<section class="sec w quick" id="request"><div class="split"><div class="a"><span class="mi">{e(q["eyebrow"])}</span>'
+            f'<h2 class="h2 rv" style="margin:18px 0 22px">{e(h2)}</h2><p class="lead">{e(p)}</p></div><div class="b">{form}</div></div></section><hr class="spl">')
+
+
 def wine_ml(C, P, x):
     w, ui = C["wine"], C["ui"]; he = w["hero"]
     sq = x["title"].replace("&", "%26").replace(" ", "+")
     fl = (f'<div class="wphoto" data-light><img src="/assets/{e(he["image"])}" alt="Wine and spirits bottles with textured, foiled labels" width="1800" height="1200" data-par></div>' if he.get("image")
           else '<div class="float" id="float"><div class="tilt"><img src="/assets/final.webp" alt="UltraPixel wine label" width="1500" height="1000"><div class="gl"></div></div></div>')
+    quick = quick_ml(C, P, "wine", he["cta1"], w["kit"]["p"])
     hero = (f'<section class="whero{" ph" if he.get("image") else ""}">{fl}'
             f'<div class="say"><span class="mi">{e(he["sector"])}</span><h1><span class="xl">{e(he["xl"])}</span> <span class="sub">{e(he["subh"])}</span></h1><p class="lead">{e(he["lead"])}</p>'
-            f'<div class="ctas"><a class="cta pill" href="{P}samples/?sector={sq}">{e(he["cta1"])} ↗</a><a class="cta pill ghost" href="{P}contact/?topic=quote&sector={sq}">{e(he["cta2"])} ↗</a></div></div>'
+            f'<div class="ctas"><a class="cta pill" href="{"#request" if quick else f"{P}samples/?sector={sq}"}">{e(he["cta1"])} ↗</a><a class="cta pill ghost" href="{P}contact/?topic=quote&sector={sq}">{e(he["cta2"])} ↗</a></div></div>'
             f'<div class="meta"><span class="mi">{e(he["system"])}</span><span class="mi dim">{e(ui["conceptLabel"])}</span></div></section>')
     who = "".join(f'<div><h3 class="rv">{e(a)}</h3><p>{e(b)}</p></div>' for a, b in w["for"]["items"])
     scenes = ""
@@ -537,7 +557,7 @@ def wine_ml(C, P, x):
         else:
             scenes += f'<section class="ms {it["fx"]}" data-light>{codes}<img class="bgi" src="/assets/{e(real or it["macro"])}" alt="{e(it["title"])}" loading="lazy">{ov}</section>'
     m, r, pr, g, fq = w["materials"], w["runs"], w["process"], w["gallery"], w["faq"]
-    body = (hero + '<hr class="spl">'
+    body = (hero + '<hr class="spl">' + quick +
             f'<section class="sec w">{top(w["for"]["eyebrow"], w["for"]["h2"])}<div class="trio">{who}</div></section><hr class="spl">'
             f'<section class="sec">{top(w["finish"]["eyebrow"], w["finish"]["h2"])}</section>{scenes}'
             f'<section class="sec"><div class="split"><div class="a"><span class="mi">{e(m["eyebrow"])}</span><h2 class="h2 rv" style="margin:18px 0 22px">{e(m["h2"])}</h2><p class="lead">{e(m["p"])}</p>'
@@ -546,7 +566,7 @@ def wine_ml(C, P, x):
             f'<div class="b">{frame(C, r["shot"], r["h2"], r.get("image", ""), r.get("note", ""))}</div></div></section><hr class="spl">'
             f'<section class="sec">{top(pr["eyebrow"], pr["h2"])}<ol class="steps">{"".join(f"<li><h3>{e(a)}</h3><p>{e(b)}</p></li>" for a, b in pr["steps"])}</ol></section><hr class="spl">'
             f'<section class="sec w">{top(g["eyebrow"], g["h2"])}<div class="hang">{"".join(frame(C, *s) for s in g["shots"])}</div></section><hr class="spl">'
-            f'<section class="sec callx"><h2 class="mega rv">{e(w["kit"]["h2"])}</h2><p class="lead">{e(w["kit"]["p"])}</p><div><a class="cta pill" href="{P}samples/?sector={sq}">{e(w["kit"]["cta"])} ↗</a></div></section><hr class="spl">'
+            f'<section class="sec callx"><h2 class="mega rv">{e(w["kit"]["h2"])}</h2><p class="lead">{e(w["kit"]["p"])}</p><div><a class="cta pill" href="{"#request" if quick else f"{P}samples/?sector={sq}"}">{e(w["kit"]["cta"])} ↗</a></div></section><hr class="spl">'
             f'<section class="sec w">{top(fq["eyebrow"], fq["h2"])}<div class="faq">{"".join(f"<details><summary>{e(a)}</summary><p>{e(b)}</p></details>" for a, b in fq["items"])}</div></section>'
             + talk_ml(C, P))
     ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in fq["items"]]}, ensure_ascii=False)
@@ -680,11 +700,12 @@ def form_ml(C, P, key, topic):
     secs = "".join(f"<option value=\"{x['key']}\" data-en=\"{e(en.get(x['key'], x['title']))}\">{e(x['title'])}</option>" for x in C["sectors"]) + f"<option value=\"other\" data-en=\"Other\">{e(ui['other'])}</option>"
     hidden = HIDDEN()
     upload = (f'<label class="full">{e(f["file"])}<input id="f-file" name="file" type="file" accept="{FILE_ACCEPT}"><small class="mi dim">{e(f["fileHint"])}</small></label>' if (FORM_ENDPOINT or s["formEndpoint"]) else "")
+    opt = f' <small class="opt">({e(ui["optional"])})</small>'
     form = (f'<form class="form" data-form {form_data(C)}>'
-            f'<label>{e(f["name"])}<input id="f-name" name="name" autocomplete="name" required></label><label>{e(f["company"])}<input id="f-company" name="company" autocomplete="organization" required></label>'
-            f'<label>{e(f["country"])}<input id="f-country" name="country" autocomplete="country-name" required></label><label>{e(f["email"])}<input id="f-email" name="email" type="email" autocomplete="email" required></label>'
-            f'<label>{e(f["sector"])}<select id="f-sector" name="sector">{secs}</select></label><label>{e(f["topic"])}<select id="f-topic" name="request_type">{opts}</select></label>'
-            f'<label class="full">{e(f["message"])}<textarea id="f-message" name="message" required></textarea></label>{upload}{hidden}'
+            f'<label>{e(f["email"])}<input id="f-email" name="email" type="email" autocomplete="email" required></label><label>{e(f["company"])}<input id="f-company" name="company" autocomplete="organization" required></label>'
+            f'<label>{e(f["topic"])}<select id="f-topic" name="request_type">{opts}</select></label><label>{e(f["sector"])}<select id="f-sector" name="sector">{secs}</select></label>'
+            f'<label class="full">{e(f["message"])}{opt}<textarea id="f-message" name="message"></textarea></label>'
+            f'<label>{e(f["name"])}{opt}<input id="f-name" name="name" autocomplete="name"></label><label>{e(f["country"])}{opt}<input id="f-country" name="country" autocomplete="country-name"></label>{upload}{hidden}'
             f'<div class="full"><button class="cta pill" type="submit">{e(ui["send"])} ↗</button></div><p class="form-msg mi" hidden></p></form>')
     cards = "".join(f'<div class="office"><span class="mi">{e(r)}</span><strong>{e(n)}</strong><address>{"<br>".join(e(l) for l in ls)}</address></div>' for r, n, ls in office_cards(C))
     direct = (f'<div class="direct"><div class="offices">{cards}</div>'

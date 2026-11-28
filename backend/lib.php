@@ -119,7 +119,7 @@ function notify(array $r, int $id, array $file = ['', '', 0, '']): bool {
     $lines[] = ''; $lines[] = 'file: ' . $fname . " ($mb) — " . ($fprob !== '' ? "NOT RECEIVED: $fprob. Ask the customer to send it by email." : ($attach ? 'attached' : 'too large for email, saved on the server: backend/data/files/' . basename(dirname($path)) . '/' . basename($path)));
   }
   $lines[] = ''; $lines[] = $id ? "Lead #$id" : 'Lead not saved in the database (email only)';
-  $subject = '=?UTF-8?B?' . base64_encode($nl('[Website] ' . ($r['request_type'] ?: 'request') . ' — ' . $r['company'] . ' (' . $r['country'] . ')')) . '?=';
+  $subject = '=?UTF-8?B?' . base64_encode($nl('[Website] ' . ($r['request_type'] ?: 'request') . ' — ' . $r['company'] . ($r['country'] !== '' ? ' (' . $r['country'] . ')' : ''))) . '?=';
   $text = implode("\r\n", $lines);
   $headers = ['From: ' . $nl($c['mail_from']), 'MIME-Version: 1.0'];
   if (filter_var($r['email'], FILTER_VALIDATE_EMAIL)) $headers[] = 'Reply-To: ' . $r['email'];

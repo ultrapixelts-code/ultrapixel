@@ -9,7 +9,17 @@ if (!empty($d['website'])) { echo '{"ok":true,"accepted":false}'; exit; }   // h
 try { if (limited('lead', 5, 600)) { http_response_code(429); exit('{"error":"rate"}'); } } catch (Throwable $e) { error_log('UltraPixel rate limit: ' . $e->getMessage()); }
 $r = [];
 foreach (LEAD_FIELDS as $f) $r[$f] = clip($d[$f] ?? '', $f === 'message' ? 5000 : ($f === 'referrer' ? 1000 : 300));
-if ($r['name'] === '' || $r['company'] === '' || $r['message'] === '' || !filter_var($r['email'], FILTER_VALIDATE_EMAIL)) { http_response_code(400); exit('{"error":"fields"}'); }
+// Required: company and a valid email. Name, country and message are optional.
+// Short box (short=1, e.g. the wine page): one "contact" field that is an email or a phone number; the phone goes in the message.
+$short = ($d['short'] ?? '') === '1';
+if ($short) {
+  $c = clip($d['contact'] ?? '', 120);
+  if (filter_var($c, FILTER_VALIDATE_EMAIL)) $r['email'] = $c;
+  elseif (preg_match('/^[+\d\s().\/-]+$/', $c) && strlen(preg_replace('/\D/', '', $c)) >= 6) $r['message'] = 'Phone / WhatsApp: ' . $c . ($r['message'] !== '' ? "\n\n" . $r['message'] : '');
+  else { http_response_code(400); exit('{"error":"fields"}'); }
+  $r['message'] = trim($r['message'] . "\n\nShort request box on " . ($r['source_page'] ?: 'the site') . '.');
+}
+if ($r['company'] === '' || ($r['email'] === '' && !$short) || ($r['email'] !== '' && !filter_var($r['email'], FILTER_VALIDATE_EMAIL))) { http_response_code(400); exit('{"error":"fields"}'); }
 $host = parse_url($r['referrer'], PHP_URL_HOST) ?: '';
 $r['source'] = classify($r['utm_source'], $host);
 $file = save_upload();
