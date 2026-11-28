@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500..700;1,6..96,400..700&family=Cinzel:wght@500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script>(function(){try{var c=navigator.connection||{},lento=c.saveData||/(^|-)2g|3g/.test(c.effectiveType||''),visto=+localStorage.getItem('up_intro')>Date.now()-30*864e5;if(!lento&&!visto){document.documentElement.classList.add('pre');setTimeout(function(){document.documentElement.classList.remove('pre')},1800)}}catch(e){}})()</script>
+<script>(function(){try{var c=navigator.connection||{},lento=c.saveData||/(^|-)2g|3g/.test(c.effectiveType||''),visto=+localStorage.getItem('up_intro')>Date.now()-30*864e5,campagna=/[?&](gclid|gbraid|wbraid|utm_source|utm_medium|intro)=/.test(location.search);if(!lento&&!visto&&!campagna){document.documentElement.classList.add('pre');setTimeout(function(){document.documentElement.classList.remove('pre')},1800)}}catch(e){}})()</script>
 <style>
 html.pre,html.pre body{background:#F3EFE6}html.pre body>*{visibility:hidden}
 :root{--cer:#F4F4F0;--sheet2:#EAEAE5;--white:#fff;--ink:#101214;--gra:#34383B;--tg:#A7ADB0;--tgt:#686D71;--tgl:#858A8E;--hair:rgba(167,173,176,.5);
@@ -46,6 +46,7 @@ header{position:sticky;top:0;z-index:8;display:flex;align-items:center;gap:22px;
 .brand .tag small{font:400 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--tgt)}
 .back{text-decoration:none;color:var(--tgt);white-space:nowrap}.back:hover{color:var(--ink)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .sub{margin:14px 0 0;font-size:15px;line-height:1.5;color:var(--tgt);max-width:600px}
+.free{margin:12px 0 0;display:flex;gap:10px;align-items:baseline;font:500 14.5px/1.45 var(--body);color:var(--ink);max-width:600px}.free .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--spec);transform:translateY(-1px)}
 .lgs{display:flex;gap:14px;margin-left:auto}.lgs a{font:400 11px var(--mono);letter-spacing:.14em;color:var(--tgt);text-decoration:none;padding-bottom:4px}.lgs a[aria-current]{color:var(--ink);box-shadow:inset 0 -1px 0 var(--ink)}
 .live{display:flex;align-items:center;gap:8px}
 .newc{margin-left:auto;border:1px solid var(--hair);background:none;border-radius:999px;padding:7px 12px;font:400 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--tgt);cursor:pointer;display:none}.newc:hover{border-color:var(--ink);color:var(--ink)}body.chat .newc{display:block}body.chat .newc+.lgs{margin-left:0}
@@ -231,6 +232,7 @@ dialog::backdrop{background:rgba(16,18,20,.6);backdrop-filter:blur(3px)}
       <h1>{{H1}}</h1>
       <p class="lead">{{ANSWER}}</p>
       <p class="sub">{{SUB}}</p>
+      <p class="free"><span class="dot" aria-hidden="true"></span>{{FREE}}</p>
       <div class="chips" id="chips"></div>
       <div class="notes" id="notes"></div>
     </div>
@@ -257,7 +259,7 @@ dialog::backdrop{background:rgba(16,18,20,.6);backdrop-filter:blur(3px)}
     <label><span data-t="fName"></span><input name="name" autocomplete="name" required></label>
     <label><span data-t="fCompany"></span><input name="company" autocomplete="organization" required></label>
     <label><span data-t="fEmail"></span><input name="email" type="email" autocomplete="email" required></label>
-    <label><span data-t="fCountry"></span><input name="country" autocomplete="country-name" required></label>
+    <label><span data-t="fCountry"></span><input name="country" autocomplete="country-name"></label>
     <label><span data-t="fQty"></span><input name="qty" type="number" min="1" inputmode="numeric" required></label>
     <label><span data-t="fPhone"></span><input name="phone" type="tel" autocomplete="tel"></label>
     <label class="full"><span data-t="fNotes"></span><textarea name="notes"></textarea></label>
@@ -276,7 +278,7 @@ var L={it:{
  onBottle:'Sul contenitore',flat:'Etichetta',pick:'Scelgo questa',change:'Modifica',changeTxt:'Nella proposta «{n}» vorrei ',
  note:'Proposte indicative create con l’intelligenza artificiale: prima della stampa ricevi da UltraPixel la bozza definitiva da approvare, con il prezzo.',
  pickEyebrow:'Ultimo passo',pickNote:'Ti mandiamo prezzo e bozza di stampa definitiva. Il file di questa proposta arriva al nostro grafico insieme alla conversazione.',
- fName:'Nome e cognome',fCompany:'Azienda',fEmail:'Email',fCountry:'Paese',fQty:'Quantità di etichette',fPhone:'Telefono (facoltativo)',fNotes:'Note (facoltativo)',fSend:'Invia a UltraPixel',
+ fName:'Nome e cognome',fCompany:'Azienda',fEmail:'Email',fCountry:'Paese (facoltativo)',fQty:'Quantità di etichette',fPhone:'Telefono (facoltativo)',fNotes:'Note (facoltativo)',fSend:'Invia a UltraPixel',
  sending:'Invio in corso…',sent:'Ricevuto! Ti rispondiamo entro un giorno lavorativo con prezzo e bozza.',sentChat:'Hai inviato «{n}» a UltraPixel. Ti scriviamo entro un giorno lavorativo.',fail:'Invio non riuscito. Riprova o scrivici a info@ultrapixel.it.',
  privacy:'I testi e le immagini che invii servono solo a preparare le proposte e sono elaborati da un servizio di intelligenza artificiale.',err:'Qualcosa non ha funzionato. Riprova tra poco.'
 },en:{
@@ -289,7 +291,7 @@ var L={it:{
  onBottle:'On the container',flat:'Label',pick:'I choose this',change:'Change',changeTxt:'In «{n}» I would like ',
  note:'Indicative proposals made with artificial intelligence: before printing, UltraPixel sends you the final proof to approve, with the price.',
  pickEyebrow:'Last step',pickNote:'We send you the price and the final print proof. The file of this proposal reaches our designer together with the conversation.',
- fName:'Name',fCompany:'Company',fEmail:'Email',fCountry:'Country',fQty:'Number of labels',fPhone:'Phone (optional)',fNotes:'Notes (optional)',fSend:'Send to UltraPixel',
+ fName:'Name',fCompany:'Company',fEmail:'Email',fCountry:'Country (optional)',fQty:'Number of labels',fPhone:'Phone (optional)',fNotes:'Notes (optional)',fSend:'Send to UltraPixel',
  sending:'Sending…',sent:'Received! We reply within one working day with price and proof.',sentChat:'You sent «{n}» to UltraPixel. We will write to you within one working day.',fail:'Sending failed. Try again or write to info@ultrapixel.it.',
  privacy:'The texts and images you send are used only to prepare the proposals and are processed by an artificial intelligence service.',err:'Something went wrong. Please try again shortly.'
 },fr:{
@@ -302,7 +304,7 @@ var L={it:{
  onBottle:'Sur le contenant',flat:'Étiquette',pick:'Je choisis celle-ci',change:'Modifier',changeTxt:'Dans « {n} » je voudrais ',
  note:'Propositions indicatives créées avec l’intelligence artificielle : avant l’impression, UltraPixel vous envoie le BAT définitif à valider, avec le prix.',
  pickEyebrow:'Dernière étape',pickNote:'Nous vous envoyons le prix et le BAT définitif. Le fichier de cette proposition arrive à notre graphiste avec la conversation.',
- fName:'Nom et prénom',fCompany:'Société',fEmail:'E-mail',fCountry:'Pays',fQty:'Nombre d’étiquettes',fPhone:'Téléphone (facultatif)',fNotes:'Notes (facultatif)',fSend:'Envoyer à UltraPixel',
+ fName:'Nom et prénom',fCompany:'Société',fEmail:'E-mail',fCountry:'Pays (facultatif)',fQty:'Nombre d’étiquettes',fPhone:'Téléphone (facultatif)',fNotes:'Notes (facultatif)',fSend:'Envoyer à UltraPixel',
  sending:'Envoi en cours…',sent:'Bien reçu ! Nous vous répondons sous un jour ouvré avec le prix et le BAT.',sentChat:'Vous avez envoyé « {n} » à UltraPixel. Nous vous écrivons sous un jour ouvré.',fail:'L’envoi a échoué. Réessayez ou écrivez-nous à info@ultrapixel.it.',
  privacy:'Les textes et images que vous envoyez servent uniquement à préparer les propositions et sont traités par un service d’intelligence artificielle.',err:'Un problème est survenu. Réessayez dans un instant.'
 },de:{
@@ -315,7 +317,7 @@ var L={it:{
  onBottle:'Auf dem Behälter',flat:'Etikett',pick:'Diesen wähle ich',change:'Ändern',changeTxt:'Bei „{n}“ hätte ich gern ',
  note:'Unverbindliche, mit künstlicher Intelligenz erstellte Vorschläge: Vor dem Druck erhalten Sie von UltraPixel den endgültigen Druckproof zur Freigabe, mit Preis.',
  pickEyebrow:'Letzter Schritt',pickNote:'Wir senden Ihnen Preis und endgültigen Druckproof. Die Datei dieses Vorschlags geht zusammen mit dem Gespräch an unseren Grafiker.',
- fName:'Vor- und Nachname',fCompany:'Firma',fEmail:'E-Mail',fCountry:'Land',fQty:'Anzahl Etiketten',fPhone:'Telefon (optional)',fNotes:'Anmerkungen (optional)',fSend:'An UltraPixel senden',
+ fName:'Vor- und Nachname',fCompany:'Firma',fEmail:'E-Mail',fCountry:'Land (optional)',fQty:'Anzahl Etiketten',fPhone:'Telefon (optional)',fNotes:'Anmerkungen (optional)',fSend:'An UltraPixel senden',
  sending:'Wird gesendet…',sent:'Erhalten! Wir antworten innerhalb eines Werktags mit Preis und Proof.',sentChat:'Sie haben „{n}“ an UltraPixel gesendet. Wir melden uns innerhalb eines Werktags.',fail:'Senden fehlgeschlagen. Bitte erneut versuchen oder an info@ultrapixel.it schreiben.',
  privacy:'Die Texte und Bilder, die Sie senden, dienen nur zur Vorbereitung der Vorschläge und werden von einem KI-Dienst verarbeitet.',err:'Etwas ist schiefgelaufen. Bitte gleich noch einmal versuchen.'
 }};
@@ -348,6 +350,10 @@ $('#in').placeholder=T.ph;setTimeout(grow,0);
 T.rail.forEach(function(r,i){var s=document.createElement('span');s.textContent=('0'+(i+1)).slice(-2)+' '+r;$('#rail').appendChild(s)});
 function rail(k){[].forEach.call($('#rail').children,function(s,i){s.className=k<0?'':i<k?'done':i===k?'on':''})}
 var sid='',busy=false,files=[],log=$('#log'),cur=null,hist=[],shown={},lastP=[],logoImg=null,tl=[],KEY='up_conv';
+/* passi del percorso (contati sul server senza cookie): un id casuale per visita, "studio aperto" con la provenienza */
+var VISIT=(function(){var v='';try{v=sessionStorage.getItem('up_v')||''}catch(e){}if(!/^[0-9a-f]{16,32}$/.test(v)){v='';for(var i=0;i<24;i++)v+=(Math.random()*16|0).toString(16);
+  try{sessionStorage.setItem('up_v',v)}catch(e){}var q=location.search,rh='';try{rh=document.referrer?new URL(document.referrer).hostname:''}catch(e){}if(rh===location.hostname)rh='';
+  fetch('/api/ev',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({e:'aperto',v:v,lang:LG,attr:{utm_source:new URLSearchParams(q).get('utm_source')||'',ref_host:rh,ads:/[?&](gclid|gbraid|wbraid)=/.test(q)}})}).catch(function(){})}return v})();
 function persist(){try{localStorage.setItem(KEY,JSON.stringify({sid:sid,tl:tl.slice(-40),hist:hist.slice(-40),lastP:lastP,t:Date.now(),prod:typeof prod==='string'?prod:'other'}))}catch(e){}}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 T.chips.forEach(function(c,i){var b=el('button','chip');b.type='button';b.appendChild(el('span','n',('0'+(i+1)).slice(-2)));b.appendChild(el('span',null,c));b.appendChild(el('span','a','↗'));
@@ -490,7 +496,7 @@ $('#f').addEventListener('submit',function(e){e.preventDefault();if(busy)return;
   busy=true;$('#go').disabled=true;$('#f').classList.add('busy');$('#hero').style.display='none';document.body.classList.add('chat');
   tl.push({k:'u',t:text});var m=bubble('me',T.you,text);if(files.length){var th=el('div','thumbs');files.forEach(function(f){var i=el('img');i.src=f.url;i.alt='';th.appendChild(i)});m.querySelector('.tx').appendChild(th)}log.appendChild(m);
   var cs=consolle();log.appendChild(cs.el);cs.start();scroll();
-  var body={sid:sid,lang:LG,text:text,images:files.map(function(f){return{type:f.type,data:f.data,logo:f.logo,ratio:f.ratio}})};if(window.UP&&UP.extra)for(var xk in UP.extra)body[xk]=UP.extra[xk];
+  var sent=files.slice(),body={sid:sid,v:VISIT,lang:LG,text:text,images:files.map(function(f){return{type:f.type,data:f.data,logo:f.logo,ratio:f.ratio}})};if(window.UP&&UP.extra)for(var xk in UP.extra)body[xk]=UP.extra[xk];
   files.forEach(function(f){if(f.logo)logoImg={type:f.type,data:f.data,ratio:f.ratio}});
   $('#in').value='';grow();files=[];drawAtt();
   var call=function(b){return fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(j){return{ok:r.ok,status:r.status,j:j}})})};
@@ -499,6 +505,7 @@ $('#f').addEventListener('submit',function(e){e.preventDefault();if(busy)return;
   .then(function(x){var j=x.j;if(j.sid)sid=j.sid;cs.stop();if(window.UP&&UP.after)setTimeout(function(){UP.after(x)},0);
     if(j.rimappa)Object.keys(j.rimappa).forEach(function(o){if(shown[o]){shown[o].id=j.rimappa[o];shown[j.rimappa[o]]=shown[o]}lastP.forEach(function(q){if(q.id===o)q.id=j.rimappa[o]});tl.forEach(function(e){(e.l||[]).forEach(function(q){if(q.id===o)q.id=j.rimappa[o]})})});
     if(x.ok){hist.push({r:'u',t:text});if(j.reply)hist.push({r:'a',t:j.reply})}
+    if(x.status===401){m.remove();tl.pop();$('#in').value=text;grow();files=sent;drawAtt();log.appendChild(bubble('ai',T.ai,j.msg||T.err));rail(-1);return}   /* email richiesta: il messaggio torna nella casella e parte dopo l'accesso */
     if(!x.ok){log.appendChild(bubble(x.status===402?'ai':'ai err',T.ai,j.msg||T.err));rail(-1);return}
     if(j.reply){tl.push({k:'a',t:j.reply});var am=bubble('ai',T.ai);am.querySelector('.tx').innerHTML=j.reply.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');log.appendChild(am)}
     if(j.proposte&&j.proposte.length){tl.push({k:'c',l:j.proposte.map(function(q){return{id:q.id,nome:q.nome,concetto:q.concetto,p:q.p}})});cards(j.proposte);rail(T.rail.length-1);generated(j)}else rail(-1)})
@@ -507,7 +514,7 @@ $('#f').addEventListener('submit',function(e){e.preventDefault();if(busy)return;
 [].forEach.call(document.querySelectorAll('[data-close]'),function(b){b.onclick=function(){b.closest('dialog').close()}});
 [].forEach.call(document.querySelectorAll('dialog'),function(d){d.addEventListener('click',function(e){if(e.target===d)d.close()})});
 $('#pf').addEventListener('submit',function(e){e.preventDefault();if(!cur)return;var f=e.target,btn=$('#pgo'),msg=$('#pmsg');btn.disabled=true;msg.textContent=T.sending;
-  var q=new URLSearchParams(location.search),data={sid:sid,pid:cur.id,lang:document.documentElement.lang,referrer:document.referrer||'',utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||''};
+  var q=new URLSearchParams(location.search),data={sid:sid,pid:cur.id,v:VISIT,lang:document.documentElement.lang,referrer:document.referrer||'',utm_source:q.get('utm_source')||'',utm_medium:q.get('utm_medium')||'',utm_campaign:q.get('utm_campaign')||''};
   ['name','company','email','country','qty','phone','notes'].forEach(function(k){data[k]=f.elements[k].value.trim()});
   fetch('/api/pacchetto',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(pk){
     var fd=new FormData();['name','company','email','country'].forEach(function(k){fd.append(k,data[k])});
@@ -519,15 +526,20 @@ $('#pf').addEventListener('submit',function(e){e.preventDefault();if(!cur)return
     if(pk.zip){var bs=atob(pk.zip),u8=new Uint8Array(bs.length);for(var i=0;i<bs.length;i++)u8[i]=bs.charCodeAt(i);fd.append('file',new File([u8],pk.zipname,{type:'application/zip'}))}
     else fd.append('file',new File([pk.svg],pk.filename,{type:'image/svg+xml'}));
     return fetch(pk.endpoint,{method:'POST',headers:{Accept:'application/json'},body:fd})}).then(function(r){if(!r.ok)throw 0;return r.json().catch(function(){return{}})}).then(function(rj){msg.textContent=T.sent;
-      if(window.upEvent&&rj&&rj.accepted!==false){var ac=UP.acc&&UP.acc(),em=(ac&&ac.email)||data.email||'';
-        upEvent({event:'design_selected',round_number:(shown[cur.id]&&shown[cur.id].round)||(ac&&ac.giri_usati)||rounds||1,product_type:prod,user_data:{email:String(em).trim().toLowerCase()}})}
+      var ok=rj&&rj.accepted!==false,nome=cur.nome,done=false,dest='/'+LG+'/'+({it:'grazie',en:'thank-you',fr:'merci',de:'danke'}[LG]||'thank-you')+'/';
+      /* richiesta arrivata: mail di conferma alla persona, poi la pagina di conferma con il suo indirizzo */
+      var go=function(){if(done)return;done=true;try{sessionStorage.setItem('up_grazie',nome)}catch(e){}tl.push({k:'a',t:T.sentChat.replace('{n}',nome)});persist();location.href=dest};
+      if(ok)fetch('/api/conferma',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({sid:sid,pid:cur.id,v:VISIT,lang:LG})}).catch(function(){});
+      if(window.upEvent&&ok){var ac=UP.acc&&UP.acc(),em=(ac&&ac.email)||data.email||'';
+        upEvent({event:'design_selected',round_number:(shown[cur.id]&&shown[cur.id].round)||(ac&&ac.giri_usati)||rounds||1,product_type:prod,user_data:{email:String(em).trim().toLowerCase()},eventCallback:go,eventTimeout:1500})}
+      if(ok){setTimeout(go,1800);return}
       setTimeout(function(){$('#pick').close();log.appendChild(bubble('ai',T.ai,T.sentChat.replace('{n}',cur.nome)));scroll()},1600)})
   .catch(function(){msg.textContent=T.fail}).then(function(){btn.disabled=false})});
 
 /* testo e allegati scritti prima di cambiare lingua */
 try{var dr=JSON.parse(sessionStorage.getItem('up_draft')||'null');sessionStorage.removeItem('up_draft');if(dr){if(dr.t&&!$('#in').value){$('#in').value=dr.t;grow()}if(dr.f&&dr.f.length&&!files.length){files=dr.f;drawAtt()}}}catch(e){}
-window.UP={T:T,LG:LG,SITE:SITE,el:el,prep:prep,log:log,bubble:bubble,scroll:scroll,setFiles:function(a){files=a;drawAtt()},send:function(t){$('#in').value=t;grow();$('#f').requestSubmit()}};
-if(true){['intro.js?v=18','account.js?v=6','brief.js?v=2'].forEach(function(f){var s=document.createElement('script');s.src='/static/'+f;s.async=false;document.body.appendChild(s)})}
+window.UP={T:T,LG:LG,SITE:SITE,V:VISIT,el:el,prep:prep,log:log,bubble:bubble,scroll:scroll,setFiles:function(a){files=a;drawAtt()},send:function(t){$('#in').value=t;grow();$('#f').requestSubmit()}};
+if(true){['intro.js?v=18','account.js?v=7','brief.js?v=2'].forEach(function(f){var s=document.createElement('script');s.src='/static/'+f;s.async=false;document.body.appendChild(s)})}
 })();
 </script>
 </body>

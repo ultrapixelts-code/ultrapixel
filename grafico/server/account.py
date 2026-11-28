@@ -27,6 +27,8 @@ def init():
           creato real, verificato real, giri_usati integer default 0, giri_extra integer default 0, ultimo real, lingua text);
         create table if not exists codice(email text primary key, h text, scade real, tentativi integer default 0, inviati text);
         create table if not exists token(h text primary key, account integer, creato real, visto real);
+        create table if not exists evento(t real, v text, e text, lg text, src text, ads integer default 0);
+        create index if not exists evento_t on evento(t);
         create table if not exists pagamento(id integer primary key, account integer, sessione text unique, netto real, iva real, totale real,
           regime text, giri integer, stato text, creato real, pagato real, stripe_pi text);
         """)
@@ -75,13 +77,15 @@ def vies(paese, piva):
 def smtp_ok():
     return bool(os.environ.get("SMTP_HOST") and os.environ.get("SMTP_USER") and os.environ.get("SMTP_PASS"))
 
-def invia_mail(a, oggetto, testo):
+def invia_mail(a, oggetto, testo, rispondi_a=None):
     mitt = os.environ.get("SMTP_FROM") or os.environ["SMTP_USER"]
     if "@" not in mitt:   # solo il nome: aggiungiamo l'indirizzo della casella
         mitt = f'{mitt} <{os.environ["SMTP_USER"]}>'
     elif "<" not in mitt and " " in mitt.strip():   # "Nome indirizzo@…" senza parentesi
         nome, ind = mitt.strip().rsplit(" ", 1); mitt = f"{nome} <{ind}>"
     m = EmailMessage(); m["From"] = mitt; m["To"] = a; m["Subject"] = oggetto; m.set_content(testo)
+    if rispondi_a:
+        m["Reply-To"] = rispondi_a
     porta = int(os.environ.get("SMTP_PORT", "465"))
     if porta == 465:
         s = smtplib.SMTP_SSL(os.environ["SMTP_HOST"], porta, timeout=20)
@@ -261,3 +265,47 @@ def esporta_csv():
                  pagato_netto_eur=f"{sum(p['netto'] or 0 for p in mie):.2f}", transazioni=" ".join(id_transazione(p) for p in mie))
         w.writerow(["" if r.get(k) is None else r.get(k) for k in CSV])
     return "\ufeff" + out.getvalue()
+
+
+# ——— passi del percorso nello studio: un evento per riga, con un id di visita casuale (sessionStorage del browser) ———
+# niente IP, niente email, niente testi: servono solo a contare quanti arrivano a ogni passo e da dove.
+EVENTI = ("aperto", "descrizione", "upload", "proposte_anonime", "proposte", "limite_anonimo", "errore_generazione",
+          "email", "verificato", "scelta", "inviata", "grazie")
+
+def evento(v, e, lg=None, src=None, ads=0):
+    if e not in EVENTI:
+        return
+    v = re.sub(r"[^0-9a-f]", "", str(v or ""))[:32] or None
+    lg = lg if lg in ("it", "en", "fr", "de") else None
+    with _L, _db() as c:
+        c.execute("insert into evento(t,v,e,lg,src,ads) values(?,?,?,?,?,?)", (time.time(), v, e, lg, (src or None) and str(src)[:40], 1 if ads else 0))
+
+BENV_OGG = {"it": "Benvenuto in UltraPixel Studio", "en": "Welcome to UltraPixel Studio", "fr": "Bienvenue dans UltraPixel Studio", "de": "Willkommen bei UltraPixel Studio"}
+BENV_TXT = {
+    "it": "Ciao,\n\nil tuo accesso a UltraPixel Studio è attivo: hai {n} giri gratuiti per modificare le proposte o chiederne di nuove.\n\n"
+          "Quando una proposta ti convince, premi «Scelgo questa»: entro un giorno lavorativo ti mandiamo il prezzo e la bozza di stampa da approvare. Senza la tua approvazione non stampiamo nulla.\n\n"
+          "Torna al tuo progetto: {url}\n\nDomande? Rispondi a questa mail o scrivi a info@ultrapixel.it – tel. +39 040 817222\n\nUltraPixel Srl – San Dorligo della Valle (Trieste)",
+    "en": "Hello,\n\nyour UltraPixel Studio access is active: you have {n} free rounds to change the proposals or ask for new ones.\n\n"
+          "When a proposal convinces you, press “I choose this”: within one working day we send you the price and the print proof to approve. Nothing is printed without your approval.\n\n"
+          "Back to your project: {url}\n\nQuestions? Reply to this email or write to info@ultrapixel.it – tel. +39 040 817222\n\nUltraPixel Srl – San Dorligo della Valle (Trieste, Italy)",
+    "fr": "Bonjour,\n\nvotre accès à UltraPixel Studio est actif : vous avez {n} tours gratuits pour modifier les propositions ou en demander de nouvelles.\n\n"
+          "Quand une proposition vous convainc, cliquez sur « Je choisis celle-ci » : sous un jour ouvré, nous vous envoyons le prix et le BAT à valider. Rien n'est imprimé sans votre accord.\n\n"
+          "Retour à votre projet : {url}\n\nDes questions ? Répondez à cet e-mail ou écrivez à info@ultrapixel.it – tél. +39 040 817222\n\nUltraPixel Srl – San Dorligo della Valle (Trieste, Italie)",
+    "de": "Hallo,\n\nIhr Zugang zu UltraPixel Studio ist aktiv: Sie haben {n} kostenlose Runden, um die Vorschläge zu ändern oder neue anzufordern.\n\n"
+          "Wenn Sie ein Vorschlag überzeugt, klicken Sie auf „Diesen wähle ich“: Innerhalb eines Werktags senden wir Ihnen Preis und Druckproof zur Freigabe. Ohne Ihre Freigabe wird nichts gedruckt.\n\n"
+          "Zurück zu Ihrem Projekt: {url}\n\nFragen? Antworten Sie auf diese E-Mail oder schreiben Sie an info@ultrapixel.it – Tel. +39 040 817222\n\nUltraPixel Srl – San Dorligo della Valle (Triest, Italien)"}
+
+RIC_OGG = {"it": "Richiesta ricevuta – UltraPixel Studio", "en": "Request received – UltraPixel Studio", "fr": "Demande reçue – UltraPixel Studio", "de": "Anfrage erhalten – UltraPixel Studio"}
+RIC_TXT = {
+    "it": "Ciao {nome},\n\nabbiamo ricevuto la tua richiesta per la proposta «{p}» ({q} etichette).\n\n"
+          "Cosa succede adesso: il nostro grafico controlla il file e prepara la bozza di stampa. Entro un giorno lavorativo ti mandiamo per email il prezzo e la bozza da approvare. Senza la tua approvazione non stampiamo nulla.\n\n"
+          "Domande o modifiche? Rispondi a questa mail o scrivi a info@ultrapixel.it – tel. +39 040 817222\n\nUltraPixel Srl – San Dorligo della Valle (Trieste)",
+    "en": "Hello {nome},\n\nwe have received your request for the proposal “{p}” ({q} labels).\n\n"
+          "What happens now: our designer checks the file and prepares the print proof. Within one working day we email you the price and the proof to approve. Nothing is printed without your approval.\n\n"
+          "Questions or changes? Reply to this email or write to info@ultrapixel.it – tel. +39 040 817222\n\nUltraPixel Srl – San Dorligo della Valle (Trieste, Italy)",
+    "fr": "Bonjour {nome},\n\nnous avons bien reçu votre demande pour la proposition « {p} » ({q} étiquettes).\n\n"
+          "La suite : notre graphiste vérifie le fichier et prépare le BAT. Sous un jour ouvré, nous vous envoyons par e-mail le prix et le BAT à valider. Rien n'est imprimé sans votre accord.\n\n"
+          "Des questions ou des modifications ? Répondez à cet e-mail ou écrivez à info@ultrapixel.it – tél. +39 040 817222\n\nUltraPixel Srl – San Dorligo della Valle (Trieste, Italie)",
+    "de": "Hallo {nome},\n\nwir haben Ihre Anfrage für den Vorschlag „{p}“ ({q} Etiketten) erhalten.\n\n"
+          "Wie es weitergeht: Unser Grafiker prüft die Datei und erstellt den Druckproof. Innerhalb eines Werktags senden wir Ihnen per E-Mail Preis und Proof zur Freigabe. Ohne Ihre Freigabe wird nichts gedruckt.\n\n"
+          "Fragen oder Änderungen? Antworten Sie auf diese E-Mail oder schreiben Sie an info@ultrapixel.it – Tel. +39 040 817222\n\nUltraPixel Srl – San Dorligo della Valle (Triest, Italien)"}

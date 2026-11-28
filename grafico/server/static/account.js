@@ -31,6 +31,11 @@ de:{signin:'Anmelden',signup:'Registrieren',out:'Abmelden',title:'Ins Studio',su
  errEmail:'Ungültige E-Mail.',errFields:'Bitte Pflichtfelder ausfüllen.',errVat:'USt-IdNr. im EU-Register ungültig.',errSdi:'Für Italien wird der SDI-Code (7 Zeichen) oder eine PEC benötigt.',errCode:'Code falsch oder abgelaufen.',errNone:'Kein Konto mit dieser E-Mail: bitte registrieren.',errGen:'Etwas hat nicht geklappt: bitte erneut versuchen.',errMany:'Zu viele Versuche: bitte später erneut.',
  left:'{n} kostenlose Runden übrig',left1:'1 Runde übrig',left0:'Keine Runden mehr',unlock:'Weitere Runden anfragen',compT:'Ihre Firmendaten',compS:'Wir brauchen sie für Ihr Angebot und eine eventuelle Rechnung. Wir fragen nur einmal.',saveC:'Speichern und weiter',entryS:'Geben Sie Ihre geschäftliche E-Mail ein: Wir senden Ihnen einen Code und Sie sind drin. Die ersten {n} Vorschlagsrunden sind kostenlos.',termsL:'Bedingungen',payT:'Weitere Runden freischalten',payS:'Arbeiten Sie mit der KI weiter an Ihren Vorschlägen: {n} weitere Runden mit Änderungen und neuen Vorschlägen, mit realistischen Fotos.',payWhat:['{n} Runden Vorschläge und Änderungen','Realistische Fotos auf Ihrem Behälter','Der Betrag wird mit dem Druckauftrag verrechnet'],payNet:'Netto',payVat:'MwSt.',payTot:'Gesamt',payM:'Karte · Apple Pay · Google Pay · PayPal · SEPA-Überweisung',payGo:'Sicher bezahlen',payBy:'Zahlung über Stripe. Rechnung von UltraPixel S.R.L.',paySoon:'Die Online-Zahlung wird gerade aktiviert: fordern Sie die Freischaltung an, wir schalten die Runden frei.',buy:'{n} Runden freischalten · {t}',vatInc:'inkl. MwSt.',vatNo:'ohne MwSt. (Reverse Charge / Nicht-EU)',buyNote:'Sichere Kartenzahlung (Stripe). Die Rechnung kommt von UltraPixel; der Betrag wird mit einem Druckauftrag verrechnet.',paidOk:'Zahlung erhalten: {n} Runden hinzugefügt. Sie können weitermachen.',paidWait:'Zahlung wird geprüft: Wenn die Runden nicht innerhalb einer Minute erscheinen, laden Sie die Seite neu.',buyErr:'Zahlung gerade nicht verfügbar: bitte gleich erneut versuchen oder an info@ultrapixel.it schreiben.',unlockSent:'Anfrage gesendet: wir melden uns in Kürze.',needAcc:'Registrieren Sie Ihr Unternehmen oder melden Sie sich an, um zu starten.'}
 }[LG]||null;if(!A)return;
+/* conferma dell'accesso, nello studio (la stessa cosa arriva anche per email) */
+var W={it:'✓ Accesso attivo. Hai {n} giri gratuiti per modificare le proposte o chiederne di nuove. Ti abbiamo mandato una mail di benvenuto.',
+ en:'✓ You are signed in. You have {n} free rounds to change the proposals or ask for new ones. We have sent you a welcome email.',
+ fr:'✓ Accès activé. Vous avez {n} tours gratuits pour modifier les propositions ou en demander de nouvelles. Nous vous avons envoyé un e-mail de bienvenue.',
+ de:'✓ Zugang aktiv. Sie haben {n} kostenlose Runden, um die Vorschläge zu ändern oder neue anzufordern. Wir haben Ihnen eine Willkommens-E-Mail geschickt.'};
 var GRATIS=2,acc=null,mode='new',stage='form',sentTo='',testCode='';
 var ATTR=(function(){var k='up_sattr',a=null;try{a=JSON.parse(sessionStorage.getItem(k)||'null')}catch(e){}var q=new URLSearchParams(location.search);
   if(!a||q.get('utm_source')){var r=document.referrer&&document.referrer.indexOf(location.origin)!==0?document.referrer:'';
@@ -83,9 +88,10 @@ function draw(){box.innerHTML='';var x=el('button','close','×');x.type='button'
     var f=el('form','form'),l=el('label','full'),i=el('input','codein');i.inputMode='numeric';i.autocomplete='one-time-code';i.maxLength=6;i.value=testCode||'';l.appendChild(el('span',null,A.code));l.appendChild(i);f.appendChild(l);
     var e=el('p','aerr full',err);f.appendChild(e);var row=el('div','full'),b=el('button','btn',A.enter),ag=el('button','btn ghost',A.again);ag.type='button';row.appendChild(b);row.appendChild(document.createTextNode(' '));row.appendChild(ag);f.appendChild(row);
     ag.onclick=function(){stage='form';send()};
-    f.onsubmit=function(ev){ev.preventDefault();b.disabled=true;post('/api/account/verifica',{email:sentTo,codice:i.value}).then(function(r){b.disabled=false;
+    f.onsubmit=function(ev){ev.preventDefault();b.disabled=true;post('/api/account/verifica',{email:sentTo,codice:i.value,v:UP.V,lang:LG}).then(function(r){b.disabled=false;
       if(!r.ok){err=A.errCode;draw();return}acc=r.j.account;head();dlg.close();
-      track({event:r.j.nuovo?'sign_up':'login',method:'email',app_language:LG,user_data:{email:String(acc&&acc.email||sentTo).trim().toLowerCase()}});page('/prompt','Prompt');if(r.j.lead)lead(r.j.lead);if(pending){var p=pending;pending=null;p()}})};
+      track({event:r.j.nuovo?'sign_up':'login',method:'email',app_language:LG,user_data:{email:String(acc&&acc.email||sentTo).trim().toLowerCase()}});
+      if(r.j.nuovo){var wm=UP.bubble('ai',UP.T.ai||'UltraPixel AI',(W[LG]||W.en).replace('{n}',acc?acc.giri_rimasti:GRATIS));UP.log.appendChild(wm);document.body.classList.add('chat');$('#hero')&&($('#hero').style.display='none');UP.scroll()}page('/prompt','Prompt');if(r.j.lead)lead(r.j.lead);if(pending){var p=pending;pending=null;p()}})};
     box.appendChild(f);setTimeout(function(){i.focus()},50);return}
   box.appendChild(el('p','note',mode==='azienda'?A.compS:A.entryS.replace('{n}',GRATIS)));
   var f=el('form','form');
@@ -112,7 +118,8 @@ function send(){err='';
       acc=j.account;head();dlg.close();if(j.lead)lead(j.lead);if(pending){var p=pending;pending=null;p()}}).catch(function(){err=A.errGen;draw()});return}
   var em=F.email.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err=A.errEmail;draw();return}
   if(!F.ok){err=A.errFields;draw();return}
-  post('/api/account/entra',{lang:LG,email:em,paese:vcode(F.paese),attr:ATTR}).then(function(r){var j=r.j;
+  var gb=box.querySelector('form .btn');if(gb){gb.disabled=true;gb.textContent+=' …'}
+  post('/api/account/entra',{lang:LG,email:em,paese:vcode(F.paese),attr:ATTR,v:UP.V}).then(function(r){var j=r.j;
     if(!r.ok){err=r.status===429?A.errMany:j.error==='email'?A.errEmail:A.errGen;draw();return}
     sentTo=j.email;testCode=j.prova_codice||'';stage='code';draw()}).catch(function(){err=A.errGen;draw()})}
 /* nuova azienda registrata: avviso a info@ (lo manda il browser, come le altre richieste del sito) */
@@ -124,9 +131,9 @@ function lead(l){if(!l||!l.endpoint)return;var fd=new FormData();fd.append('name
 /* collegamenti con la pagina */
 var pending=null;
 UP.extra={studio:'account'};UP.acc=function(){return acc};
-UP.gate=function(){if(acc)return true;pending=function(){$('#f').requestSubmit()};open('new');return false};
+UP.gate=function(){return true};   /* primo giro senza account: decide il server, che risponde 401 quando serve l'email */
 UP.after=function(x){var j=x.j;if(j.account){acc=j.account;head()}
-  if(x.status===401){acc=null;head();open('new')}
+  if(x.status===401){acc=null;head();pending=function(){$('#f').requestSubmit()};open('new')}
   if(x.status===402)paywall()};
 function eur(v){return v.toLocaleString(LG,{style:'currency',currency:'EUR'})}
 var pd=el('dialog');pd.id='payd';var pbx=el('div','dlg');pd.appendChild(pbx);document.body.appendChild(pd);
@@ -157,12 +164,9 @@ function paywall(){var p=el('div','paywall');p.appendChild(el('p','note',A.left0
 /* "Scelgo questa": i dati li abbiamo già, restano solo quantità, telefono e note */
 var pick=$('#pick');
 function riempi(){var f=$('#pf');if(!acc||!f)return;
-  [['name',acc.referente],['company',acc.ragione],['email',acc.email],['country',acc.paese]].forEach(function(p){var i=f.elements[p[0]];if(i){i.value=p[1]||'';i.required=false;i.closest('label').style.display='none'}})}
+  [['name',acc.referente],['company',acc.ragione],['email',acc.email],['country',acc.paese]].forEach(function(p){var i=f.elements[p[0]];if(i&&p[1]){i.value=p[1];i.required=false;i.closest('label').style.display='none'}})}
 new MutationObserver(function(){if(pick.open)riempi()}).observe(pick,{attributes:true,attributeFilter:['open']});
-/* scegliere una proposta vuol dire chiedere un preventivo: qui servono i dati aziendali (una volta sola) */
-$('#pf').addEventListener('submit',function(e){if(acc&&!acc.completo){e.preventDefault();e.stopImmediatePropagation();pending=function(){riempi();$('#pf').requestSubmit()};open('azienda')}},true);
-/* il brief guidato parte solo da registrati */
-document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.bstart');if(t&&!acc){e.stopImmediatePropagation();e.preventDefault();pending=function(){t.click()};open('new')}},true);
+/* chiedere prezzo e bozza non richiede i dati di fatturazione (servono solo per pagare altri giri); il brief guidato parte anche senza account */
 
 fetch('/api/account/me',{credentials:'same-origin'}).then(function(r){return r.json()}).then(function(j){acc=j.account;if(acc)GRATIS=acc.giri_totali;head()}).catch(head);
 head();

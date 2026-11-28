@@ -147,11 +147,34 @@ MSG = {
     "occupato": {"it": "Sto ancora lavorando alla risposta precedente.", "en": "I am still working on the previous answer.", "fr": "Je travaille encore sur la réponse précédente.", "de": "Ich arbeite noch an der vorherigen Antwort."},
     "limite": {"it": "Abbiamo raggiunto il limite di questa conversazione: scegli una proposta o scrivici a info@ultrapixel.it.", "en": "This conversation has reached its limit: choose a proposal or write to info@ultrapixel.it.",
                "fr": "Cette conversation a atteint sa limite : choisissez une proposition ou écrivez à info@ultrapixel.it.", "de": "Dieses Gespräch hat sein Limit erreicht: wählen Sie einen Vorschlag oder schreiben Sie an info@ultrapixel.it."},
+    "dopo": {"it": "Ti piacciono le proposte? Per modificarle o averne di nuove inserisci la tua email di lavoro: ti mandiamo un codice e hai altri 2 giri gratuiti.",
+             "en": "Do you like the proposals? To change them or get new ones, enter your work email: we send you a code and you get 2 more free rounds.",
+             "fr": "Les propositions vous plaisent ? Pour les modifier ou en obtenir d'autres, saisissez votre e-mail professionnel : nous vous envoyons un code et vous avez 2 tours gratuits de plus.",
+             "de": "Gefallen Ihnen die Vorschläge? Um sie zu ändern oder neue zu erhalten, geben Sie Ihre geschäftliche E-Mail ein: Sie erhalten einen Code und 2 weitere kostenlose Runden."},
     "server": {"it": "Qualcosa non ha funzionato. Riprova tra poco.", "en": "Something went wrong. Please try again shortly.", "fr": "Un problème est survenu. Réessayez dans un instant.", "de": "Etwas ist schiefgelaufen. Bitte gleich noch einmal versuchen."},
 }
 def msg(k, d):
     l = str(d.get("lang", "it"))[:2]
     return MSG[k].get(l, MSG[k]["en"])
+
+# primo giro senza account: quanti giri per browser, quante conversazioni anonime per IP in 24 ore, quanti messaggi
+ANON_GIRI = int(os.environ.get("ANON_GIRI", "1"))
+ANON_IP_GIORNO = int(os.environ.get("ANON_IP_GIORNO", "3"))
+ANON_TURNI = int(os.environ.get("ANON_TURNI", "6"))
+ANON_IPS = {}
+
+def _anon_cookie():
+    try:
+        return max(0, min(99, int(request.cookies.get("up_anon", "0"))))
+    except ValueError:
+        return 0
+
+def evento(d, e):
+    """Passo del percorso (anonimo: id di visita casuale del browser, niente IP, niente testi). Non blocca mai la richiesta."""
+    try:
+        account.evento(d.get("v"), e, d.get("lang"))
+    except Exception as ex:
+        app.logger.error("evento %s: %s", e, ex)
 
 SESS_DIR = os.environ.get("SESS_DIR", "")   # con un disco persistente di Render (es. /data/sessioni) le conversazioni sopravvivono a riavvii e aggiornamenti
 
@@ -458,6 +481,7 @@ def acc_entra():
         NUOVI_IPS[ip()] = a + [now]
         paese = str(d.get("paese", "")).upper()[:2]
         account.salva({"email": email, "lingua": lg, "paese": paese if re.match(r"^[A-Z]{2}$", paese) else None, **provenienza(d)})
+        evento(d, "email")
     ok, cod, err = account.manda_codice(email, lg)
     return _risposta_codice(ok, cod, err, email)
 
@@ -548,9 +572,15 @@ def acc_verifica():
             try:
                 account.invia_mail(NOTIFY_TO, f"Nuovo accesso allo studio: {a['email']}",
                                    f"Una nuova persona è entrata in UltraPixel Studio.\n\nEmail: {a['email']}\nLingua: {a.get('lingua') or '-'}\nPaese indicato: {a.get('paese') or '-'}\n"
-                                   f"Data: {time.strftime('%d/%m/%Y %H:%M', time.localtime())}\n\nI dati aziendali arriveranno quando sceglie una proposta o paga altri giri.")
+                                   f"Data: {time.strftime('%d/%m/%Y %H:%M', time.localtime())}\n\nNome e azienda arrivano con la richiesta di prezzo e bozza; i dati di fatturazione solo se paga altri giri.")
             except Exception as ex:
                 app.logger.error("avviso nuovo accesso: %s", ex)
+            lg = a.get("lingua") if a.get("lingua") in pagina.LINGUE else "en"
+            try:   # benvenuto alla persona: conferma che l'accesso è attivo e cosa succede dopo
+                account.invia_mail(a["email"], account.BENV_OGG[lg], account.BENV_TXT[lg].format(n=account.pubblico(a)["giri_rimasti"], url=pagina.url(lg)), rispondi_a=NOTIFY_TO)
+            except Exception as ex:
+                app.logger.error("benvenuto: %s", ex)
+        evento(d, "verificato")
         threading.Thread(target=avvisa, daemon=True).start()
     r.set_cookie(COOKIE, t, max_age=180 * 86400, httponly=True, secure=True, samesite="Lax")
     return r
@@ -736,8 +766,20 @@ def chat():
         if sess["busy"]:
             return jsonify(error="occupato", msg=msg("occupato", d)), 409
         acc = acc_corrente()
-        if os.environ.get("REQUIRE_ACCOUNT", "1") != "0" and not acc:   # lo studio si usa solo da registrati
-            return jsonify(error="account", msg=msg("account", d)), 401
+        if os.environ.get("REQUIRE_ACCOUNT", "1") != "0" and not acc:
+            # primo giro senza account (ANON_GIRI, 0 = come prima: solo da registrati); poi si chiede l'email
+            usati = max(sess.get("anon", 0), _anon_cookie())
+            if ANON_GIRI <= 0:
+                return jsonify(error="account", msg=msg("account", d)), 401
+            if usati >= ANON_GIRI or sess["turni"] >= ANON_TURNI:
+                evento(d, "limite_anonimo")
+                return jsonify(error="account", msg=msg("dopo", d), anonimo=True), 401
+            if not sess.get("anon_ok"):   # nuova conversazione anonima: al massimo ANON_IP_GIORNO per IP in 24 ore
+                g = [t for t in ANON_IPS.get(ip(), []) if now - t < 86400]
+                if len(g) >= ANON_IP_GIORNO:
+                    evento(d, "limite_anonimo")
+                    return jsonify(error="account", msg=msg("dopo", d), anonimo=True), 401
+                ANON_IPS[ip()] = g + [now]; sess["anon_ok"] = True
         if acc:
             u, tot = account.giri(acc)
             if u >= tot:
@@ -760,6 +802,10 @@ def chat():
                 content.append({"type": "text", "text": "(Questa immagine è il logo del cliente: usalo con l'elemento logo.)"})
         if not text and not content:
             return jsonify(error="vuoto"), 400
+        if not sess["messages"]:
+            evento(d, "descrizione")
+        if any(c.get("type") == "image" for c in content):
+            evento(d, "upload")
         rimappa = {}
         if d.get("ripristino") and not sess["messages"]:
             prima, rimappa = ripristina(sess, d["ripristino"]); sess["turni"] += len(d["ripristino"].get("storia") or []) // 2
@@ -787,16 +833,24 @@ def chat():
         salva(sid, sess)
         for o in sess["ultime"]:
             avvia_foto(sess, o["id"])
-        info = None
-        if sess.pop("_disegnato", False) and sess.get("acc"):
-            account.conta_giro(sess["acc"])
+        info = None; anon_cookie = None
+        if sess.pop("_disegnato", False):
+            evento(d, "proposte" if sess.get("acc") else "proposte_anonime")
+            if sess.get("acc"):
+                account.conta_giro(sess["acc"])
+            else:   # giro senza account: contato sulla conversazione e nel browser
+                sess["anon"] = sess.get("anon", 0) + 1; anon_cookie = max(sess["anon"], _anon_cookie() + 1); salva(sid, sess)
         a2 = acc_corrente()
         if a2:
             info = account.pubblico(a2)
-        return jsonify(sid=sid, reply=reply, proposte=sess["ultime"], turni_rimasti=MAX_TURNI - sess["turni"], rimappa=rimappa, account=info,
-                       prodotto=sess.get("prodotto") or "other")
+        r = jsonify(sid=sid, reply=reply, proposte=sess["ultime"], turni_rimasti=MAX_TURNI - sess["turni"], rimappa=rimappa, account=info,
+                    prodotto=sess.get("prodotto") or "other", anonimo=not sess.get("acc"))
+        if anon_cookie:
+            r.set_cookie("up_anon", str(anon_cookie), max_age=30 * 86400, httponly=True, secure=True, samesite="Lax")
+        return r
     except Exception as ex:
         app.logger.exception("chat")
+        evento(d, "errore_generazione")
         # la conversazione resta coerente: tolgo il turno incompleto
         while sess["messages"] and sess["messages"][-1]["role"] != "user":
             sess["messages"].pop()
@@ -861,14 +915,18 @@ def pacchetto():
     if sess.get("inviate", 0) >= 3:
         return jsonify(error="limite", msg="Hai già inviato le tue scelte: ti rispondiamo presto."), 429
     acc = acc_corrente()
-    if acc and not account.completo(acc):
-        return jsonify(error="dati"), 428
-    if acc:   # cliente registrato: i dati li abbiamo già
+    if acc:   # cliente registrato: quello che abbiamo già non si richiede (i dati di fatturazione servono solo per pagare)
+        nuovi = {ka: str(d.get(k, "")).strip()[:200] for k, ka in (("name", "referente"), ("company", "ragione"), ("phone", "telefono")) if str(d.get(k, "")).strip() and not acc.get(ka)}
+        if nuovi:
+            acc = account.correggi(acc["email"], nuovi) or acc
         for k, ka in (("name", "referente"), ("email", "email"), ("company", "ragione"), ("country", "paese"), ("phone", "telefono")):
             d[k] = d.get(k) or acc.get(ka) or ""
     if not str(d.get("name", "")).strip() or not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", str(d.get("email", ""))):
         return jsonify(error="campi"), 400
-    sess["inviate"] = sess.get("inviate", 0) + 1; salva(d.get("sid", ""), sess)
+    sess["inviate"] = sess.get("inviate", 0) + 1
+    sess["contatto"] = {"pid": d.get("pid", ""), "email": str(d["email"]).strip()[:120], "nome": str(d.get("name", "")).strip()[:80],
+                        "qty": str(d.get("qty", "")).strip()[:20], "proposta": str(pr["p"].get("nome", ""))[:60]}
+    salva(d.get("sid", ""), sess); evento(d, "scelta")
     if acc:   # sezione 3.6: il design scelto resta sull'account
         account.correggi(acc["email"], {"design_scelto": str(pr["p"].get("nome", ""))[:120], "design_data": time.time()})
     nome = re.sub(r"[^a-z0-9]+", "-", str(pr["p"].get("nome", "proposta")).lower()).strip("-")[:40] or "proposta"
@@ -891,11 +949,60 @@ def pacchetto():
             zf.writestr(f"anteprima-etichetta-{nome}.png", _png(pr["r"]["piatta"], width=1200))
         except Exception as ex:
             app.logger.error("anteprime zip: %s", ex)
-    fisc = ("\n\nDATI DI FATTURAZIONE (account studio)\n" + "\n".join(f"{k}: {acc.get(k) or ''}" for k in ("ragione", "referente", "email", "telefono", "piva", "paese", "indirizzo", "cap", "citta", "sdi", "pec"))
-            + f"\nP.IVA verificata VIES: {'sì' if acc.get('piva_ok') else 'no'} · giri usati: {acc.get('giri_usati')}") if acc else ""
+    if acc and account.completo(acc):
+        fisc = ("\n\nDATI DI FATTURAZIONE (account studio)\n" + "\n".join(f"{k}: {acc.get(k) or ''}" for k in ("ragione", "referente", "email", "telefono", "piva", "paese", "indirizzo", "cap", "citta", "sdi", "pec"))
+                + f"\nP.IVA verificata VIES: {'sì' if acc.get('piva_ok') else 'no'} · giri usati: {acc.get('giri_usati')}")
+    elif acc:
+        fisc = f"\n\nAccount studio: {acc.get('email')} · giri usati: {acc.get('giri_usati')} · dati di fatturazione non ancora inseriti (chiederli con il preventivo)"
+    else:
+        fisc = "\n\nSenza account: richiesta fatta dopo il primo giro gratuito senza registrazione."
     testo = riepilogo_testo(sess, pr) + fisc + "\n\nNello ZIP: file di stampa (SVG a livelli)" + (", rendering realistico visto dal cliente (JPG)" if jpg else "") + ", anteprime PNG."
     return jsonify(testo=testo, zip=base64.b64encode(z.getvalue()).decode(), zipname=f"ultrapixel-{nome}.zip",
                    svg=pr["r"]["stampa"], filename=f"etichetta-{nome}.svg", endpoint=LEAD_ENDPOINT)
+
+@app.post("/api/conferma")
+def conferma():
+    """Dopo che UltraPixel ha ricevuto la richiesta (lead.php ha risposto ok): una mail di conferma alla persona, una sola volta per proposta."""
+    d = request.get_json(force=True, silent=True) or {}
+    sid = d.get("sid", ""); sess = S.get(sid) or carica(sid); c = (sess or {}).get("contatto") or {}
+    if not c or c.get("pid") != d.get("pid") or d.get("pid") in (sess.get("confermate") or []):
+        return jsonify(ok=False), 404
+    sess.setdefault("confermate", []).append(d.get("pid")); salva(sid, sess); evento(d, "inviata")
+    lg = d.get("lang") if d.get("lang") in pagina.LINGUE else "en"
+    def manda(c=dict(c), lg=lg):
+        try:
+            account.invia_mail(c["email"], account.RIC_OGG[lg], account.RIC_TXT[lg].format(nome=c.get("nome") or "", p=c.get("proposta") or "", q=c.get("qty") or "-"), rispondi_a=NOTIFY_TO)
+        except Exception as ex:
+            app.logger.error("conferma richiesta: %s", ex)
+    threading.Thread(target=manda, daemon=True).start()
+    return jsonify(ok=True, url=pagina.url_grazie(lg))
+
+EV_IPS = {}
+
+@app.post("/api/ev")
+def ev():
+    """Passi visti solo dal browser: studio aperto (con la provenienza della visita) e pagina di conferma vista."""
+    d = request.get_json(force=True, silent=True) or {}
+    if d.get("e") not in ("aperto", "grazie") or "bot" in (request.headers.get("User-Agent") or "").lower() or not _lim(EV_IPS, 300):
+        return ("", 204)
+    a = d.get("attr") if isinstance(d.get("attr"), dict) else {}
+    u = str(a.get("utm_source", "")).lower()[:60]; rh = str(a.get("ref_host", "")).lower()[:120]; ads = bool(a.get("ads"))
+    src = ("google_ads" if ads or u in ("google", "googleads", "adwords") else "chatgpt" if "chatgpt" in u or "chatgpt" in rh or "openai" in rh
+           else "ultrapixel_site" if re.search(r"(^|\.)ultrapixel\.(it|fr|ch)$", rh) else ("utm:" + u) if u else ("ref:" + rh) if rh else "direct")
+    try:
+        account.evento(d.get("v"), d["e"], d.get("lang"), src if d["e"] == "aperto" else None, ads)
+    except Exception as ex:
+        app.logger.error("ev: %s", ex)
+    return ("", 204)
+
+@app.get("/<lg>/<pagina_>/")
+def grazie(lg, pagina_):
+    """Pagina di conferma con un indirizzo suo (/it/grazie/, /en/thank-you/, /fr/merci/, /de/danke/): non indicizzata."""
+    if lg not in pagina.LINGUE or pagina_ != pagina.GRAZIE[lg]:
+        abort(404)
+    r = Response(pagina.grazie(lg), mimetype="text/html")
+    r.headers["X-Robots-Tag"] = "noindex, nofollow"; r.headers["Cache-Control"] = "no-store"
+    return r
 
 def riepilogo_testo(sess, pr):
     brief = []
