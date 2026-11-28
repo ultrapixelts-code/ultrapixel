@@ -509,3 +509,57 @@ main>section.sec,main>.ms,footer.ftr2{content-visibility:auto;contain-intrinsic-
 .ckb-btn:hover,.ckb-btn:focus-visible{background:var(--white);color:var(--ink)}
 .ckb-btn.ckb-l{flex:0 0 100%;background:none;border-color:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:4px;padding:8px 0 2px}
 body.ck-open .lhint{display:none}
+
+/* ---------- UltraPixel Studio: hero button, compact header button, homepage section ---------- */
+/* studio button: a dark pill like "Talk to us", with the spectrum line always on its edge */
+.cta.pill.spec{background:linear-gradient(var(--ink),var(--ink)) padding-box,var(--spec) border-box;color:var(--cer)}
+.cta.pill.spec:hover{background:linear-gradient(#24282B,#24282B) padding-box,var(--spec) border-box}
+/* hero: the buttons may run wider than the headline column (two per row on desktop), never under the label */
+@media(min-width:900px){.hero .ctas{width:max-content;max-width:min(660px,calc(50vw - var(--gut) - 24px));gap:14px 18px}}
+/* short desktop windows (laptops, 1024x768): the whole first screen fits, buttons included */
+@media(min-width:900px) and (max-height:860px){
+  #film .panel.hero h1{font-size:clamp(38px,min(6.6vw,8.2vh),110px)}
+  html[lang=de] #film .panel.hero h1{font-size:clamp(32px,min(4.8vw,6.6vh),80px)}
+  #film .panel.hero p{margin-top:12px}.hero .ctas{margin-top:20px}.hero .sys{margin-top:18px}
+}
+@media(min-width:900px) and (max-height:800px){.hero .sys .mi.dim{display:none}}
+@media(max-width:899px){.hero .ctas{gap:12px 22px}}
+/* header, menu collapsed: compact studio button next to "Get your price" */
+.nav2 .scta{display:none}
+@media(max-width:1380px){
+  .nav2 .scta{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border-radius:999px;padding:9px 15px;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--ink);
+    background:linear-gradient(var(--cer),var(--cer)) padding-box,var(--spec) border-box;border:1px solid transparent}
+  .nav2 .scta .s{display:none}
+}
+@media(max-width:1180px){.nav2 .scta .l{display:none}.nav2 .scta .s{display:inline}}
+@media(max-width:640px){.nav2 .scta{padding:8px 10px;font-size:10px;letter-spacing:.06em}.nav2 .right{gap:8px}.nav2 .lsw a{letter-spacing:.06em}}
+@media(max-width:380px){.nav2 .scta{padding:8px 8px}}
+@media(max-width:350px){.nav2 .scta{display:none}}
+/* homepage section */
+.stu{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;align-items:center}
+.stu-t{grid-column:1/7;display:grid;gap:clamp(20px,2.4vw,30px);justify-items:start}
+.stu.noimg .stu-t{grid-column:1/10}
+.stu .h2{font-size:clamp(32px,3.9vw,64px);line-height:1;text-wrap:balance}
+.stu .h2 span{color:var(--tgl)}
+.stu .lead{max-width:52ch}
+.stu-s{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;width:100%}
+.stu-s li{border-top:1px solid var(--hair);padding-top:14px;display:grid;gap:8px;align-content:start}
+.stu-s li b{color:var(--tgt);font-weight:400}
+.stu-s li span{font:500 clamp(16px,1.3vw,19px)/1.25 var(--body);color:var(--ink)}
+.stu .ctas{margin-top:4px}
+.stu-ai{margin:0}
+.stu-f{grid-column:8/-1;margin:0;position:relative;overflow:hidden;background:var(--white)}
+.stu-f img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+@media(max-width:900px){.stu-t,.stu.noimg .stu-t,.stu-f{grid-column:1/-1}.stu-f{max-width:560px}}
+@media(max-width:600px){
+  .stu-s{grid-template-columns:1fr;gap:0}.stu-s li{grid-template-columns:34px 1fr;padding:13px 0;align-items:baseline}
+  .stu .ctas{width:100%;flex-direction:column;align-items:stretch;gap:18px}.stu .ctas .cta.pill{justify-content:center;text-align:center}.stu .ctas .cta:not(.pill){align-self:flex-start}
+}
+/* phones: the language switch moves into the menu, so logo, studio and price buttons fit in the bar */
+.nav2 .mlsw{display:none}
+@media(max-width:460px){
+  .nav2 .right .lsw{display:none}
+  .nav2 .mlsw{display:flex;gap:26px;padding:17px 0 4px}
+  .nav2 .mlsw a{border:0;padding:0;color:var(--gra)}.nav2 .mlsw a[aria-current]{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+  .nav2 .scta,.nav2 .pcta{padding:8px 11px}
+}

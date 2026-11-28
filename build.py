@@ -334,7 +334,9 @@ def consent_ml(C, P):
 def shell_ml(C, P, path, meta, body, extra_head="", extra_foot="", cls="", langs=None):
     s, ui = C["site"], C["ui"]; url = pub(C, C["lang"], path[len(P) - 1:]) if path.endswith("/") else s["url"].rstrip("/") + path
     ui = dict(ui, sustain=C["sustainability"]["nav"])
-    studio = (f'<a class="price" href="{e(studio_link(C))}">{e(ui["studioNav"])}</a>' if s.get("studioUrl") else "")
+    studio = (f'<a class="price" href="{e(studio_link(C, "header"))}">{e(ui["studioNav"])}</a>' if s.get("studioUrl") else "")
+    # narrow screens (menu collapsed): a compact studio button next to "Get your price", outside the menu
+    scta = (f'<a class="scta" href="{e(studio_link(C, "header-compact"))}" data-loc="header"><span class="l">{e(ui["studioNav"])}</span><span class="s">Studio</span> ↗</a>' if s.get("studioUrl") else "")
     nav = studio + f'<a class="price" href="{P}quote/">{e(ui["priceNav"])}</a>' + "".join(f'<a href="{h}">{e(ui[k])}</a>' for k, h in (("sectors", f"{P}#sectors"), ("technologies", f"{P}technologies/"), ("work", f"{P}work/"), ("sustain", f"{P}sustainability/"), ("about", f"{P}about/"), ("contact", f"{P}contact/")))
     contact = "".join(f"<li>{x}</li>" for x in (
         *[f'<strong>{e(n)}</strong><br>' + "<br>".join(e(l) for l in ls) + (f'<br>{e(ui["vat"])} {e(s["vatID"][2:] if C["lang"] == "it" else s["vatID"])}' if n == s["legalName"] else "") for _, n, ls in office_cards(C)], f'<a href="mailto:{e(s["email"])}">{e(s["email"])}</a>' if s["email"] else "", f'<a href="tel:{e(s["phone"].replace(" ", ""))}">{e(s["phone"])}</a>' if s["phone"] else "",
@@ -363,8 +365,8 @@ def shell_ml(C, P, path, meta, body, extra_head="", extra_foot="", cls="", langs
 <body class="{cls}">
 <header class="nav2" id="nav2">
   <a class="logo" href="{P}" aria-label="UltraPixel"><img src="/assets/logo.png" alt="UltraPixel" width="370" height="133"></a>
-  <nav id="nav">{nav}<a class="only-m" href="{P}samples/">{e(ui["requestSamples"])} ↗</a></nav>
-  <div class="right"><a class="pcta" href="{P}quote/"><span class="l">{e(ui["priceCta"])}</span><span class="s">{e(ui["priceShort"])}</span> ↗</a><div class="lsw" aria-label="{e(ui["language"])}">{"".join(f"""<a href="{lhref(l, path, P, langs)}" hreflang="{l}" lang="{l}"{' aria-current="true"' if l == C["lang"] else ""}>{l.upper()}</a>""" for l in LANGS)}</div>
+  <nav id="nav">{nav}<a class="only-m" href="{P}samples/">{e(ui["requestSamples"])} ↗</a><div class="mlsw" aria-label="{e(ui["language"])}">{"".join(f"""<a href="{lhref(l, path, P, langs)}" hreflang="{l}" lang="{l}"{' aria-current="true"' if l == C["lang"] else ""}>{l.upper()}</a>""" for l in LANGS)}</div></nav>
+  <div class="right">{scta}<a class="pcta" href="{P}quote/"><span class="l">{e(ui["priceCta"])}</span><span class="s">{e(ui["priceShort"])}</span> ↗</a><div class="lsw" aria-label="{e(ui["language"])}">{"".join(f"""<a href="{lhref(l, path, P, langs)}" hreflang="{l}" lang="{l}"{' aria-current="true"' if l == C["lang"] else ""}>{l.upper()}</a>""" for l in LANGS)}</div>
   <a class="cta" href="{P}samples/">{e(ui["requestSamples"])} ↗</a></div>
   <button class="burger" id="burger" aria-expanded="false" aria-controls="nav">{e(ui["menu"])}</button>
 </header>
@@ -431,10 +433,28 @@ def net_map(C):
             f'<text x="{tx+12}" y="{ty+20}" font-family="DM Mono,monospace" font-size="11" letter-spacing="1.6" fill="#101214">TRIESTE</text></svg>')
 
 
+def studio_home(C, P):
+    """Homepage section on UltraPixel Studio (after the sectors, before the technologies). Texts: content/tools.json labelDesign.<lang>.home,
+    taken from the label design page; image: labelDesign.homeImage (only an image already approved for the label design page)."""
+    sh = C.get("studioHome")
+    if not sh or not C["site"].get("studioUrl"):
+        return ""
+    u, img, slug = sh["home"], sh.get("image", ""), sh["slug"]
+    steps = "".join(f'<li><b class="mi">{i:02d}</b><span>{e(x)}</span></li>' for i, x in enumerate(u["steps"], 1))
+    fig = (f'<figure class="stu-f" data-light><img src="/assets/{e(img)}" alt="{e(u["alt"])}" loading="lazy" width="900" height="1125"></figure>' if img else "")
+    return (f'<section class="sec stu{"" if img else " noimg"}" id="studio" aria-labelledby="stu-h"><div class="stu-t">'
+            f'<span class="mi">UltraPixel Studio</span><h2 class="h2 rv" id="stu-h">{e(u["h2a"])} <span>{e(u["h2b"])}</span></h2>'
+            f'<p class="lead">{e(u["p"])}</p><ol class="stu-s">{steps}</ol>'
+            f'<div class="ctas"><a class="cta pill spec" href="{e(studio_link(C, "home-studio"))}" data-loc="home-studio">{e(C["ui"]["studioNav"])} ↗</a>'
+            f'<a class="cta" href="{P}{slug}/">{e(u["how"])} →</a></div><p class="mi dim stu-ai">{e(u["ai"])}</p></div>{fig}</section>\n<hr class="spl">')
+
+
 def home_ml(C, P):
     h, ui = C["home"], C["ui"]; he = h["hero"]
     hero = (f'<div class="panel hero on" data-c="0"><span class="mono">{e(he["tag"])}</span><h1>{e(he["h1a"])} <em>{e(he["h1b"])}</em></h1><p>{e(he["sub"])}</p>'
-            f'<div class="ctas"><a class="cta pill" href="{P}contact/">{e(ui["talkToUs"])} →</a><a class="cta pill ghost" href="{P}samples/">{e(ui["requestSamples"])} ↗</a><a class="cta" href="{P}work/">{e(ui["exploreWork"])} ↗</a></div>'
+            f'<div class="ctas"><a class="cta pill" href="{P}contact/">{e(ui["talkToUs"])} →</a>'
+            + (f'<a class="cta pill spec" href="{e(studio_link(C, "home-hero"))}" data-loc="home-hero">{e(ui["studioNav"])} ↗</a>' if C["site"].get("studioUrl") else "")
+            + f'<a class="cta pill ghost" href="{P}samples/">{e(ui["requestSamples"])} ↗</a><a class="cta" href="{P}work/">{e(ui["exploreWork"])} ↗</a></div>'
             f'<div class="sys"><span class="mi">{e(he["chain"])}</span><span class="mi dim">{e(he["sectors"])}</span></div></div>')
     rail = '<div class="rail" id="rail">' + "".join(f'<span data-c="{i+1}">{i+1:02d} {e(n.upper())}</span>' for i, n in enumerate(h["rail"])) + '</div><span class="mi tag-sys">UP / SEQ 01–08</span>'
     fm = C["film"]; panels = ""
@@ -485,7 +505,7 @@ def home_ml(C, P):
 </section>
 <hr class="spl">
 <section class="sec" id="sectors">{top(h["sectors"]["eyebrow"], h["sectors"]["h2"], h["sectors"]["p"])}{scenes}</section>
-<hr class="spl">
+<hr class="spl">{studio_home(C, P)}
 <section class="sec w"><div class="net"><h2 class="mega rv">{e(po["mega"])}</h2>
  <div class="txt"><span class="mi">{e(po["chain"])}</span><p class="lead" style="color:var(--ink)">{e(po["h2"])}</p><p class="lead">{e(po["p"])}</p><span class="mi dim">{e(po["tag"])}</span></div>{net_map(C)}</div></section>
 <hr class="spl">
@@ -1185,6 +1205,8 @@ def build(launch=False):
             C["blogNav"] = B["ui"][lang]["nav"]
         if TL and "labelDesign" in TL and lang in TL["labelDesign"]:
             C["designNav"] = (TL["labelDesign"][lang]["foot"], TL["labelDesign"]["slug"])
+            if "home" in TL["labelDesign"][lang]:
+                C["studioHome"] = {"home": TL["labelDesign"][lang]["home"], "image": TL["labelDesign"].get("homeImage", ""), "slug": TL["labelDesign"]["slug"]}
         if lang == HOME:
             C0 = C
         if lang == DEFAULT:

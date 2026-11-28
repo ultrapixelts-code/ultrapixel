@@ -456,7 +456,20 @@
     ]
    ],
    "foot": "Label design (AI studio)",
-   "llms": "UltraPixel also designs labels from scratch. Its AI label studio (studio.ultrapixel.it) turns a customer's brief, photos, logo or sketch into three label design proposals shown on the customer's own container in about 2–3 minutes; the customer chooses one, and UltraPixel sends the price and the final print proof within one working day, prepares the print-ready file and prints the labels. The first 2 rounds of proposals are free; further rounds cost €39 + VAT for 10, deducted from the print order."
+   "llms": "UltraPixel also designs labels from scratch. Its AI label studio (studio.ultrapixel.it) turns a customer's brief, photos, logo or sketch into three label design proposals shown on the customer's own container in about 2–3 minutes; the customer chooses one, and UltraPixel sends the price and the final print proof within one working day, prepares the print-ready file and prints the labels. The first 2 rounds of proposals are free; further rounds cost €39 + VAT for 10, deducted from the print order.",
+   "home": {
+    "h2a": "Design your label.",
+    "h2b": "We make it print-ready and print it.",
+    "p": "No designer, or only a rough sketch? You describe the product; in a few minutes you see three proposals on your own container. The file of the chosen proposal goes to our prepress designer, who makes it print-ready, and we print the labels in Trieste.",
+    "steps": [
+     "Describe the product",
+     "Choose a proposal",
+     "We prepare the file and print"
+    ],
+    "how": "How it works",
+    "ai": "Proposals are generated with artificial intelligence.",
+    "alt": "Studio label proposal on a bottle"
+   }
   },
   "it": {
    "title": "Progettazione grafica etichette con l'AI e stampa | UltraPixel",
@@ -552,7 +565,20 @@
      "/quote/"
     ]
    ],
-   "foot": "Grafica etichette (studio AI)"
+   "foot": "Grafica etichette (studio AI)",
+   "home": {
+    "h2a": "Disegna la tua etichetta.",
+    "h2b": "Noi la prepariamo per la stampa e la stampiamo.",
+    "p": "Non hai un grafico, o hai solo una bozza? Tu descrivi il prodotto; in pochi minuti vedi tre proposte sul tuo contenitore. Il file della proposta scelta arriva al nostro grafico di prestampa, che lo rende pronto per la stampa, e stampiamo le etichette a Trieste.",
+    "steps": [
+     "Racconta il prodotto",
+     "Scegli una proposta",
+     "Prepariamo il file e stampiamo"
+    ],
+    "how": "Come funziona",
+    "ai": "Le proposte sono generate con l'intelligenza artificiale.",
+    "alt": "Proposta di etichetta dello studio su una bottiglia"
+   }
   },
   "fr": {
    "title": "Création graphique d'étiquettes par IA et impression | UltraPixel",
@@ -648,7 +674,20 @@
      "/quote/"
     ]
    ],
-   "foot": "Création d'étiquettes (studio IA)"
+   "foot": "Création d'étiquettes (studio IA)",
+   "home": {
+    "h2a": "Dessinez votre étiquette.",
+    "h2b": "Nous la préparons pour l'impression et l'imprimons.",
+    "p": "Pas de graphiste, ou seulement une ébauche ? Vous décrivez le produit ; en quelques minutes vous voyez trois propositions sur votre contenant. Le fichier de la proposition choisie va à notre graphiste prépresse, qui le rend prêt à imprimer, et nous imprimons les étiquettes à Trieste.",
+    "steps": [
+     "Décrivez le produit",
+     "Choisissez une proposition",
+     "Nous préparons le fichier et imprimons"
+    ],
+    "how": "Comment ça marche",
+    "ai": "Les propositions sont générées par intelligence artificielle.",
+    "alt": "Proposition d'étiquette du studio sur une bouteille"
+   }
   },
   "de": {
    "title": "Etikettengestaltung mit KI und Etikettendruck | UltraPixel",
@@ -744,7 +783,21 @@
      "/quote/"
     ]
    ],
-   "foot": "Etikettengestaltung (KI-Studio)"
-  }
+   "foot": "Etikettengestaltung (KI-Studio)",
+   "home": {
+    "h2a": "Gestalten Sie Ihr Etikett.",
+    "h2b": "Wir machen es druckfertig und drucken es.",
+    "p": "Kein Grafiker oder nur ein grober Entwurf? Sie beschreiben das Produkt; in wenigen Minuten sehen Sie drei Vorschläge auf Ihrem Behälter. Die Datei des gewählten Vorschlags geht an unseren Druckvorstufen-Grafiker, der sie druckfertig macht, und wir drucken die Etiketten in Triest.",
+    "steps": [
+     "Beschreiben Sie das Produkt",
+     "Wählen Sie einen Vorschlag",
+     "Wir bereiten die Datei vor und drucken"
+    ],
+    "how": "So funktioniert es",
+    "ai": "Die Vorschläge werden mit künstlicher Intelligenz erstellt.",
+    "alt": "Etikettenvorschlag des Studios auf einer Flasche"
+   }
+  },
+  "homeImage": ""
  }
 }
