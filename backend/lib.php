@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 const STATUSES = ['new', 'contacted', 'samples_sent', 'quoted', 'won', 'lost', 'spam'];
 const LEAD_FIELDS = ['name', 'company', 'country', 'email', 'sector', 'request_type', 'message', 'lang', 'source_page', 'landing_page', 'referrer', 'utm_source', 'utm_medium', 'utm_campaign', 'gclid'];
-const EVENTS = ['page_view', 'cta_click', 'form_start', 'form_success', 'form_error'];
+const EVENTS = ['page_view', 'cta_click', 'form_start', 'form_success', 'form_error', 'page_leave'];
 const EXPORT = ['id', 'created_at', 'status', 'name', 'company', 'country', 'email', 'sector', 'request_type', 'message', 'lang', 'source', 'utm_source', 'utm_medium', 'utm_campaign', 'referrer', 'landing_page', 'source_page', 'gclid', 'notes', 'updated_at'];
 
 function cfg(): array {
