@@ -10084,6 +10084,389 @@
      ]
     ]
    }
+  },
+  {
+   "slug": "olive-oil-label-requirements",
+   "date": "2026-11-28",
+   "updated": "2026-11-28",
+   "image": "c-food-oil.webp",
+   "legal": true,
+   "author": {
+    "name": "Gabriele Russian",
+    "role": {
+     "it": "Fondatore, UltraPixel",
+     "en": "Founder, UltraPixel"
+    }
+   },
+   "it": {
+    "kicker": "Normativa",
+    "title": "Etichetta dell'olio extravergine d'oliva: indicazioni obbligatorie | UltraPixel",
+    "description": "Cosa deve esserci sull'etichetta dell'olio extravergine d'oliva: denominazione, frase sulla categoria, origine, conservazione, annata, acidità, dichiarazione nutrizionale. Regolamento (UE) 2022/2104.",
+    "h1": "Etichetta dell'olio extravergine d'oliva: indicazioni obbligatorie",
+    "about": "Etichettatura dell'olio extravergine di oliva secondo il Regolamento delegato (UE) 2022/2104 e il Regolamento (UE) 1169/2011",
+    "keywords": [
+     "etichetta olio extravergine",
+     "etichetta olio evo obbligatoria",
+     "etichette bottiglie olio",
+     "origine olio etichetta",
+     "annata olio etichetta",
+     "regolamento 2022/2104 etichettatura"
+    ],
+    "answer": "Sull'etichetta dell'olio extravergine d'oliva devono esserci: la **denominazione** \"olio extra vergine di oliva\", la frase sulla categoria **\"olio di oliva di categoria superiore ottenuto direttamente dalle olive e unicamente mediante procedimenti meccanici\"**, la **designazione dell'origine**, le **istruzioni per proteggere l'olio da luce e calore**, più le indicazioni generali del Regolamento (UE) 1169/2011: peso o volume netto, termine minimo di conservazione, lotto, responsabile e dichiarazione nutrizionale. Denominazione e origine vanno insieme nel campo visivo principale.",
+    "takeaways": [
+     "Denominazione e origine devono stare insieme nel campo visivo principale.",
+     "La frase sulla categoria è obbligatoria, ma non deve per forza stare accanto alla denominazione.",
+     "Per le miscele si usano diciture fisse: oli dell'Unione, oli non dell'Unione, oppure entrambi.",
+     "L'annata si può indicare solo se il 100% dell'olio viene da quella raccolta.",
+     "L'acidità si può scrivere solo insieme a perossidi, cere e assorbimento UV, con caratteri della stessa dimensione.",
+     "Confezioni per il consumatore: al massimo 5 litri, con una chiusura che si rompe alla prima apertura."
+    ],
+    "sections": [
+     {
+      "h": "Le indicazioni in una tabella",
+      "blocks": [
+       {
+        "table": {
+         "caption": "Sintesi a scopo informativo; verifica il testo ufficiale e le norme nazionali per il tuo prodotto.",
+         "head": [
+          "Indicazione",
+          "Cosa scrivere",
+          "Riferimento"
+         ],
+         "rows": [
+          [
+           "Denominazione",
+           "\"Olio extra vergine di oliva\"",
+           "Reg. (UE) 1308/2013 all. VII; Reg. 2022/2104 art. 6"
+          ],
+          [
+           "Informazione sulla categoria",
+           "\"Olio di oliva di categoria superiore ottenuto direttamente dalle olive e unicamente mediante procedimenti meccanici\"",
+           "Reg. 2022/2104 art. 6(2)"
+          ],
+          [
+           "Origine",
+           "Stato membro, Unione o paese terzo; per le miscele le diciture fisse UE / non UE; oppure la DOP o IGP",
+           "Reg. 2022/2104 art. 8"
+          ],
+          [
+           "Campo visivo",
+           "Denominazione e origine insieme nel campo visivo principale, in caratteri uniformi",
+           "Reg. 2022/2104 art. 5"
+          ],
+          [
+           "Conservazione",
+           "Istruzioni per proteggere l'olio dal calore e dalla luce",
+           "Reg. 2022/2104 art. 7"
+          ],
+          [
+           "Annata (facoltativa)",
+           "Solo se il 100% viene da una raccolta: campagna di commercializzazione, oppure mese e anno",
+           "Reg. 2022/2104 art. 11"
+          ],
+          [
+           "Acidità (facoltativa)",
+           "Solo insieme a perossidi, cere e assorbimento UV, stessa dimensione dei caratteri e stesso campo visivo",
+           "Reg. 2022/2104 art. 10"
+          ],
+          [
+           "Quantità netta, TMC, lotto, responsabile",
+           "Come per tutti gli alimenti preimballati",
+           "Reg. 1169/2011 art. 9; Dir. 2011/91/UE"
+          ],
+          [
+           "Dichiarazione nutrizionale",
+           "Prevista dal regolamento sull'informazione alimentare, con l'esenzione per piccole quantità fornite direttamente dal produttore",
+           "Reg. 1169/2011 art. 9, allegato V punto 19"
+          ],
+          [
+           "Confezione",
+           "Massimo 5 litri, chiusura che perde l'integrità alla prima apertura",
+           "Reg. 2022/2104 art. 4"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "h": "Denominazione e frase sulla categoria",
+      "blocks": [
+       "La denominazione è \"olio extra vergine di oliva\". In etichetta deve comparire anche, in modo chiaro e indelebile, la frase che descrive la categoria: \"olio di oliva di categoria superiore ottenuto direttamente dalle olive e unicamente mediante procedimenti meccanici\". Per l'olio vergine la frase è la stessa senza \"di categoria superiore\". La frase non deve per forza stare accanto alla denominazione.",
+       "Attenzione alle miscele tra extravergine e vergine: secondo una circolare del Ministero dell'agricoltura di luglio 2026, venderle come extravergine è fuorviante per il consumatore."
+      ]
+     },
+     {
+      "h": "Origine: come scriverla",
+      "blocks": [
+       "L'origine è obbligatoria per l'extravergine. Se l'olio viene da un solo paese si indica lo Stato membro, l'Unione o il paese terzo, per esempio \"Italia\". Per le miscele si usa una delle diciture previste dal regolamento: oli di oliva originari dell'Unione, non originari dell'Unione, oppure originari e non originari dell'Unione. Al posto di queste si può usare la DOP o l'IGP, se l'olio la possiede.",
+       "L'origine corrisponde al luogo in cui le olive sono state raccolte e in cui si trova il frantoio. Se le olive sono state raccolte in un paese diverso da quello della molitura, l'etichetta lo deve dire con una frase del tipo \"olio extra vergine di oliva ottenuto in Italia da olive raccolte in Grecia\".",
+       "Denominazione e origine vanno insieme nel campo visivo principale, cioè la parte della bottiglia che si vede per prima, e ciascuna in caratteri uniformi. Possono stare su una o più etichette o direttamente sul contenitore."
+      ]
+     },
+     {
+      "h": "Conservazione e annata",
+      "blocks": [
+       "L'etichetta deve dare istruzioni per conservare l'olio al riparo dal calore e dalla luce. Per questo quasi tutte le bottiglie riportano una frase come \"conservare in luogo fresco e asciutto, al riparo dalla luce\".",
+       "L'annata è facoltativa. Si può indicare solo se tutto l'olio viene dalla stessa raccolta, come campagna di commercializzazione (per esempio 2025/2026) oppure come mese e anno di raccolta, in quest'ordine. Il mese è quello in cui l'olio è stato estratto."
+      ]
+     },
+     {
+      "h": "Indicazioni facoltative e le loro condizioni",
+      "blocks": [
+       {
+        "ul": [
+         "**Prima spremitura a freddo:** solo per olio ottenuto sotto i 27 °C con una prima spremitura meccanica della pasta, con presse idrauliche tradizionali.",
+         "**Estratto a freddo:** solo per olio ottenuto sotto i 27 °C per filtrazione o centrifugazione della pasta.",
+         "**Caratteristiche organolettiche** (fruttato, amaro, piccante): solo con i termini previsti dalla normativa e se supportate dal metodo ufficiale di assaggio.",
+         "**Acidità massima:** solo insieme ai valori massimi di perossidi, cere e assorbimento nell'ultravioletto attesi alla data del termine minimo di conservazione, con caratteri della stessa dimensione e nello stesso campo visivo."
+        ]
+       }
+      ]
+     },
+     {
+      "h": "Bottiglia, peso e leggibilità",
+      "blocks": [
+       "Le confezioni per il consumatore non possono superare i 5 litri e devono avere una chiusura che perde l'integrità alla prima apertura. Le indicazioni obbligatorie devono avere un'altezza minima della x di 1,2 mm, oppure 0,9 mm se la superficie maggiore è sotto gli 80 cm²: vedi la guida sulla [dimensione minima dei caratteri](/blog/eu-food-label-minimum-font-size/).",
+       "Sulle bottiglie d'olio l'etichetta deve resistere anche alle colature: conviene parlarne con l'etichettificio quando scegli materiale e adesivo. Poi puoi [scoprire quanto costano le tue etichette](/quote/), [chiedere i campioni](/samples/) o vedere le [etichette alimentari](/food-labels/)."
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "La frase \"di categoria superiore\" deve stare vicino alla denominazione?",
+      "No. Deve comparire in etichetta in modo chiaro e indelebile, ma il regolamento non chiede che stia accanto alla denominazione."
+     ],
+     [
+      "Posso scrivere l'annata se mescolo olio di due raccolte?",
+      "No. L'annata si può indicare solo se il 100% dell'olio viene dalla stessa raccolta."
+     ],
+     [
+      "Posso scrivere solo l'acidità?",
+      "No. L'acidità massima si può indicare solo insieme ai valori massimi di perossidi, cere e assorbimento UV, nello stesso campo visivo e con caratteri della stessa dimensione."
+     ],
+     [
+      "Le olive sono greche ma frango in Italia: cosa scrivo?",
+      "L'etichetta deve indicare che l'olio è ottenuto in Italia da olive raccolte in Grecia."
+     ]
+    ],
+    "related": [
+     [
+      "Etichette alimentari",
+      "/food-labels/"
+     ],
+     [
+      "Etichette per alimenti, freddo e umidità",
+      "/food-labels-cold-humidity/"
+     ],
+     [
+      "Dimensione minima dei caratteri sulle etichette alimentari",
+      "/blog/eu-food-label-minimum-font-size/"
+     ],
+     [
+      "Scopri quanto costano le tue etichette",
+      "/quote/"
+     ]
+    ],
+    "sources": [
+     [
+      "Regolamento delegato (UE) 2022/2104 sulle norme di commercializzazione dell'olio di oliva — EUR-Lex (consultato il 28/11/2026)",
+      "https://eur-lex.europa.eu/eli/reg_del/2022/2104/oj?locale=it"
+     ],
+     [
+      "Testo pubblicato nella Gazzetta ufficiale UE L 284 del 4/11/2022 (consultato il 28/11/2026)",
+      "https://www.boe.es/doue/2022/284/L00001-00022.pdf"
+     ],
+     [
+      "Regolamento (UE) n. 1169/2011, testo consolidato — EUR-Lex (consultato il 28/11/2026)",
+      "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:02011R1169-20180101"
+     ],
+     [
+      "Direttiva 2011/91/UE sul lotto — EUR-Lex (consultato il 28/11/2026)",
+      "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32011L0091"
+     ],
+     [
+      "MASAF, circolare del 16/07/2026 sulle miscele di olio extra vergine e vergine (consultato il 28/11/2026)",
+      "https://www.unionalimentari.com/wp-content/uploads/2026/07/MASAF-Circolare-16.7.26-miscelazione-olio-extra-vergine-e-vergine.pdf"
+     ]
+    ]
+   }
+  },
+  {
+   "slug": "custom-label-prices",
+   "date": "2026-11-28",
+   "updated": "2026-11-28",
+   "image": "c-food-jams.webp",
+   "legal": false,
+   "author": {
+    "name": "Gabriele Russian",
+    "role": {
+     "it": "Fondatore, UltraPixel",
+     "en": "Founder, UltraPixel"
+    }
+   },
+   "it": {
+    "kicker": "Prezzi",
+    "title": "Quanto costano le etichette personalizzate: cosa fa il prezzo | UltraPixel",
+    "description": "Da cosa dipende il prezzo delle etichette adesive personalizzate: quantità, formato, materiale, nobilitazioni, numero di versioni e impianti. E come avere un prezzo in un minuto da foto o file.",
+    "h1": "Quanto costano le etichette personalizzate: cosa fa il prezzo",
+    "about": "Fattori che determinano il prezzo delle etichette adesive personalizzate in bobina",
+    "keywords": [
+     "quanto costano le etichette personalizzate",
+     "prezzo etichette adesive personalizzate",
+     "stampa etichette prezzi",
+     "etichette personalizzate prezzo",
+     "costo etichette vino",
+     "preventivo etichette"
+    ],
+    "answer": "Il prezzo delle etichette personalizzate dipende soprattutto da **quantità**, **formato**, **materiale** e **nobilitazioni** (oro a caldo, rilievo, vernici). Contano anche il **numero di versioni** e gli eventuali **impianti una tantum**, come una fustella per una forma nuova. Più etichette stampi nello stesso ordine, più scende il prezzo di ciascuna. Per un prezzo sul tuo caso, carica una foto o il file dell'etichetta nella [pagina prezzo](/quote/) e indica la quantità.",
+    "takeaways": [
+     "La quantità è la leva più forte: il costo di avvio si divide su più etichette.",
+     "A parità di quantità, formato e materiale spostano il prezzo più della grafica.",
+     "Ogni nobilitazione aggiunge un passaggio di lavorazione e, a volte, un impianto.",
+     "Una forma nuova può richiedere una fustella, che si paga una volta sola.",
+     "In stampa digitale più versioni dello stesso formato si possono stampare nello stesso ordine.",
+     "Per confrontare due preventivi servono le stesse specifiche: formato, materiale, finiture, quantità, bobina."
+    ],
+    "sections": [
+     {
+      "h": "I fattori del prezzo in una tabella",
+      "blocks": [
+       {
+        "table": {
+         "caption": "Indicativo: il peso di ogni fattore cambia da lavoro a lavoro.",
+         "head": [
+          "Fattore",
+          "Effetto sul prezzo",
+          "Cosa puoi fare"
+         ],
+         "rows": [
+          [
+           "Quantità",
+           "Il costo di avvio si divide su più pezzi: più ne stampi, meno costa ciascuna",
+           "Ordina il fabbisogno di più mesi, se l'etichetta non cambia"
+          ],
+          [
+           "Formato",
+           "Etichette più grandi usano più materiale e ne stanno meno per metro",
+           "Verifica se qualche millimetro in meno basta"
+          ],
+          [
+           "Materiale",
+           "Le carte da vino goffrate e i film speciali costano più della carta patinata standard",
+           "Scegli il materiale in base all'uso reale: frigorifero, olio, secchiello"
+          ],
+          [
+           "Nobilitazioni",
+           "Oro a caldo, rilievo e vernici aggiungono passaggi e a volte impianti",
+           "Concentra l'effetto su un elemento, non su tutta l'etichetta"
+          ],
+          [
+           "Forma",
+           "Una forma nuova può richiedere una fustella, pagata una volta",
+           "Usa una forma e un formato già esistenti quando puoi"
+          ],
+          [
+           "Versioni",
+           "Più grafiche nello stesso ordine; in digitale lo stesso formato si stampa insieme",
+           "Raggruppa le varianti (gusti, annate, lingue) in un solo ordine"
+          ],
+          [
+           "Bobina",
+           "Anima, diametro e senso di avvolgimento devono andare con la tua etichettatrice",
+           "Indica subito i dati della macchina: evita ristampe"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "h": "Perché la quantità conta così tanto",
+      "blocks": [
+       "Ogni lavoro ha una parte di costo fissa: preparazione del file, avviamento della macchina, controllo del colore, eventuale impianto. Questa parte non cambia se stampi 500 o 5.000 etichette. Per questo il prezzo di una singola etichetta scende molto quando la quantità sale.",
+       "Chi produce vino, miele o olio spesso ha fabbisogni piccoli per ogni etichetta. La stampa digitale aiuta: non servono lastre, e si possono stampare quantità piccole senza costi di avvio elevati. Vedi il confronto tra [stampa digitale e flexo](/blog/digital-vs-flexo-label-printing/)."
+      ]
+     },
+     {
+      "h": "Materiale e nobilitazioni",
+      "blocks": [
+       "Il materiale incide sul prezzo e sulla resa. Una carta patinata standard costa meno di una carta da vino goffrata o di un film trasparente. Ma un'etichetta che si stacca nel secchiello o si macchia d'olio costa di più, perché va ristampata. Scegli il materiale in base a dove finisce il prodotto.",
+       "Le nobilitazioni, come la [stampa a caldo](/hot-foil-labels/) e il [rilievo](/embossed-labels/), danno valore percepito ma aggiungono passaggi. Un effetto su logo o nome dà spesso lo stesso risultato visivo di un effetto su tutta la superficie. Il confronto è nella guida alle [nobilitazioni](/blog/premium-label-finishes-compared/)."
+      ]
+     },
+     {
+      "h": "Versioni, forme e impianti",
+      "blocks": [
+       "Se hai più varianti dello stesso prodotto, stampale nello stesso ordine: in digitale lo stesso formato con la stessa forma si gestisce come un lavoro unico. Una forma nuova (ovale, sagomata) può richiedere una fustella, che si paga una volta e poi resta per i riordini. Lo stesso vale per gli impianti del rilievo."
+      ]
+     },
+     {
+      "h": "Cinque errori che fanno spendere di più",
+      "blocks": [
+       {
+        "ul": [
+         "**Ordinare poco e spesso** la stessa etichetta: ogni riordine paga di nuovo l'avvio. Se il testo non cambia, conviene una quantità che copra più mesi.",
+         "**Cambiare formato a ogni prodotto:** formati diversi possono voler dire fustelle diverse. Tenere uno o due formati per tutta la linea semplifica e costa meno.",
+         "**Scegliere il materiale solo dal campione in mano:** un'etichetta che si stacca in frigorifero o si macchia d'olio va ristampata. Indica dove andrà il prodotto.",
+         "**Dimenticare i dati della bobina:** anima, diametro esterno e senso di svolgimento sbagliati fermano l'etichettatrice. Usa il [calcolatore dei rotoli](/label-roll-calculator/) e passa i dati della macchina.",
+         "**Mandare un file non pronto per la stampa:** testi non convertiti, immagini a bassa risoluzione o colori non definiti allungano i tempi e richiedono correzioni. Se non hai un grafico, lo puoi dire subito nella richiesta."
+        ]
+       }
+      ]
+     },
+     {
+      "h": "Come avere un prezzo in un minuto",
+      "blocks": [
+       {
+        "ol": [
+         "Apri la [pagina prezzo](/quote/).",
+         "Fai una foto dell'etichetta dal telefono o carica il file dal computer.",
+         "Indica la quantità: formato, materiale e finiture vengono letti dalla foto o dal file, e puoi correggerli.",
+         "Vedi subito il prezzo. Se ti va bene, mandi la richiesta con il file già allegato."
+        ]
+       },
+       "Per un confronto corretto tra fornitori, usa la [checklist per chiedere un preventivo](/blog/label-quote-specification-checklist/): stesse specifiche, stessi prezzi confrontabili. Vuoi toccare i materiali prima? [Chiedi i campioni](/samples/)."
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "Qual è la cosa che fa scendere di più il prezzo?",
+      "La quantità: il costo di avvio si divide su più etichette. Subito dopo vengono formato e materiale."
+     ],
+     [
+      "Le nobilitazioni costano molto?",
+      "Aggiungono passaggi di lavorazione e a volte un impianto una tantum. Limitarle a logo o nome riduce il costo e spesso mantiene l'effetto."
+     ],
+     [
+      "Più versioni nello stesso ordine costano di più?",
+      "In stampa digitale più versioni dello stesso formato e della stessa forma si possono stampare nello stesso ordine; il prezzo esatto lo vedi nella pagina prezzo."
+     ],
+     [
+      "Come confronto due preventivi?",
+      "Chiedi a entrambi le stesse specifiche: formato, materiale, finiture, quantità, dati della bobina. Solo così i prezzi sono confrontabili."
+     ]
+    ],
+    "related": [
+     [
+      "Scopri quanto costano le tue etichette",
+      "/quote/"
+     ],
+     [
+      "Come chiedere un preventivo per etichette",
+      "/blog/label-quote-specification-checklist/"
+     ],
+     [
+      "Stampa digitale o flexo",
+      "/blog/digital-vs-flexo-label-printing/"
+     ],
+     [
+      "Come ridurre i costi delle etichette",
+      "/blog/reduce-label-costs/"
+     ]
+    ]
+   }
   }
  ]
 }
