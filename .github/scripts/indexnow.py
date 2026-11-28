@@ -54,15 +54,18 @@ def snapshot(site, out):
     except Exception as e:
         log(f"previous sitemap not readable ({e}): every address of the new sitemap will count as new")
         return
-    open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8").write(xml)
     urls = list(entries(xml, site))
+    if not urls:   # e.g. a hosting firewall answering with its own page
+        log(f"the live sitemap of {site} lists none of its addresses, received: {xml[:300]!r}; every address will count as new")
+        return
+    open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8").write(xml)
 
     def h(u):
         try:
             return u, sha(get(u))
         except Exception:
             return u, None
-    with ThreadPoolExecutor(8) as ex:
+    with ThreadPoolExecutor(4) as ex:
         hashes = dict(ex.map(h, urls))
     json.dump(hashes, open(os.path.join(out, "pages.json"), "w"))
     log(f"snapshot of {site}: {len(urls)} addresses, {sum(v is not None for v in hashes.values())} pages read")
