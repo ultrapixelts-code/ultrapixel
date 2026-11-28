@@ -77,9 +77,11 @@ $to = $valid($_GET['to'] ?? null) ? $_GET['to'] : $presets['Last 7 days'][1];
 if ($to < $from) [$from, $to] = [$to, $from];
 if (count(days($from, $to)) > 400) $from = (new DateTimeImmutable($to))->modify('-399 day')->format('Y-m-d');
 $ex = ($_GET['own'] ?? '1') === '1';
+$sites = ['' => 'Both sites', 'ultrapixel.it' => 'ultrapixel.it', 'ultrapixel.fr' => 'ultrapixel.fr'];
+$site = array_key_exists((string)($_GET['site'] ?? ''), $sites) ? (string)($_GET['site'] ?? '') : '';
 
 $err = ''; $S = null;
-try { $S = site_report($from, $to, $ex); } catch (Throwable $e) { $err = 'Site statistics unavailable: ' . ($e instanceof RuntimeException ? $e->getMessage() : 'database error'); }
+try { $S = site_report($from, $to, $ex, $site); } catch (Throwable $e) { $err = 'Site statistics unavailable: ' . ($e instanceof RuntimeException ? $e->getMessage() : 'database error'); }
 $ST = studio_report($from, $to, $ex);
 
 // ---------- CSV download ----------
@@ -96,7 +98,7 @@ if (isset($_GET['csv'])) {
 }
 
 // ---------- page ----------
-$q = fn(array $x) => '?' . http_build_query(array_merge(['from' => $from, 'to' => $to, 'own' => $ex ? 1 : 0], $x));
+$q = fn(array $x) => '?' . http_build_query(array_merge(['from' => $from, 'to' => $to, 'own' => $ex ? 1 : 0, 'site' => $site], $x));
 $fmt = fn($v) => is_int($v) ? number_format($v, 0, '.', ',') : (string)$v;
 function table_html(array $t, callable $q, callable $fmt): string {
   $o = '<section class="t"><div class="th"><h3>' . h($t['title']) . '</h3><a class="dl" href="' . h($q(['csv' => $t['id']])) . '">Download CSV</a></div>';
@@ -133,7 +135,7 @@ function chart_svg(array $daily): string {
 $css = <<<CSS
 *{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#15171a;background:#fff}
 header{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid #e4e6e8;padding:12px 20px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
-header h1{font-size:17px;margin:0 12px 0 0}form.p{display:flex;flex-wrap:wrap;gap:8px;align-items:center}form.p input[type=date]{font:inherit;padding:5px 6px;border:1px solid #c9cdd1;border-radius:6px}
+header h1{font-size:17px;margin:0 12px 0 0}form.p{display:flex;flex-wrap:wrap;gap:8px;align-items:center}form.p select,form.p input[type=date]{font:inherit;padding:5px 6px;border:1px solid #c9cdd1;border-radius:6px}
 button,.btn{font:inherit;border:1px solid #2f5bd3;background:#2f5bd3;color:#fff;border-radius:6px;padding:5px 12px;cursor:pointer;text-decoration:none}
 .pre a{color:#2f5bd3;text-decoration:none;margin-right:10px;white-space:nowrap}.pre a.on{font-weight:600;text-decoration:underline}
 label.own{display:flex;gap:6px;align-items:center;white-space:nowrap}form.out{margin-left:auto}form.out button{background:#fff;color:#2f5bd3}
@@ -155,12 +157,13 @@ CSS;
 <title>UltraPixel — statistics</title><style nonce="<?= $nonce ?>"><?= $css ?></style></head><body>
 <header><h1>UltraPixel statistics</h1>
 <form class="p" method="get"><input type="date" name="from" value="<?= h($from) ?>" aria-label="From"> – <input type="date" name="to" value="<?= h($to) ?>" aria-label="To">
-<label class="own"><input type="checkbox" name="own" value="1" <?= $ex ? 'checked' : '' ?>> Exclude our own visits and tests</label><input type="hidden" name="own" value="0" disabled id="own0"><button>Show</button></form>
-<span class="pre"><?php foreach ($presets as $k => [$a, $b]) echo '<a class="' . ($a === $from && $b === $to ? 'on' : '') . '" href="' . h('?' . http_build_query(['from' => $a, 'to' => $b, 'own' => $ex ? 1 : 0])) . '">' . h($k) . '</a>'; ?></span>
+<label class="own"><input type="checkbox" name="own" value="1" <?= $ex ? 'checked' : '' ?>> Exclude our own visits and tests</label><input type="hidden" name="own" value="0" disabled id="own0">
+<select name="site" aria-label="Site"><?php foreach ($sites as $k => $l) echo '<option value="' . h($k) . '"' . ($k === $site ? ' selected' : '') . '>' . h($l) . '</option>'; ?></select><button>Show</button></form>
+<span class="pre"><?php foreach ($presets as $k => [$a, $b]) echo '<a class="' . ($a === $from && $b === $to ? 'on' : '') . '" href="' . h('?' . http_build_query(['from' => $a, 'to' => $b, 'own' => $ex ? 1 : 0, 'site' => $site])) . '">' . h($k) . '</a>'; ?></span>
 <form class="out" method="post"><input type="hidden" name="csrf" value="<?= h($_SESSION['csrf']) ?>"><input type="hidden" name="a" value="out"><button>Log out</button></form></header>
 <main>
 <p class="note">Period <?= h($from) ?> to <?= h($to) ?> (Europe/Rome). Compared with the previous <?= count(days($from, $to)) ?> days.</p>
-<h2>Site — ultrapixel.it and ultrapixel.fr</h2>
+<h2>Site — <?= $site === '' ? 'ultrapixel.it and ultrapixel.fr' : h($site) ?></h2>
 <?php if ($err): ?><p class="warn"><?= h($err) ?></p><?php else: ?>
 <div class="k"><?php foreach ($S['summary'] as [$k, $v, $p]) {
   $num = fn($x) => is_numeric(str_replace(',', '', (string)$x)) ? (float)str_replace(',', '', (string)$x) : null; $a = $num($v); $b = $num($p);
@@ -182,6 +185,7 @@ CSS;
 <div class="how"><h3>How to read this page</h3>
 <p><b>Visit:</b> page views with the same origin (same site, landing page, campaign parameters and referring site) less than 30 minutes apart. The site does not use cookies or any identifier for these statistics, so two people who arrive the same way within 30 minutes count as one visit; the real number of people can be a little higher.</p>
 <p><b>Removed as automated:</b> visits from ad-tech, monitoring and scanner referrers, and visits with three or more pages in the same second. Hits from user agents containing "bot" are refused when they arrive. <b>Our own visits and tests:</b> visits coming from Render previews or test campaigns, and requests sent from UltraPixel email addresses; the switch at the top removes them.</p>
+<p><b>ultrapixel.it and ultrapixel.fr:</b> both sites send their visits and requests to the same statistics; the menu at the top shows both together or one at a time. A visit counts as ultrapixel.fr when its pages are in French (French pages are only on ultrapixel.fr).</p>
 <p><b>Why the numbers differ from Google Analytics:</b> Analytics only counts visitors who accept the cookie banner (about 4 in 10). These statistics count every visit without cookies, so they are higher. Google Ads counts clicks; some clicks never load the page or leave before it loads, so Ads clicks are higher than Ads visits here.</p>
 <p>Totals only: this page never shows names, email addresses, phone numbers, message texts, uploaded files or label texts, and it cannot change anything on the site or the studio.</p>
 <details><summary>Login log</summary><pre><?php $lf = data_file('logins.log'); echo h(is_file($lf) ? implode('', array_slice(file($lf), -30)) : 'No logins recorded.'); ?></pre></details></div>

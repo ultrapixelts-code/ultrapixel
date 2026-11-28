@@ -96,6 +96,7 @@ function family(string $src): string {
 }
 const FAMILIES = ['Google Ads', 'Google organic', 'AI assistants', 'LinkedIn', 'Other search and social', 'Other sites and campaigns', 'Direct'];
 
+// The events do not store the host: French pages are only on ultrapixel.fr (since 28/11/2026; before, /fr/ on ultrapixel.it counted here as .fr too).
 function domain_of(?string $lang): string { return $lang === 'fr' ? 'ultrapixel.fr' : 'ultrapixel.it'; }
 function is_duplicate(string $path, ?string $lang): bool {
   if (preg_match('#/index\.html$#', $path)) return true;
@@ -125,7 +126,7 @@ function site_visits(string $from, string $to, bool $exclude_own): array {
     $reason = '';
     foreach (AUTOMATED_REF as $a) if ($ref !== '' && str_contains($ref, $a)) { $reason = 'ad-tech or scanner referrer'; break; }
     if ($reason === '') { $per = []; foreach ($pv as $e) $per[$e['t']] = ($per[$e['t']] ?? 0) + 1; if ($per && max($per) >= BURST_PAGES) $reason = 'many pages within one second'; }
-    if ($reason !== '') { $removed[] = ['day' => day_of($f['t']), 'reason' => $reason, 'hits' => count($ev)]; continue; }
+    if ($reason !== '') { $removed[] = ['day' => day_of($f['t']), 'reason' => $reason, 'hits' => count($ev), 'domain' => domain_of($f['lang'])]; continue; }
     $mine = false; foreach (OWN_REF as $a) if (str_contains($ref, $a)) $mine = true;
     if (preg_match('/^(test|preview|internal)/i', (string)$f['utm_source'])) $mine = true;
     if ($mine) { $own++; if ($exclude_own) continue; }
@@ -167,12 +168,15 @@ function tbl(string $id, string $title, array $head, array $rows, string $note =
 
 const ACTIONS = ['quote' => 'Quote button', 'sample' => 'Sample button', 'contact' => 'Contact button', 'partner' => 'Partner button', 'email' => 'Email link', 'phone' => 'Phone link'];
 
-function site_report(string $from, string $to, bool $ex): array {
-  $V = site_visits($from, $to, $ex); $vis = $V['visits']; $req = site_requests($from, $to, $ex); $D = days($from, $to);
+function site_report(string $from, string $to, bool $ex, string $site = ''): array {
+  // $site: '' = both sites, 'ultrapixel.it' or 'ultrapixel.fr' = one site only
+  $only = fn(array $rows) => $site === '' ? $rows : array_values(array_filter($rows, fn($r) => $r['domain'] === $site));
+  $V = site_visits($from, $to, $ex); $V['removed'] = $site === '' ? $V['removed'] : array_values(array_filter($V['removed'], fn($r) => ($r['domain'] ?? '') === $site));
+  $vis = $only($V['visits']); $req = $only(site_requests($from, $to, $ex)); $D = days($from, $to);
   $n = count($vis); $pv = array_sum(array_map(fn($v) => count($v['pages']), $vis));
   // previous period of the same length
   $len = count($D); $pf = (new DateTimeImmutable($from))->modify("-$len day")->format('Y-m-d'); $pt = (new DateTimeImmutable($from))->modify('-1 day')->format('Y-m-d');
-  $P = site_visits($pf, $pt, $ex)['visits']; $pr = site_requests($pf, $pt, $ex);
+  $P = $only(site_visits($pf, $pt, $ex)['visits']); $pr = $only(site_requests($pf, $pt, $ex));
   $ppv = array_sum(array_map(fn($v) => count($v['pages']), $P));
   $summary = [['Visits', $n, count($P)], ['Page views', $pv, $ppv], ['Pages per visit', ratio($pv, $n), ratio($ppv, count($P))], ['Requests', count($req), count($pr)]];
 
