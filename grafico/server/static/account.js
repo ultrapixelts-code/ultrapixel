@@ -100,7 +100,7 @@ function draw(){box.innerHTML='';var x=el('button','close','×');x.type='button'
     f.appendChild(inp(A.phone,'telefono',{type:'tel',ac:'tel'}))}
   if(mode!=='azienda'){
     var c=el('label','chk full'),cb=el('input');cb.type='checkbox';cb.checked=F.ok;cb.onchange=function(){F.ok=cb.checked};c.appendChild(cb);
-    var ct=el('span');ct.innerHTML=A.terms.replace('{n}',GRATIS)+' <a href="/condizioni?lang='+LG+'" target="_blank" rel="noopener">'+A.termsL+'</a> · <a href="'+UP.SITE[LG]+'privacy/" target="_blank" rel="noopener">Privacy</a>';c.appendChild(ct);f.appendChild(c)}
+    var ct=el('span');ct.innerHTML=A.terms.replace('{n}',GRATIS)+' <a href="/condizioni?lang='+LG+'" target="_blank" rel="noopener">'+A.termsL+'</a> · <a href="'+UP.SITE[LG]+(LG==='fr'?'confidentialite':'privacy')+'/" target="_blank" rel="noopener">Privacy</a>';c.appendChild(ct);f.appendChild(c)}
   f.appendChild(el('p','aerr full',err));var row=el('div','full'),b=el('button','btn',mode==='azienda'?A.saveC:A.go);row.appendChild(b);f.appendChild(row);
   f.onsubmit=function(ev){ev.preventDefault();send()};box.appendChild(f);showVat()}
 function send(){err='';
