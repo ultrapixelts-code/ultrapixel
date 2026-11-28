@@ -4,6 +4,10 @@
 // MySQL uses a SELECT-only user plus a read-only transaction. Only SELECT statements exist in this file.
 declare(strict_types=1);
 
+// The hosting may run PHP 7.4: small fallbacks for the PHP 8 string helpers used here.
+if (!function_exists('str_contains')) { function str_contains(string $h, string $n): bool { return $n === '' || strpos($h, $n) !== false; } }
+if (!function_exists('str_starts_with')) { function str_starts_with(string $h, string $n): bool { return strncmp($h, $n, strlen($n)) === 0; } }
+
 const TZ = 'Europe/Rome';
 const VISIT_GAP = 1800;          // a visit = page views of the same origin less than 30 minutes apart
 const BURST_PAGES = 3;           // 3 or more pages in the same second = automated
@@ -212,7 +216,8 @@ function site_report(string $from, string $to, bool $ex): array {
   $AK = array_merge(array_values(ACTIONS), ['Form started', 'Form sent', 'Form error']);
   $ad = array_fill_keys($D, array_fill_keys($AK, 0)); $as = [];
   foreach ($vis as $v) foreach ($v['ev'] as $e) {
-    $k = match ($e['event']) { 'cta_click' => ACTIONS[json_decode((string)$e['props'], true)['kind'] ?? ''] ?? null, 'form_start' => 'Form started', 'form_success' => 'Form sent', 'form_error' => 'Form error', default => null };
+    $k = $e['event'] === 'cta_click' ? (ACTIONS[json_decode((string)$e['props'], true)['kind'] ?? ''] ?? null)
+       : (['form_start' => 'Form started', 'form_success' => 'Form sent', 'form_error' => 'Form error'][$e['event']] ?? null);
     if (!$k) continue; $d = day_of($e['t']);
     if (isset($ad[$d])) $ad[$d][$k]++;
     $as[$v['src']] ??= array_fill_keys($AK, 0); $as[$v['src']][$k]++;
