@@ -563,3 +563,34 @@ body.ck-open .lhint{display:none}
   .nav2 .mlsw a{border:0;padding:0;color:var(--gra)}.nav2 .mlsw a[aria-current]{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
   .nav2 .scta,.nav2 .pcta{padding:8px 11px}
 }
+/* phones: the hero (buttons included) stays above the label, also with Safari's bars (visible height ~550-750px) */
+@media(max-width:899px){
+  .hero .sys{display:none}
+  .hero .ctas{margin-top:20px;gap:10px 14px}
+  .hero .ctas .cta.pill{padding:12px 14px;font-size:10.5px;letter-spacing:.08em;gap:7px}
+  .hero .ctas .cta:not(.pill){font-size:10.5px;letter-spacing:.1em}
+  #film .panel.hero p{margin-top:12px}
+}
+@media(max-width:899px) and (max-height:700px){
+  #film .panel.hero h1{font-size:clamp(34px,min(10.5vw,6.6vh),64px)}
+  html[lang=de] #film .panel.hero h1{font-size:clamp(28px,min(8vw,5.4vh),48px)}
+  #film .panel.hero p{font-size:16px;line-height:1.35}
+  .hero{top:72px}
+}
+@media(max-width:899px){
+  .hero .ctas .cta.spec{order:3}
+  .hero .ctas .cta:not(.pill){order:2;align-self:center}
+  #film .panel.hero{top:76px}
+}
+@media(max-width:899px) and (max-height:700px){
+  #film .panel.hero{top:70px}
+  #film .panel.hero h1{font-size:clamp(30px,min(9.6vw,6vh),64px)}
+  html[lang=fr] #film .panel.hero h1{font-size:clamp(28px,min(8.6vw,5.4vh),56px)}
+  #film .panel.hero p{font-size:15px;margin-top:10px}
+  .hero .ctas{margin-top:16px}
+}
+@media(max-width:899px) and (max-height:600px){
+  #film .panel.hero .mono{display:none}
+  #film .panel.hero h1{font-size:clamp(28px,min(8.4vw,5.6vh),48px)}
+  html[lang=fr] #film .panel.hero h1,html[lang=de] #film .panel.hero h1{font-size:clamp(26px,min(7.4vw,5vh),44px)}
+}
