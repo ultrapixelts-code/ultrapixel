@@ -297,7 +297,7 @@ font:500 11.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;text
 </style>
 </head>
 <body>
-<header><a href="{url(lg)}"><img src="/static/logo.png" alt="UltraPixel Studio"></a><span class="mi">UltraPixel Studio</span></header>
+<header><a href="/{lg}/"><img src="/static/logo.png" alt="UltraPixel Studio"></a><span class="mi">UltraPixel Studio</span></header>
 <main>
   <span class="ok" aria-hidden="true">✓</span>
   <p class="mi" style="margin:18px 0 0">{e(g["eyebrow"])}</p>
@@ -307,7 +307,7 @@ font:500 11.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;text
   <ol>{passi}</ol>
   <p class="note">{e(g["mail"])}</p>
   <div class="ct">{e(g["contact"])} <a href="mailto:info@ultrapixel.it">info@ultrapixel.it</a> · <a href="tel:+39040817222">+39 040 817222</a></div>
-  <div class="btns"><a class="btn" href="{url(lg)}">{e(g["studio"])}</a><a class="btn g" href="{SITO[lg]}">{e(g["site"])}</a></div>
+  <div class="btns"><a class="btn" href="/{lg}/">{e(g["studio"])}</a><a class="btn g" href="{SITO[lg]}">{e(g["site"])}</a></div>
   <div class="bar"></div>
 </main>
 <script>(function(){{try{{var n=sessionStorage.getItem('up_grazie');if(n){{document.getElementById('pn').textContent=n;document.getElementById('prop').hidden=false}}
