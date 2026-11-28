@@ -1,7 +1,7 @@
 # Private statistics page: only index.php is reachable; never listed, never indexed, HTTPS only.
 Options -Indexes
 DirectoryIndex index.php
-<FilesMatch "^(?!index\.php$).*$">
+<FilesMatch "^(?!index\.php$).+$">
   Require all denied
 </FilesMatch>
 <IfModule mod_rewrite.c>
