@@ -43,7 +43,11 @@ SKIP = ()   # launch builds: folders of the languages published on the other dom
 def wr(p, s):
     if SKIP and p.startswith(SKIP):
         return
+    first = p.split("/")[0]   # the file goes to the address in its own language
+    l = first if first in LANGS and first != HOME else HOME
+    p = (p[:len(first) + 1] if l != HOME else "") + lrel(l, "/" + (p[len(first) + 1:] if l != HOME else p))[1:]
     if p.endswith(".html"):
+        s = _localize_links(s)
         s = re.sub(r'/assets/([\w.-]+\.(?:css|js))"', _ver, s)
     p = os.path.join(ROOT, p)
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -118,12 +122,49 @@ def studio_link(C, placement=""):
     return f'{base}/{C["lang"]}/{q}'
 
 
+SLUGS = json.load(open(os.path.join(ROOT, "content/slugs.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "content/slugs.json")) else {}
+
+
+def lrel(l, rel):
+    """Address of a page in language l: the English address with its words in that language (content/slugs.json),
+    e.g. it: /wine-spirits/ -> /etichette-vino-distillati/, /blog/ppwr-and-labels/ -> /blog/ppwr-etichette/. Query and #anchor kept."""
+    m = SLUGS.get(l)
+    if not m or not rel.startswith("/"):
+        return rel
+    cut = min([i for i in (rel.find("?"), rel.find("#")) if i >= 0] or [len(rel)])
+    parts = rel[:cut].split("/")
+    if len(parts) > 2 and parts[1] == "blog" and parts[2] in m.get("blog", {}):
+        parts[2] = m["blog"][parts[2]]
+    elif len(parts) > 1 and parts[1] in m.get("pages", {}):
+        parts[1] = m["pages"][parts[1]]
+    return "/".join(parts) + rel[cut:]
+
+
+def _localize_links(s):
+    """Every address in a page (relative links, and absolute links to the sites) with the words of its own language."""
+    others = [l for l in LANGS if l != HOME]
+    def rel_lang(path, root):
+        for l in others if root == HOME else [x for x in LANGS if x != root]:
+            if path == f"/{l}" or path.startswith(f"/{l}/"):
+                return l, path[len(l) + 1:] or "/"
+        return root, path
+    def one(path, root, prefix=""):
+        l, rest = rel_lang(path, root)
+        return prefix + ("" if l == root else "/" + l) + lrel(l, rest)
+    s = re.sub(r'(=")(/(?!/)[^"]*)"', lambda m: m.group(1) + one(m.group(2), HOME) + '"', s)
+    hosts = {"ultrapixel.fr": "fr", "ultrapixel.it": "it"}
+    if PUB:
+        hosts = {_host(u): l for l, u in PUB.items() if urllib.parse.urlparse(u).path in ("", "/")}
+    return re.sub(r'https://(' + "|".join(re.escape(h) for h in hosts) + r')(/[^"\'\s<>)\\]*)',
+                  lambda m: one(m.group(2), hosts[m.group(1)], "https://" + m.group(1)), s)
+
+
 def pub(C, l, rel):
     """Public URL of a page in language l. Before launch every language lives on this site; at launch a language
     with its own country domain (site.countryDomains) lives at that domain's root and the rest on the main domain."""
     if l in PUB:
-        return PUB[l] + rel
-    return C["site"]["url"].rstrip("/") + ("" if l == HOME else "/" + l) + rel
+        return PUB[l] + lrel(l, rel)
+    return C["site"]["url"].rstrip("/") + ("" if l == HOME else "/" + l) + lrel(l, rel)
 
 
 def offices(C):
@@ -168,7 +209,7 @@ def lang_hint(C):
             "if(s)return;var b=((navigator.languages&&navigator.languages[0])||navigator.language||'').slice(0,2).toLowerCase();"
             "if(!b||b==='" + HOME + "')return;var t=L.indexOf(b)>-1?b:'" + DEFAULT + "',x=X[t];if(!x)return;"
             "var B=" + json.dumps(base) + ";var go=function(){var d=document.createElement('div');d.className='lhint';d.setAttribute('role','region');d.setAttribute('lang',t);d.setAttribute('aria-label',x[1]);"
-            "var p=document.createElement('p');p.textContent=x[0];var a=document.createElement('a');a.className='cta pill';a.href=B[t]+location.pathname+location.search+location.hash;a.setAttribute('hreflang',t);a.textContent=x[1]+' \u2197';"
+            "var p=document.createElement('p');p.textContent=x[0];var a=document.createElement('a');a.className='cta pill';var al=document.querySelector('link[rel=alternate][hreflang='+t+']');a.href=(al?al.href:B[t]+'/')+location.search+location.hash;a.setAttribute('hreflang',t);a.textContent=x[1]+' \u2197';"
             "var c=document.createElement('button');c.type='button';c.className='cta';c.textContent=x[2];c.onclick=function(){try{localStorage.setItem('up_lang','" + HOME + "')}catch(e){}d.remove()};"
             "d.appendChild(p);d.appendChild(a);d.appendChild(c);document.body.appendChild(d)};"
             "document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go()}catch(e){}})()</script>\n"
@@ -240,10 +281,10 @@ def wa_url(C):
 def lhref(l, path, P, langs=None):
     """Same page in language l; the home of l when this page is not published in l (blog articles) or is a single file (404).
     Launch builds: a language that lives on the other domain gets its final absolute address, never one that redirects."""
-    rest = path[len(P):] if (langs is None or l in langs) and path.endswith("/") else ""
+    rest = lrel(l, "/" + (path[len(P):] if (langs is None or l in langs) and path.endswith("/") else ""))
     if elsewhere(l):
-        return PUB[l] + "/" + rest
-    return ("/" if l == HOME else "/" + l + "/") + rest
+        return PUB[l] + rest
+    return ("" if l == HOME else "/" + l) + rest
 
 
 def tracking(C):
@@ -1094,6 +1135,12 @@ def build(launch=False):
     paths = []; blogp = []
     B = json.loads(rd("content/blog.json")) if os.path.exists(os.path.join(ROOT, "content/blog.json")) else None
     TL = json.loads(rd("content/tools.json")) if os.path.exists(os.path.join(ROOT, "content/tools.json")) else None
+    for l, m in SLUGS.items():   # pages left at their old (English-word) address by an earlier build: they now live at the address in their language
+        if l in LANGS:
+            base = ROOT if l == HOME else os.path.join(ROOT, l)
+            for old, new in list(m.get("pages", {}).items()) + [(f"blog/{o}", f"blog/{n}") for o, n in m.get("blog", {}).items()]:
+                if old != new:
+                    shutil.rmtree(os.path.join(base, old), ignore_errors=True)
     for lang in LANGS:
         C = json.loads(rd(f"content/{DEFAULT}.json")); P = "/" if lang == HOME else f"/{lang}/"
         if lang != DEFAULT:
@@ -1166,8 +1213,45 @@ def build(launch=False):
     print(f"built {len(paths)} pages" + (f" + {len(blogp)} blog pages" if blogp else ""))
 
 
+HT_BEGIN, HT_END = "# ---- BEGIN addresses in the language of the page (written by build.py --htaccess, do not edit by hand)", "# ---- END addresses in the language of the page"
+HT_DOMAIN = {"it": "ultrapixel.it", "fr": "ultrapixel.fr"}   # root language of each domain
+
+
+def htaccess_block():
+    """301 from the old (English-word) address of each Italian and French page to its address in its language,
+    in one hop from every form it was published at (e.g. ultrapixel.it/fr/wine-spirits/ -> ultrapixel.fr/etiquettes-vins-spiritueux/)."""
+    out = [HT_BEGIN]
+    for l, m in SLUGS.items():
+        if l not in HT_DOMAIN:
+            continue
+        dom = HT_DOMAIN[l]; other = [d for x, d in HT_DOMAIN.items() if x != l]
+        pairs = list(m.get("pages", {}).items()) + [(f"blog/{o}", f"blog/{n}") for o, n in m.get("blog", {}).items()]
+        for old, new in pairs:
+            if old == new:
+                continue
+            o = re.escape(old).replace("/", "/")
+            out += [f"RewriteCond %{{HTTP_HOST}} ^(www\\.)?{re.escape(dom)}$ [NC]", f"RewriteRule ^(?:{l}/)?{o}(?:/(.*))?$ https://{dom}/{new}/$1 [R=301,L,NE]"]
+            for d in other:
+                out += [f"RewriteCond %{{HTTP_HOST}} ^(www\\.)?{re.escape(d)}$ [NC]", f"RewriteRule ^{l}/{o}(?:/(.*))?$ https://{dom}/{new}/$1 [R=301,L,NE]"]
+    return "\n".join(out + [HT_END])
+
+
+def write_htaccess():
+    """Puts the block above in .htaccess (before section 1b) and points the old ultrapixel.it pages (section 1) straight to the new addresses."""
+    f = os.path.join(ROOT, ".htaccess"); t = open(f, encoding="utf-8").read()
+    if HT_BEGIN in t:
+        t = re.sub(re.escape(HT_BEGIN) + r".*?" + re.escape(HT_END), lambda _: htaccess_block(), t, flags=re.S)
+    else:
+        t = t.replace("# ---------------------------------------------------------------- 1b.", htaccess_block() + "\n\n# ---------------------------------------------------------------- 1b.", 1)
+    t = re.sub(r"(https://ultrapixel\.it)(/[^\s\[]*)", lambda m: m.group(1) + lrel("it", m.group(2)), t)
+    open(f, "w", encoding="utf-8").write(t)
+    print("wrote .htaccess")
+
+
 if __name__ == "__main__":
     import sys
+    if "--htaccess" in sys.argv:
+        write_htaccess(); sys.exit()
     # --home=fr serves another language at the root (e.g. for a country domain); the languages keep the same folders otherwise
     for a in sys.argv:
         if a.startswith("--form-endpoint="):
