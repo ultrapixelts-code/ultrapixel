@@ -1135,7 +1135,7 @@ def build(launch=False):
     paths = []; blogp = []
     B = json.loads(rd("content/blog.json")) if os.path.exists(os.path.join(ROOT, "content/blog.json")) else None
     TL = json.loads(rd("content/tools.json")) if os.path.exists(os.path.join(ROOT, "content/tools.json")) else None
-    for l, m in SLUGS.items():   # pages left at their old (English-word) address by an earlier build: they now live at the address in their language
+    for l, m in [(k, v) for k, v in SLUGS.items() if isinstance(v, dict)]:   # pages left at their old (English-word) address by an earlier build: they now live at the address in their language
         if l in LANGS:
             base = ROOT if l == HOME else os.path.join(ROOT, l)
             for old, new in list(m.get("pages", {}).items()) + [(f"blog/{o}", f"blog/{n}") for o, n in m.get("blog", {}).items()]:
@@ -1164,6 +1164,11 @@ def build(launch=False):
                 SKIP = tuple(f"{x}/" for x in LANGS if elsewhere(x) and x != HOME)
                 # pages of an earlier development build left in the folder: the languages of the other domain,
                 # and /<root language>/ (the root language lives at the root, e.g. ultrapixel.fr/fr/ was a leftover)
+                # root pages of another root language left by the development build (e.g. Italian pages at the root of the ultrapixel.fr package)
+                for x, m in SLUGS.items():
+                    if x != HOME and isinstance(m, dict):
+                        for d in list(m.get("pages", {}).values()) + [f"blog/{n}" for n in m.get("blog", {}).values()]:
+                            shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True)
                 for x in SKIP + (f"{HOME}/",):
                     shutil.rmtree(os.path.join(ROOT, x), ignore_errors=True)
         if B and lang in blog_langs(B):
@@ -1222,7 +1227,7 @@ def htaccess_block():
     in one hop from every form it was published at (e.g. ultrapixel.it/fr/wine-spirits/ -> ultrapixel.fr/etiquettes-vins-spiritueux/)."""
     out = [HT_BEGIN]
     for l, m in SLUGS.items():
-        if l not in HT_DOMAIN:
+        if l not in HT_DOMAIN or not isinstance(m, dict):
             continue
         dom = HT_DOMAIN[l]; other = [d for x, d in HT_DOMAIN.items() if x != l]
         pairs = list(m.get("pages", {}).items()) + [(f"blog/{o}", f"blog/{n}") for o, n in m.get("blog", {}).items()]
