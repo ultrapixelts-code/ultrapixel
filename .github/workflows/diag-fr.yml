@@ -1,0 +1,24 @@
+# Sola lettura: cosa c'è sul server di ultrapixel.fr nelle cartelle /en/ /de/ /it/ e come rispondono gli indirizzi
+name: Controllo ultrapixel.fr
+on:
+  push:
+    branches: [diag-fr]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      HOST: ${{ secrets.FR_FTP_SERVER }}
+      USER: ${{ secrets.FR_FTP_USERNAME }}
+      PASS: ${{ secrets.FR_FTP_PASSWORD }}
+      DIR: ${{ secrets.FTP_DIR_FR }}
+    steps:
+      - run: |
+          CN=$(echo | openssl s_client -starttls ftp -connect "$HOST:21" 2>/dev/null | openssl x509 -noout -ext subjectAltName 2>/dev/null | grep -o 'DNS:[^,]*' | head -1 | cut -d: -f2 | sed 's/^[*][.]/ftp-check./')
+          [ -n "$CN" ] || CN="$HOST"
+          ftpc() { curl -sS --ssl-reqd --ftp-pasv --connect-to "$CN:21:$HOST:21" -u "$USER:$PASS" "$@"; }
+          D="${DIR:-./}"; U="ftp://$CN/${D}"
+          echo "== radice"; ftpc -X "LIST -a" "${U}" | tr -d '\r' | awk '{print $1, $NF}'
+          for f in en de it fr; do echo "== $f/"; ftpc -X "LIST -a" "${U}$f/" 2>&1 | tr -d '\r' | awk '{print $1, $NF}' | head -12; done
+          echo "== .htaccess (prime righe di regole)"; ftpc "${U}.htaccess" | grep -n "UltraPixel site\|RewriteEngine\|(en|de)\|php" | head
+          for p in /en/ /en/?x=3 /de/ /it/ /fr/ /wine-spirits/ /etiquettes-vins-spiritueux/; do echo "$p -> $(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "https://ultrapixel.fr$p")"; done
+          curl -sI "https://ultrapixel.fr/en/?x=4" | grep -i "^HTTP\|^server\|cache\|location\|^x-" 
