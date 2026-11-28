@@ -316,6 +316,8 @@ def admin_sessioni():
 
 import account, urllib.request, urllib.error
 account.init()
+import stats_api  # totals for the private statistics page of ultrapixel.it (read-only, key required)
+app.register_blueprint(stats_api.bp)
 COOKIE = "up_t"
 PULIZIA = [time.time()]
 def acc_corrente():
