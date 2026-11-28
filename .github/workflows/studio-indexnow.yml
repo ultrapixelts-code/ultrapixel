@@ -1,0 +1,39 @@
+# Studio (studio.ultrapixel.it): Render pubblica da solo ogni commit sul ramo grafico-ai.
+# Questo passo, dopo ogni push, segnala via IndexNow solo gli indirizzi dello studio aggiunti o cambiati
+# (pagine generate dal commit prima e dopo il push), aspettando che Render abbia messo online la nuova versione.
+# Chiave in content/en.json site.indexNowKey, file grafico/<chiave>.txt servito alla radice dello studio.
+# Un errore IndexNow non ferma nulla: la risposta viene registrata.
+name: Studio, IndexNow dopo la pubblicazione
+
+on:
+  push:
+    branches: [grafico-ai]
+    paths: ["grafico/**", "content/en.json", ".github/scripts/indexnow*.py", ".github/workflows/studio-indexnow.yml"]
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: new
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/scripts/
+            /content/
+            /grafico/server/
+            /grafico/606665fff1f5df89fdb16273f5896eaa.txt
+
+      - uses: actions/checkout@v4
+        if: github.event.before != '0000000000000000000000000000000000000000'
+        continue-on-error: true
+        with:
+          ref: ${{ github.event.before }}
+          path: old
+          sparse-checkout: grafico/server
+
+      - name: Avvisa i motori via IndexNow, solo indirizzi aggiunti o cambiati
+        continue-on-error: true
+        run: python3 new/.github/scripts/indexnow_studio.py "$GITHUB_WORKSPACE/old" "$GITHUB_WORKSPACE/new"

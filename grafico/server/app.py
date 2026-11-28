@@ -377,6 +377,10 @@ def google_verifica():   # verifica Google Search Console: il file così com'è,
 def bing_verifica():   # verifica Bing Webmaster Tools: il file così com'è, senza lingua né redirect
     return send_from_directory(os.path.dirname(HERE), "BingSiteAuth.xml", mimetype="text/xml")
 
+@app.get("/606665fff1f5df89fdb16273f5896eaa.txt")
+def indexnow_chiave():   # chiave IndexNow (content/en.json site.indexNowKey): il file così com'è, senza lingua né redirect
+    return send_from_directory(os.path.dirname(HERE), "606665fff1f5df89fdb16273f5896eaa.txt", mimetype="text/plain")
+
 # indirizzi che le persone provano a mano: niente 404
 @app.get("/terms")
 @app.get("/terms/")

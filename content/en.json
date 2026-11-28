@@ -25,6 +25,7 @@
     "formEndpoint": "https://ultrapixel.it/backend/api/lead.php",
     "legalName": "UltraPixel Srl",
     "launchUrl": "https://ultrapixel.it",
+    "indexNowKey": "606665fff1f5df89fdb16273f5896eaa",
     "mainLang": "it",
     "countryDomains": {
       "fr": "https://ultrapixel.fr"
