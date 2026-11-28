@@ -65,6 +65,21 @@ RewriteRule ^cookies(_eng)?\.html$ https://ultrapixel.it/cookies/ [R=301,L,NC]
 RewriteCond %{HTTP_HOST} ^(www\.)?ultrapixel\.it$ [NC]
 RewriteRule ^(ribbontermici|cartetrasferimentotermico|etichetteneutre|stampaticommerciali|blog)(_eng)?\.html$ - [G,L,NC]
 
+# ---------------------------------------------------------------- 1b. one domain per language
+# French only on ultrapixel.fr (at the root), Italian, English and German only on ultrapixel.it.
+# Same page on the right domain, straight to the final https address in one hop (also from www and http).
+# The query string (gclid, gbraid, wbraid, utm_*, ...) is kept as it is: no "?" in the targets, no QSD flag.
+RewriteCond %{HTTP_HOST} ^(www\.)?ultrapixel\.it$ [NC]
+RewriteRule ^fr(?:/(.*))?$ https://ultrapixel.fr/$1 [R=301,L,NE]
+RewriteCond %{HTTP_HOST} ^(www\.)?ultrapixel\.it$ [NC]
+RewriteRule ^it(?:/(.*))?$ https://ultrapixel.it/$1 [R=301,L,NE]
+RewriteCond %{HTTP_HOST} ^(www\.)?ultrapixel\.fr$ [NC]
+RewriteRule ^it(?:/(.*))?$ https://ultrapixel.it/$1 [R=301,L,NE]
+RewriteCond %{HTTP_HOST} ^(www\.)?ultrapixel\.fr$ [NC]
+RewriteRule ^(en|de)(?:/(.*))?$ https://ultrapixel.it/$1/$2 [R=301,L,NE]
+RewriteCond %{HTTP_HOST} ^(www\.)?ultrapixel\.fr$ [NC]
+RewriteRule ^fr(?:/(.*))?$ https://ultrapixel.fr/$1 [R=301,L,NE]
+
 # ---------------------------------------------------------------- 2. one address per page
 # www -> without www, http -> https, /index.html -> folder (one hop, same domain).
 RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]

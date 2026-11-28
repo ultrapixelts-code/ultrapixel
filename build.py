@@ -9,13 +9,13 @@ To change a work tile, a case study or a social tile, edit content/en.json
 (image file name in /assets, title, finishes) and run this script again.
 The scroll sequence on the homepage lives in src/film.* and is not generated.
 """
-import hashlib, html, json, os, random, re, urllib.parse
+import hashlib, html, json, os, random, re, shutil, urllib.parse
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 LANGS = ["it", "en", "fr", "de"]   # every language except English is content/i18n/<lang>.json: a map from the English string to its translation
 LANG_NAMES = {"en": "English", "it": "Italiano", "fr": "Français", "de": "Deutsch"}
 DEFAULT = "en"   # language the content is written in
-XDEF = "it"      # language used as hreflang x-default
+XDEF = "it"      # language used as hreflang x-default (launch builds: English, the version for the rest of the world)
 HOME = "it"      # language served at the site root; the others live under /<lang>/
 e = html.escape
 
@@ -37,7 +37,12 @@ def _ver(m):
     return f'/assets/{name}{"?v=" + _VER[name] if _VER[name] else ""}"'
 
 
+SKIP = ()   # launch builds: folders of the languages published on the other domain (not written)
+
+
 def wr(p, s):
+    if SKIP and p.startswith(SKIP):
+        return
     if p.endswith(".html"):
         s = re.sub(r'/assets/([\w.-]+\.(?:css|js))"', _ver, s)
     p = os.path.join(ROOT, p)
@@ -92,6 +97,25 @@ FILM = {"": {"a": "/assets", "vb": "0 0 1500 1000", "die": "src/die.txt", "g": [
 FORM_ENDPOINT = ""   # --form-endpoint=… : overrides site.formEndpoint (Render preview: /api/preview-lead, so tests never reach the real lead inbox)
 QUOTE_API = ""   # --quote-api=https://… : where the price page sends its requests when the site is served as plain files
 PUB = {}   # launch builds: language -> public base URL of that language (set in build())
+
+
+def _host(u):
+    return urllib.parse.urlparse(u).netloc
+
+
+def elsewhere(l):
+    """Launch builds: True when language l is published on another domain (French on ultrapixel.fr, the others on ultrapixel.it).
+    Those pages are not written in this build: each page has one public address, on its own domain."""
+    return l in PUB and HOME in PUB and _host(PUB[l]) != _host(PUB[HOME])
+
+
+def studio_link(C, placement=""):
+    """Studio in the page language (studio.ultrapixel.it/<lang>/); UTM: source = this domain, campaign = where the link is."""
+    s = C["site"]; base = s.get("studioUrl", "").rstrip("/")
+    if not base:
+        return ""
+    q = f'?utm_source={"ultrapixel.fr" if HOME == "fr" else "ultrapixel.it"}&utm_medium=site&utm_campaign={placement}' if placement else ""
+    return f'{base}/{C["lang"]}/{q}'
 
 
 def pub(C, l, rel):
@@ -158,7 +182,7 @@ def seo_extra(C, P, path, meta, langs=None):
     WebSite on the homepage, BreadcrumbList on inner pages, Service on sector and landing pages."""
     s = C["site"]; base = s["url"].rstrip("/"); rel = path[len(P) - 1:]
     alts = ""
-    if len(LANGS) > 1 and (langs is None or len(langs) > 1):
+    if len(LANGS) > 1 and (langs is None or len(langs) > 1) and rel.endswith("/"):   # not on single files (404.html)
         alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{pub(C, l, rel)}">' for l in (langs or LANGS))
         alts += f'<link rel="alternate" hreflang="x-default" href="{pub(C, XDEF if langs is None or XDEF in langs else langs[0], rel)}">'
     org = {"@type": "Organization", "@id": base + "/#organization", "name": s["name"], "legalName": s["legalName"], "url": base + "/",
@@ -214,8 +238,12 @@ def wa_url(C):
 
 # ---------------------------------------------------------------- MATERIAL INTELLIGENCE design system
 def lhref(l, path, P, langs=None):
-    """Same page in language l; the home of l when this page is not published in l (blog articles)."""
-    return ("/" if l == HOME else "/" + l + "/") + (path[len(P):] if langs is None or l in langs else "")
+    """Same page in language l; the home of l when this page is not published in l (blog articles) or is a single file (404).
+    Launch builds: a language that lives on the other domain gets its final absolute address, never one that redirects."""
+    rest = path[len(P):] if (langs is None or l in langs) and path.endswith("/") else ""
+    if elsewhere(l):
+        return PUB[l] + "/" + rest
+    return ("/" if l == HOME else "/" + l + "/") + rest
 
 
 def tracking(C):
@@ -258,7 +286,7 @@ def consent_ml(C, P):
 def shell_ml(C, P, path, meta, body, extra_head="", extra_foot="", cls="", langs=None):
     s, ui = C["site"], C["ui"]; url = pub(C, C["lang"], path[len(P) - 1:]) if path.endswith("/") else s["url"].rstrip("/") + path
     ui = dict(ui, sustain=C["sustainability"]["nav"])
-    studio = (f'<a class="price" href="{e(s["studioUrl"])}/?lang={C["lang"]}">{e(ui["studioNav"])}</a>' if s.get("studioUrl") else "")
+    studio = (f'<a class="price" href="{e(studio_link(C))}">{e(ui["studioNav"])}</a>' if s.get("studioUrl") else "")
     nav = studio + f'<a class="price" href="{P}quote/">{e(ui["priceNav"])}</a>' + "".join(f'<a href="{h}">{e(ui[k])}</a>' for k, h in (("sectors", f"{P}#sectors"), ("technologies", f"{P}technologies/"), ("work", f"{P}work/"), ("sustain", f"{P}sustainability/"), ("about", f"{P}about/"), ("contact", f"{P}contact/")))
     contact = "".join(f"<li>{x}</li>" for x in (
         *[f'<strong>{e(n)}</strong><br>' + "<br>".join(e(l) for l in ls) + (f'<br>{e(ui["vat"])} {e(s["vatID"][2:] if C["lang"] == "it" else s["vatID"])}' if n == s["legalName"] else "") for _, n, ls in office_cards(C)], f'<a href="mailto:{e(s["email"])}">{e(s["email"])}</a>' if s["email"] else "", f'<a href="tel:{e(s["phone"].replace(" ", ""))}">{e(s["phone"])}</a>' if s["phone"] else "",
@@ -727,9 +755,43 @@ def blog_sitemap(B, loc, site):
     return out
 
 
+LLMS_LOCAL = {   # short llms.txt in the language of a country domain (only addresses of that domain)
+    "fr": {"intro": "{legal} (TVA {vat}), fondée en {founded}, conçoit, imprime et façonne des étiquettes adhésives à Trieste (Italie) pour des marques, domaines viticoles, fabricants, agents et distributeurs en France et dans toute l'Europe. Ce site présente UltraPixel en français ; les autres langues (italien, anglais, allemand) sont sur https://ultrapixel.it/.",
+           "studio": "UltraPixel Studio : décrivez le produit et voyez trois propositions d'étiquette sur votre contenant", "design": "Création d'étiquettes",
+           "facts": "Informations sur l'entreprise", "email": "E-mail", "phone": "Téléphone", "sectors": "Secteurs", "types": "Types d'étiquettes et applications",
+           "tools": "Outils", "guides": "Guides pour les acheteurs d'étiquettes", "tech": "Technologies", "allTech": "Toutes les technologies", "contactH": "Contact et demandes",
+           "contact": "Contact et demande de devis", "samples": "Demander des échantillons", "quote": "Prix indicatif d'une étiquette", "partners": "Agents et distributeurs",
+           "about": "À propos", "aboutL": "À propos d'UltraPixel", "work": "Réalisations", "sustain": "Durabilité"},
+}
+
+
+def llms_local(C0, B, TL, t):
+    """llms.txt of a country domain: written in its language, every address on this domain and final (no redirect)."""
+    s = C0["site"]; l = C0["lang"]; u = lambda rel: pub(C0, l, rel); link = lambda title, rel, note="": f"- [{title}]({u(rel)})" + (f": {note}" if note else "")
+    out = [f"# {s['name']}", "", f"> {s['description']}", "",
+           t["intro"].format(legal=s["legalName"], vat=s["vatID"], founded=s["founded"]), ""]
+    if TL and "labelDesign" in TL and l in TL["labelDesign"]:
+        out += [link(t["design"], "/" + TL["labelDesign"]["slug"] + "/"), f"- [{t['studio']}]({TL['labelDesign']['studio']}/{l}/)", ""]
+    out += [f"## {t['facts']}", "", *[f"- {n}: {a}" for n, a in offices(C0)]]
+    if s["email"]: out.append(f"- {t['email']}: {s['email']}")
+    if s["phone"]: out.append(f"- {t['phone']}: {s['phone']}")
+    out += ["", f"## {t['sectors']}", "", *[link(x["meta"]["title"].split(" | ")[0], f"/{x['slug']}/", x["copy"]) for x in C0["sectors"]], "",
+            f"## {t['types']}", "", *[link(x["h1"], f"/{x['slug']}/") for x in C0["landings"]], ""]
+    if TL and l in TL.get("rollCalc", {}):
+        out += [f"## {t['tools']}", "", link(TL["rollCalc"][l]["h1"], "/" + TL["rollCalc"]["slug"] + "/", TL["rollCalc"][l]["description"]), ""]
+    if B:
+        out += [f"## {t['guides']}", "", *[link(p[l]["h1"], f"/blog/{p['slug']}/", p[l]["description"]) for p in B["posts"] if l in p], ""]
+    out += [f"## {t['tech']}", "", ", ".join(x["title"] for x in C0["technologies"]["items"]) + ".", "", link(t["allTech"], "/technologies/"), "",
+            f"## {t['contactH']}", "", link(t["contact"], "/contact/"), link(t["samples"], "/samples/"), link(t["quote"], "/quote/"), link(t["partners"], "/partners/"), "",
+            f"## {t['about']}", "", link(t["aboutL"], "/about/"), link(t["work"], "/work/"), link(t["sustain"], "/sustainability/"), ""]
+    return "\n".join(out)
+
+
 def llms_txt(C0, CE, B=None, TL=None):
     """/llms.txt: a short plain-text profile of UltraPixel for AI assistants (llmstxt.org), with links to the key pages.
     Written in English from the site's own copy; links point to the root language of this domain and to English."""
+    if elsewhere(DEFAULT) and C0["lang"] in LLMS_LOCAL:   # country domain (ultrapixel.fr): its own short llms.txt, in French
+        return llms_local(C0, B, TL, LLMS_LOCAL[C0["lang"]])
     s = CE["site"]; L = [C0["lang"]] + ([DEFAULT] if C0["lang"] != DEFAULT else [])
     u = lambda l, rel: pub(C0, l, rel)
     link = lambda title, rel, note="": "- " + " / ".join(f"[{title}{'' if i == 0 else ' (' + LANG_NAMES[l] + ')'}]({u(l, rel)})" for i, l in enumerate(L)) + (f": {note}" if note else "")
@@ -737,11 +799,11 @@ def llms_txt(C0, CE, B=None, TL=None):
     out = [f"# {s['name']}", "", f"> {s['description']}", "",
            f"{s['legalName']} (VAT {s['vatID']}) was founded in {s['founded']}. It designs, prints and finishes self-adhesive labels in Trieste, Italy, "
            "for brands, wineries, manufacturers, agents and distributors in Italy and across Europe.", "",
-           *([TL["labelDesign"]["en"]["llms"], "", link("Label design service", "/" + TL["labelDesign"]["slug"] + "/"), f"- [UltraPixel AI label studio]({TL['labelDesign']['studio']}/): describe the product and see three label proposals on your container", ""] if TL and "labelDesign" in TL else []),
+           *([TL["labelDesign"]["en"]["llms"], "", link("Label design service", "/" + TL["labelDesign"]["slug"] + "/"), *[f"- [UltraPixel Studio ({LANG_NAMES[x]})]({TL['labelDesign']['studio']}/{x}/): describe the product and see three label proposals on your container" for x in L], ""] if TL and "labelDesign" in TL else []),
            "## Company facts", "", *offices]
     if s["email"]: out.append(f"- Email: {s['email']}")
     if s["phone"]: out.append(f"- Phone: {s['phone']}")
-    out += [f"- Website languages: {', '.join(LANG_NAMES[l] for l in LANGS)}", "",
+    out += [f"- Website languages: {', '.join(LANG_NAMES[l] for l in LANGS if not elsewhere(l))}" + "".join(f"; {LANG_NAMES[l]} on {PUB[l]}/" for l in LANGS if elsewhere(l)), "",
             "## Sectors", "", *[link(x["title"] + " labels", f"/{x['slug']}/", x["copy"]) for x in CE["sectors"]], "",
             "## Label types and applications", "", *[link(x["h1"], f"/{x['slug']}/") for x in CE["landings"]], "",
             *(["## Tools", "", "- [" + TL["rollCalc"]["en"]["h1"] + "](" + u(DEFAULT, "/" + TL["rollCalc"]["slug"] + "/") + "): " + TL["rollCalc"]["en"]["description"], ""] if TL else []),
@@ -986,7 +1048,7 @@ def roll_calc(C, P, T):
 def design_ml(C, P, T):
     """Label design service page: UltraPixel designs the label from scratch with its AI studio, then prints it."""
     t = T["labelDesign"]; l = C["lang"]; u = t[l]; rel = f"/{t['slug']}/"; url = pub(C, l, rel); base = C["site"]["url"].rstrip("/")
-    go = f'{e(t["studio"])}/?lang={l}&amp;utm_source=ultrapixel.it&amp;utm_medium=site&amp;utm_campaign=label-design'
+    go = e(studio_link(dict(C, site=dict(C["site"], studioUrl=t["studio"])), "label-design"))
     cta = f'<div class="ctas"><a class="cta pill" href="{go}">{e(u["cta"])} ↗</a><a class="cta pill ghost" href="{P}contact/?topic=quote">{e(C["ui"]["requestQuote"])} ↗</a></div><p class="mi dim">{e(u["ctaNote"])}</p>'
     head = (f'<section class="phead rhero"><span class="mi">{e(u["eyebrow"])}</span><h1 class="mega rv">{e(u["h1a"])} <span>{e(u["h1b"])}</span></h1>'
             f'<p class="lead">{e(u["lead"])}</p>{cta}</section>')
@@ -1002,9 +1064,9 @@ def design_ml(C, P, T):
     ld = {"@context": "https://schema.org", "@type": "Service", "@id": url + "#service", "name": u["h1a"].rstrip("."), "serviceType": "Label design and label printing",
           "description": u["description"], "url": url, "inLanguage": l, "provider": {"@id": base + "/#organization"}, "areaServed": "Europe",
           "audience": {"@type": "BusinessAudience"},
-          "offers": [{"@type": "Offer", "name": u["price"][0], "price": "0", "priceCurrency": "EUR", "url": t["studio"] + "/"},
-                     {"@type": "Offer", "name": u["price"][1], "price": "39", "priceCurrency": "EUR", "valueAddedTaxIncluded": False, "url": t["studio"] + "/"}],
-          "potentialAction": {"@type": "UseAction", "target": t["studio"] + "/"}}
+          "offers": [{"@type": "Offer", "name": u["price"][0], "price": "0", "priceCurrency": "EUR", "url": f'{t["studio"]}/{l}/'},
+                     {"@type": "Offer", "name": u["price"][1], "price": "39", "priceCurrency": "EUR", "valueAddedTaxIncluded": False, "url": f'{t["studio"]}/{l}/'}],
+          "potentialAction": {"@type": "UseAction", "target": f'{t["studio"]}/{l}/'}}
     return shell_ml(C, P, f"{P}{t['slug']}/", {"title": u["title"], "description": u["description"]}, body,
                     extra_head=BLOG_CSS + f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>' + faq_ld(u["faq"]))
 
@@ -1050,6 +1112,13 @@ def build(launch=False):
             for l in LANGS:
                 PUB[l] = cd[l].rstrip("/") if l in cd else main + ("" if l == C["site"]["mainLang"] else "/" + l)
             C["site"]["noindex"] = False; C["site"]["url"] = PUB[HOME] if HOME in cd or HOME == C["site"]["mainLang"] else main
+            global SKIP
+            if not SKIP:
+                SKIP = tuple(f"{x}/" for x in LANGS if elsewhere(x) and x != HOME)
+                # pages of an earlier development build left in the folder: the languages of the other domain,
+                # and /<root language>/ (the root language lives at the root, e.g. ultrapixel.fr/fr/ was a leftover)
+                for x in SKIP + (f"{HOME}/",):
+                    shutil.rmtree(os.path.join(ROOT, x), ignore_errors=True)
         if B and lang in blog_langs(B):
             C["blogNav"] = B["ui"][lang]["nav"]
         if TL and "labelDesign" in TL and lang in TL["labelDesign"]:
@@ -1107,5 +1176,5 @@ if __name__ == "__main__":
             QUOTE_API = a[12:].rstrip("/")
         if a.startswith("--home=") and a[7:] in LANGS:
             HOME = a[7:]; LANGS.remove(HOME); LANGS.insert(0, HOME)
-    XDEF = HOME if "--launch" not in sys.argv else json.loads(rd("content/en.json"))["site"]["mainLang"]
+    XDEF = HOME if "--launch" not in sys.argv else DEFAULT   # launch: x-default = English, for visitors who read none of the other languages
     build(launch="--launch" in sys.argv)
