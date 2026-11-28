@@ -110,8 +110,14 @@ jobs:
           [ -n "$CN" ] || CN="$HOST"; echo "certificato: $CN"
           ftpc() { curl -sS --ssl-reqd --ftp-pasv --connect-to "$CN:21:$HOST:21" -u "$USER:$PASS" "$@"; }
           D="${DIR:-./}"; U="ftp://$CN/${D}"
-          ftpc "${U}.htaccess" -o server.htaccess
-          ftpc -T server.htaccess "${U}.htaccess-backup-$(date +%Y%m%d)"
+          { ftpc -X "LIST -a" "${U}" || ftpc "${U}"; } | tr -d "\r" > listing.txt
+          echo "voci nella cartella del sito: $(wc -l < listing.txt)"; grep -E ' (index\.html|\.htaccess|assets|blog)$' listing.txt | awk '{print $NF}' || true
+          if grep -qE ' \.htaccess$' listing.txt; then
+            ftpc "${U}.htaccess" -o server.htaccess
+            ftpc -T server.htaccess "${U}.htaccess-backup-$(date +%Y%m%d)"
+          else
+            echo "Nessun .htaccess nella cartella del sito: ne viene creato uno nuovo."; : > server.htaccess
+          fi
           python3 - <<'PY'
           import re
           srv = open("server.htaccess", encoding="utf-8", errors="replace").read()
@@ -128,7 +134,7 @@ jobs:
           open("new.htaccess", "w", encoding="utf-8").write("\n\n".join([B, ours, E] + keep) + "\n")
           PY
           ftpc -T new.htaccess "${U}.htaccess"
-          rm -f server.htaccess new.htaccess
+          rm -f server.htaccess new.htaccess listing.txt
 
       - name: Controlla che il sito risponda (${{ matrix.site }})
         if: env.HOST != '' && env.USER != '' && env.PASS != ''
