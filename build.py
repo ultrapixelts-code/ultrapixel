@@ -1229,7 +1229,7 @@ def build(launch=False):
 
 
 HT_BEGIN, HT_END = "# ---- BEGIN addresses in the language of the page (written by build.py --htaccess, do not edit by hand)", "# ---- END addresses in the language of the page"
-HT_DOMAIN = {"it": "ultrapixel.it", "fr": "ultrapixel.fr"}   # root language of each domain
+HT_DOMAIN = {"it": ("ultrapixel.it", ""), "fr": ("ultrapixel.fr", ""), "de": ("ultrapixel.it", "de/")}   # where each language lives: domain, folder
 
 
 def htaccess_block():
@@ -1239,15 +1239,15 @@ def htaccess_block():
     for l, m in SLUGS.items():
         if l not in HT_DOMAIN or not isinstance(m, dict):
             continue
-        dom = HT_DOMAIN[l]; other = [d for x, d in HT_DOMAIN.items() if x != l]
+        dom, pre = HT_DOMAIN[l]; doms = sorted({d for d, _ in HT_DOMAIN.values()})
         pairs = list(m.get("pages", {}).items()) + [(f"blog/{o}", f"blog/{n}") for o, n in m.get("blog", {}).items()]
         for old, new in pairs:
             if old == new:
                 continue
             o = re.escape(old).replace("/", "/")
-            out += [f"RewriteCond %{{HTTP_HOST}} ^(www\\.)?{re.escape(dom)}$ [NC]", f"RewriteRule ^(?:{l}/)?{o}(?:/(.*))?$ https://{dom}/{new}/$1 [R=301,L,NE]"]
-            for d in other:
-                out += [f"RewriteCond %{{HTTP_HOST}} ^(www\\.)?{re.escape(d)}$ [NC]", f"RewriteRule ^{l}/{o}(?:/(.*))?$ https://{dom}/{new}/$1 [R=301,L,NE]"]
+            for d in doms:   # root language: at the root of its own domain or under /<lang>/; a language in a folder: under /<lang>/ on any domain
+                src = (f"(?:{l}/)?" if d == dom else f"{l}/") if not pre else pre
+                out += [f"RewriteCond %{{HTTP_HOST}} ^(www\\.)?{re.escape(d)}$ [NC]", f"RewriteRule ^{src}{o}(?:/(.*))?$ https://{dom}/{pre}{new}/$1 [R=301,L,NE]"]
     return "\n".join(out + [HT_END])
 
 
