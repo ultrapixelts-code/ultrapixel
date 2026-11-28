@@ -48,6 +48,9 @@ def wr(p, s):
     p = (p[:len(first) + 1] if l != HOME else "") + lrel(l, "/" + (p[len(first) + 1:] if l != HOME else p))[1:]
     if p.endswith(".html"):
         s = _localize_links(s)
+        an = SLUGS.get(l, {}).get("anchors", {}) if isinstance(SLUGS.get(l), dict) else {}
+        if an:   # section names in the language of the page: id="sectors" -> id="settori", href="#sectors" -> href="#settori"
+            s = re.sub(r'(id|href)="(#?)([a-z-]+)"', lambda m: f'{m.group(1)}="{m.group(2)}{an.get(m.group(3), m.group(3))}"' if (m.group(1) == "id") != bool(m.group(2)) else m.group(0), s)
         s = re.sub(r'/assets/([\w.-]+\.(?:css|js))"', _ver, s)
     p = os.path.join(ROOT, p)
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -137,7 +140,11 @@ def lrel(l, rel):
         parts[2] = m["blog"][parts[2]]
     elif len(parts) > 1 and parts[1] in m.get("pages", {}):
         parts[1] = m["pages"][parts[1]]
-    return "/".join(parts) + rel[cut:]
+    tail = rel[cut:]
+    if "#" in tail:   # section of the page (#sectors -> #settori)
+        q, f = tail.split("#", 1)
+        tail = q + "#" + m.get("anchors", {}).get(f, f)
+    return "/".join(parts) + tail
 
 
 def _localize_links(s):

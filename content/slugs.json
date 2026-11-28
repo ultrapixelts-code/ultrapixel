@@ -1,5 +1,5 @@
 {
-  "_note": "Page addresses in the language of the page. Keys = the English address (used in /en/ and /de/); values = the address in that language. Old addresses get a 301 in .htaccess (block written by build.py --htaccess).",
+  "_note": "Page addresses in the language of the page. Keys = the English address (used in /en/ and /de/); values = the address in that language. Old addresses get a 301 in .htaccess (block written by build.py --htaccess). anchors: the #section names of the pages (e.g. /#sectors -> /#settori).",
   "it": {
     "pages": {
       "wine-spirits": "etichette-vino-distillati",
@@ -51,6 +51,21 @@
       "honey-label-requirements": "etichetta-miele-cosa-scrivere",
       "olive-oil-label-requirements": "etichetta-olio-extravergine-indicazioni-obbligatorie",
       "custom-label-prices": "quanto-costano-etichette-personalizzate"
+    },
+    "anchors": {
+      "sectors": "settori",
+      "digital-printing": "stampa-digitale",
+      "reverse-printing": "retrostampa",
+      "hot-foil": "stampa-a-caldo",
+      "screen-printing": "serigrafia",
+      "tactile": "effetti-tattili",
+      "lamination": "laminazione",
+      "microtextures": "microtexture",
+      "die-cutting": "fustellatura",
+      "multilayer": "multistrato",
+      "variable-data": "dati-variabili",
+      "numbering": "numerazione",
+      "colour-control": "controllo-colore"
     }
   },
   "fr": {
@@ -100,6 +115,22 @@
       "ppwr-and-labels": "ppwr-etiquettes",
       "premium-label-finishes-compared": "finitions-etiquettes-premium-comparees",
       "reduce-label-costs": "reduire-cout-etiquettes"
+    },
+    "anchors": {
+      "sectors": "secteurs",
+      "digital-printing": "impression-numerique",
+      "reverse-printing": "impression-verso",
+      "hot-foil": "dorure-a-chaud",
+      "screen-printing": "serigraphie",
+      "tactile": "effets-tactiles",
+      "lamination": "pelliculage",
+      "embossing": "gaufrage",
+      "debossing": "debossage",
+      "die-cutting": "decoupe",
+      "multilayer": "multicouches",
+      "variable-data": "donnees-variables",
+      "numbering": "numerotation",
+      "colour-control": "controle-couleur"
     }
   }
 }
