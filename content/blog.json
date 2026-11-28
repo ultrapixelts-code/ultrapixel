@@ -9864,6 +9864,226 @@
      ]
     ]
    }
+  },
+  {
+   "slug": "honey-label-requirements",
+   "date": "2026-11-28",
+   "updated": "2026-11-28",
+   "image": "c-food-jar.webp",
+   "legal": true,
+   "author": {
+    "name": "Gabriele Russian",
+    "role": {
+     "it": "Fondatore, UltraPixel",
+     "en": "Founder, UltraPixel"
+    }
+   },
+   "it": {
+    "kicker": "Normativa",
+    "title": "Etichetta del miele: cosa è obbligatorio scrivere (regole 2026) | UltraPixel",
+    "description": "Cosa deve esserci per legge sull'etichetta del miele: denominazione, paesi d'origine con percentuali dal 14 giugno 2026, peso netto, TMC, lotto, responsabile e stabilimento.",
+    "h1": "Etichetta del miele: cosa è obbligatorio scrivere",
+    "about": "Indicazioni obbligatorie sull'etichetta del miele secondo la direttiva 2001/110/CE, il D.Lgs. 179/2004 e il Regolamento (UE) 1169/2011",
+    "keywords": [
+     "etichetta miele",
+     "etichetta miele cosa scrivere",
+     "origine miele etichetta 2026",
+     "miscela di mieli percentuali",
+     "etichette miele",
+     "direttiva breakfast miele"
+    ],
+    "answer": "Sull'etichetta del miele preconfezionato devono esserci: la **denominazione** (\"miele\" o la denominazione specifica), il **paese d'origine** in cui è stato raccolto, il **peso netto**, il **termine minimo di conservazione**, il **lotto**, il **nome e l'indirizzo del responsabile** e, per il miele confezionato in Italia, la **sede dello stabilimento**. Dal **14 giugno 2026** le miscele devono riportare tutti i paesi d'origine in ordine decrescente, con la percentuale di ciascuno, nel campo visivo principale.",
+    "takeaways": [
+     "Le scritte \"miscela di mieli UE / non UE\" non bastano più: dal 14 giugno 2026 servono i nomi dei paesi e le percentuali.",
+     "Con più di quattro paesi d'origine, in Italia bastano le percentuali dei primi quattro se insieme superano il 60%.",
+     "Sui vasetti sotto i 30 grammi il paese si può scrivere con il codice di due lettere (IT, ES, HU).",
+     "Denominazione e peso netto devono stare nello stesso campo visivo.",
+     "Altezza minima dei caratteri: 1,2 mm, oppure 0,9 mm se la superficie maggiore della confezione è sotto gli 80 cm².",
+     "Il lotto si può omettere solo se il TMC riporta almeno giorno e mese."
+    ],
+    "sections": [
+     {
+      "h": "Le indicazioni obbligatorie in una tabella",
+      "blocks": [
+       {
+        "table": {
+         "caption": "Sintesi a scopo informativo; verifica il testo ufficiale e le norme nazionali per il tuo prodotto.",
+         "head": [
+          "Indicazione",
+          "Cosa scrivere",
+          "Riferimento"
+         ],
+         "rows": [
+          [
+           "Denominazione",
+           "\"Miele\" o la denominazione specifica (miele di fiori, di melata, centrifugato…), nello stesso campo visivo del peso netto",
+           "Dir. 2001/110/CE art. 2; Reg. 1169/2011 art. 13(5)"
+          ],
+          [
+           "Paese d'origine",
+           "Il paese in cui il miele è stato raccolto; per le miscele tutti i paesi, in ordine decrescente, con la percentuale (tolleranza 5%), nel campo visivo principale",
+           "D.Lgs. 179/2004 art. 3 c. 2 lett. f"
+          ],
+          [
+           "Più di quattro paesi",
+           "Percentuali solo per i primi quattro, se insieme superano il 60%; gli altri senza percentuale",
+           "D.Lgs. 179/2004 art. 3 c. 2 lett. f"
+          ],
+          [
+           "Confezioni sotto 30 g",
+           "Codice paese di due lettere (ISO 3166-1 alpha-2) al posto del nome",
+           "D.Lgs. 179/2004 art. 3 c. 2 lett. f-bis"
+          ],
+          [
+           "Quantità netta",
+           "Peso in grammi o chilogrammi",
+           "Reg. 1169/2011 art. 9 e 13(5)"
+          ],
+          [
+           "Termine minimo di conservazione",
+           "\"Da consumarsi preferibilmente entro\" + data, oppure \"entro fine\" se manca il giorno",
+           "Reg. 1169/2011 art. 9, allegato X"
+          ],
+          [
+           "Lotto",
+           "Codice del lotto, di norma preceduto da \"L\"; facoltativo se il TMC indica almeno giorno e mese",
+           "Dir. 2011/91/UE artt. 3 e 5"
+          ],
+          [
+           "Responsabile",
+           "Nome o ragione sociale e indirizzo dell'operatore con cui il miele è venduto",
+           "Reg. 1169/2011 art. 9(1)(h)"
+          ],
+          [
+           "Sede dello stabilimento",
+           "Sede di produzione o, se diversa, di confezionamento; non va ripetuta se coincide con l'indirizzo del responsabile",
+           "D.Lgs. 145/2017"
+          ],
+          [
+           "Lingua",
+           "Le denominazioni in italiano",
+           "D.Lgs. 179/2004 art. 3 c. 3"
+          ],
+          [
+           "Altezza dei caratteri",
+           "Minimo 1,2 mm; 0,9 mm se la superficie maggiore è sotto 80 cm²",
+           "Reg. 1169/2011 art. 13(2) e 13(3)"
+          ]
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "h": "Denominazione: quando basta \"miele\"",
+      "blocks": [
+       "Nella maggior parte dei casi basta scrivere \"miele\". Le denominazioni più precise (miele di fiori, di melata, scolato, centrifugato, torchiato) si possono sostituire con la sola parola \"miele\". Non si può farlo per il miele in favo, il miele con pezzi di favo e il miele per uso industriale: per questi la denominazione completa è obbligatoria. Il miele per uso industriale deve riportare anche \"unicamente ad uso culinario\" vicino alla denominazione.",
+       "Alla denominazione si possono aggiungere l'origine floreale o vegetale (acacia, castagno, millefiori), l'origine regionale o topografica e criteri di qualità specifici previsti dalla normativa UE."
+      ]
+     },
+     {
+      "h": "Origine: cosa cambia dal 14 giugno 2026",
+      "blocks": [
+       "È la novità più importante. La direttiva (UE) 2024/1438, recepita in Italia con il D.Lgs. 207/2025 che modifica il D.Lgs. 179/2004, ha eliminato le diciture generiche per le miscele. Prima bastava \"miscela di mieli originari e non originari dell'UE\". Ora vanno indicati tutti i paesi in cui il miele è stato raccolto, dal più presente al meno presente, con la percentuale di ciascuno.",
+       "Un esempio: \"Miele di fiori. Origine: Italia 60%, Spagna 30%, Ungheria 10%\". Ogni percentuale può scostarsi fino al 5% e va calcolata sulla documentazione di tracciabilità. Le indicazioni d'origine vanno nel campo visivo principale, cioè nella parte dell'etichetta che il consumatore vede per prima.",
+       "Se il miele è tutto italiano, basta \"Origine: Italia\". Chi produce e confeziona il proprio miele di solito ha un solo paese d'origine: è il caso più semplice."
+      ]
+     },
+     {
+      "h": "Peso, data e lotto",
+      "blocks": [
+       "Il peso netto va nello stesso campo visivo della denominazione. Il termine minimo di conservazione si scrive \"da consumarsi preferibilmente entro\" seguito dalla data. Per un prodotto che dura più di 18 mesi basta l'anno; tra 3 e 18 mesi bastano mese e anno.",
+       "Il lotto è obbligatorio, salvo che il termine minimo di conservazione riporti almeno giorno e mese in chiaro. Se cambi lotto spesso, le [etichette con dati variabili](/variable-data-labels/) permettono di stampare numeri di lotto e date diversi nella stessa tiratura."
+      ]
+     },
+     {
+      "h": "Chi è responsabile e dove si trova lo stabilimento",
+      "blocks": [
+       "In etichetta va il nome e l'indirizzo dell'operatore con cui il miele è venduto: l'apicoltore, la cooperativa o il marchio che lo commercializza. Per il miele prodotto o confezionato in Italia serve anche la sede dello stabilimento, a meno che coincida con quell'indirizzo."
+      ]
+     },
+     {
+      "h": "Tabella nutrizionale e ingredienti",
+      "blocks": [
+       "Il Regolamento (UE) 1169/2011 esenta dalla dichiarazione nutrizionale i prodotti non trasformati che comprendono un solo ingrediente (allegato V, punto 1), e dall'elenco degli ingredienti gli alimenti con un solo ingrediente quando la denominazione coincide con l'ingrediente (art. 19). Per questo sul miele di norma non si trovano né tabella nutrizionale né elenco ingredienti. Se aggiungi la tabella volontariamente, deve seguire il formato del regolamento."
+      ]
+     },
+     {
+      "h": "Vasetti piccoli: far stare tutto",
+      "blocks": [
+       "Tutte le indicazioni obbligatorie devono avere un'altezza minima della x di 1,2 mm, che scende a 0,9 mm sulle confezioni la cui superficie maggiore è sotto gli 80 cm². Sui vasetti da 30 o 50 grammi lo spazio è poco: conviene un'etichetta che giri intorno al vasetto, oppure una seconda etichetta sul coperchio. Vedi la guida sulla [dimensione minima dei caratteri sulle etichette alimentari](/blog/eu-food-label-minimum-font-size/)."
+      ]
+     },
+     {
+      "h": "Prima di stampare",
+      "blocks": [
+       "Prepara i testi con la tabella qui sopra e falli verificare dal tuo consulente o dall'associazione di categoria. Poi puoi [scoprire quanto costano le tue etichette](/quote/), [chiedere i campioni](/samples/) oppure vedere le [etichette alimentari](/food-labels/)."
+      ]
+     }
+    ],
+    "faq": [
+     [
+      "Posso ancora scrivere \"miscela di mieli UE e non UE\"?",
+      "No. Dal 14 giugno 2026 per le miscele vanno indicati tutti i paesi d'origine, in ordine decrescente e con le percentuali, nel campo visivo principale."
+     ],
+     [
+      "Il miele deve avere la tabella nutrizionale?",
+      "Di norma no: il Regolamento (UE) 1169/2011 esenta i prodotti non trasformati con un solo ingrediente. Se la aggiungi volontariamente, deve seguire il formato del regolamento."
+     ],
+     [
+      "Posso scrivere \"miele di acacia\" o \"millefiori\"?",
+      "Sì, l'origine floreale o vegetale si può aggiungere alla denominazione, insieme all'origine regionale o topografica."
+     ],
+     [
+      "Su un vasetto da 30 grammi come scrivo l'origine?",
+      "Sotto i 30 grammi il nome del paese si può sostituire con il codice di due lettere, per esempio IT per Italia. Le altre indicazioni restano obbligatorie, con caratteri alti almeno 0,9 mm se la superficie maggiore è sotto 80 cm²."
+     ]
+    ],
+    "related": [
+     [
+      "Etichette alimentari",
+      "/food-labels/"
+     ],
+     [
+      "Etichette con dati variabili",
+      "/variable-data-labels/"
+     ],
+     [
+      "Dimensione minima dei caratteri sulle etichette alimentari",
+      "/blog/eu-food-label-minimum-font-size/"
+     ],
+     [
+      "Scopri quanto costano le tue etichette",
+      "/quote/"
+     ]
+    ],
+    "sources": [
+     [
+      "Direttiva (UE) 2024/1438 — EUR-Lex (consultata il 28/11/2026)",
+      "https://eur-lex.europa.eu/eli/dir/2024/1438/oj?locale=it"
+     ],
+     [
+      "Direttiva 2001/110/CE concernente il miele — EUR-Lex (consultata il 28/11/2026)",
+      "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32001L0110"
+     ],
+     [
+      "D.Lgs. 30 dicembre 2025, n. 207, che modifica il D.Lgs. 179/2004 — Normattiva (consultato il 28/11/2026)",
+      "https://www.normattiva.it/eli/id/2026/01/05/26G00001/CONSOLIDATED"
+     ],
+     [
+      "Regolamento (UE) n. 1169/2011, testo consolidato — EUR-Lex (consultato il 28/11/2026)",
+      "https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:02011R1169-20180101"
+     ],
+     [
+      "Direttiva 2011/91/UE sul lotto — EUR-Lex (consultata il 28/11/2026)",
+      "https://eur-lex.europa.eu/legal-content/IT/TXT/HTML/?uri=CELEX:32011L0091"
+     ],
+     [
+      "D.Lgs. 15 settembre 2017, n. 145, sede dello stabilimento — Gazzetta Ufficiale",
+      "https://www.gazzettaufficiale.it/eli/id/2017/10/07/17G00158/sg"
+     ]
+    ]
+   }
   }
  ]
 }

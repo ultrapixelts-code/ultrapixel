@@ -946,9 +946,12 @@ def blog_post(C, P, B, p):
                         + "<thead><tr>" + "".join(f'<th scope="col">{e(h)}</th>' for h in tb["head"]) + "</tr></thead><tbody>"
                         + "".join("<tr>" + "".join(f"<td>{md(c, P)}</td>" for c in r) + "</tr>" for r in tb["rows"]) + "</tbody></table></div>")
     mins = max(2, round(blog_words(a) / 220))
+    au = p.get("author")   # optional named author: {"name": ..., "role": {lang: ...}}
+    role = (au["role"].get(l) or au["role"].get("en", "")) if au else ""
+    by = f'{au["name"]}, {role}' if au and role else (au["name"] if au else u["by"])
     when = f'{e(u["published"])} {e(blog_date(p["date"], l))}' + (f' · {e(u["updated"])} {e(blog_date(p["updated"], l))}' if p["updated"] != p["date"] else "")
     head = (f'<section class="phead"><span class="mi"><a href="{P}blog/" style="color:inherit">{e(u["eyebrow"])}</a> / {e(a["kicker"])}</span><h1 class="h2">{e(a["h1"])}</h1>'
-            f'<div class="pmeta"><span class="mi">{when}</span><span class="mi">{e(u["by"])}</span><span class="mi">{mins} {e(u["min"])}</span></div></section>')
+            f'<div class="pmeta"><span class="mi">{when}</span><span class="mi">{e(by)}</span><span class="mi">{mins} {e(u["min"])}</span></div></section>')
     srcs = (f'<div class="src"><span class="mi">{e(u["sources"])}</span><ol>' + "".join(f'<li><a href="{e(h)}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, h in a["sources"]) + "</ol>"
             + (f'<p class="mi dim" style="margin-top:14px">{e(u["notLegal"])}</p>' if p.get("legal") else "") + "</div>") if a.get("sources") else ""
     related = list(a["related"])
@@ -964,7 +967,7 @@ def blog_post(C, P, B, p):
     url = pub(C, l, rel)
     ld = {"@context": "https://schema.org", "@type": "BlogPosting", "@id": url + "#article", "headline": a["h1"], "description": a["description"], "inLanguage": l,
           "datePublished": p["date"], "dateModified": p["updated"], "mainEntityOfPage": url, "url": url, "image": base + "/assets/" + p.get("image", "macro-1.webp"),
-          "author": {"@id": base + "/#organization"}, "publisher": {"@id": base + "/#organization"}, "isPartOf": {"@id": pub(C, l, "/blog/") + "#blog"},
+          "author": ({"@type": "Person", "name": au["name"], "jobTitle": role, "worksFor": {"@id": base + "/#organization"}} if au else {"@id": base + "/#organization"}), "publisher": {"@id": base + "/#organization"}, "isPartOf": {"@id": pub(C, l, "/blog/") + "#blog"},
           "about": a["about"], "keywords": ", ".join(a["keywords"]), "wordCount": blog_words(a)}
     if a.get("sources"):
         ld["citation"] = [h for _, h in a["sources"]]
