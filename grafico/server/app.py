@@ -367,6 +367,10 @@ def sitemap():
 def llms():
     return Response(pagina.LLMS, mimetype="text/plain; charset=utf-8")
 
+@app.get("/google28cbfe81b4fcee3d.html")
+def google_verifica():   # verifica Google Search Console: il file così com'è, senza lingua né redirect
+    return send_from_directory(os.path.dirname(HERE), "google28cbfe81b4fcee3d.html", mimetype="text/html")
+
 # indirizzi che le persone provano a mano: niente 404
 @app.get("/terms")
 @app.get("/terms/")
