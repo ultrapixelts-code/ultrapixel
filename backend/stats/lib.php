@@ -12,7 +12,7 @@ const TZ = 'Europe/Rome';
 const VISIT_GAP = 1800;          // a visit = page views of the same origin less than 30 minutes apart
 const BURST_PAGES = 3;           // 3 or more pages in the same second = automated
 const AUTOMATED_REF = ['doubleclick', 'googlesyndication', 'googleadservices', 'adservice.google', 'safeframe', 'tpc.googlesyndication',
-  'criteo', 'taboola', 'outbrain', 'adnxs', 'semrush', 'ahrefs', 'majestic', 'mj12', 'moz.com', 'similarweb', 'screaming', 'urlscan', 'netcraft',
+  'storage.googleapis.com', 'amazon-adsystem', 'adsystem', 'creative-preview', 'adform', 'roku.com', 'criteo', 'taboola', 'outbrain', 'adnxs', 'semrush', 'ahrefs', 'majestic', 'mj12', 'moz.com', 'similarweb', 'screaming', 'urlscan', 'netcraft',
   'gtmetrix', 'pagespeed', 'lighthouse', 'pingdom', 'uptimerobot', 'statuscake', 'site24x7', 'webpagetest', 'builtwith', 'wappalyzer',
   'virustotal', 'sucuri', 'scanner', 'crawler', 'spider', 'headless', 'localhost', '127.0.0.1'];
 const OWN_REF = ['onrender.com'];
