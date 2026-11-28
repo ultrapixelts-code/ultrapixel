@@ -63,7 +63,7 @@
     else if(/^mailto:/i.test(h))ev={event:'email_click'};
     else if(a.hostname==='studio.ultrapixel.it'){
       var p=location.pathname;
-      ev={event:'studio_click',link_location:a.closest('#nav2,.nav2')?'header':a.closest('footer')?'footer':/\/(label-design|progettazione-etichette|creation-etiquettes)\//.test(p)?'label-design':/\/blog\//.test(p)?'blog':'other'};
+      ev={event:'studio_click',link_location:a.closest('#nav2,.nav2')?'header':a.closest('footer')?'footer':/\/(label-design|progettazione-etichette|creation-etiquettes|etikettengestaltung)\//.test(p)?'label-design':/\/blog\//.test(p)?'blog':'other'};
     }
     if(ev)w.dataLayer.push(ev);
   },true);
