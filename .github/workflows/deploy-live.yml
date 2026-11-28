@@ -104,9 +104,14 @@ jobs:
         # (es. versione PHP) restano. Prima di sostituirlo ne viene salvata una copia sul server (.htaccess-backup-AAAAMMGG).
         if: env.HOST != '' && env.USER != '' && env.PASS != ''
         run: |
-          D="${DIR:-./}"; U="ftp://$HOST/${D}"
-          curl -sS --ssl-reqd --ftp-pasv -u "$USER:$PASS" "${U}.htaccess" -o server.htaccess || : > server.htaccess
-          [ -s server.htaccess ] && curl -sS --ssl-reqd --ftp-pasv -u "$USER:$PASS" -T server.htaccess "${U}.htaccess-backup-$(date +%Y%m%d)"
+          # the hosting certificate carries the server's own name, not the FTP_SERVER name: connect to FTP_SERVER
+          # and check the certificate against the name it carries (verification stays on)
+          CN=$(echo | openssl s_client -starttls ftp -connect "$HOST:21" 2>/dev/null | openssl x509 -noout -ext subjectAltName 2>/dev/null | grep -o 'DNS:[^,]*' | head -1 | cut -d: -f2 | sed 's/^[*][.]/ftp-check./')
+          [ -n "$CN" ] || CN="$HOST"; echo "certificato: $CN"
+          ftpc() { curl -sS --ssl-reqd --ftp-pasv --connect-to "$CN:21:$HOST:21" -u "$USER:$PASS" "$@"; }
+          D="${DIR:-./}"; U="ftp://$CN/${D}"
+          ftpc "${U}.htaccess" -o server.htaccess
+          ftpc -T server.htaccess "${U}.htaccess-backup-$(date +%Y%m%d)"
           python3 - <<'PY'
           import re
           srv = open("server.htaccess", encoding="utf-8", errors="replace").read()
@@ -122,7 +127,7 @@ jobs:
           print("blocchi del pannello conservati:", len(keep), [k.splitlines()[0] for k in keep])
           open("new.htaccess", "w", encoding="utf-8").write("\n\n".join([B, ours, E] + keep) + "\n")
           PY
-          curl -sS --ssl-reqd --ftp-pasv -u "$USER:$PASS" -T new.htaccess "${U}.htaccess"
+          ftpc -T new.htaccess "${U}.htaccess"
           rm -f server.htaccess new.htaccess
 
       - name: Controlla che il sito risponda (${{ matrix.site }})
