@@ -60,7 +60,7 @@
        analytics:'Statistik',analyticsP:'Google Analytics: wie viele Personen die Website besuchen, welche Seiten sie lesen und woher sie kommen.',
        marketing:'Marketing',marketingP:'Google Ads: misst, welche Anzeigen zu einer Anfrage führen, und ermöglicht Google, unsere Anzeigen Personen zu zeigen, die diese Website bereits besucht haben.'}};
   var lg=(d.documentElement.lang||'en').slice(0,2),t=T[lg]||T.en;
-  var pol='https://ultrapixel.it/'+(lg==='it'?'':(T[lg]?lg:'en')+'/')+'cookies/';
+  var pol=lg==='fr'?'https://ultrapixel.fr/cookies/':'https://ultrapixel.it/'+(lg==='it'?'':(T[lg]?lg:'en')+'/')+'cookies/';   /* French only on ultrapixel.fr */
 
   function el(tag,cls,txt){var e=d.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
   var css=el('style');css.textContent=
