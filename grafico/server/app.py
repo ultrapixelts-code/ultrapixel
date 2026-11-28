@@ -308,7 +308,10 @@ def admin_sessioni():
             continue
         primo = next((b.get("text", "") for m in s.get("messages", []) if m.get("role") == "user" for b in (m["content"] if isinstance(m["content"], list) else [{"text": m["content"]}]) if isinstance(b, dict) and b.get("type", "text") == "text"), "")
         out.append({"sid": fn[:-5], "agg": os.path.getmtime(os.path.join(SESS_DIR, fn)), "primo": primo[:300],
-                    "proposte": [{"pid": pid, "nome": v["p"].get("nome"), "t": v.get("t"), "foto": bool(_foto_path(pid) and os.path.exists(_foto_path(pid)))} for pid, v in s.get("proposte", {}).items()]})
+                    "proposte": [{"pid": pid, "nome": v["p"].get("nome"), "t": v.get("t"), "foto": bool(_foto_path(pid) and os.path.exists(_foto_path(pid))),
+                                   "zip": link_zip(fn[:-5], pid, re.sub(r"[^a-z0-9]+", "-", str(v["p"].get("nome", "proposta")).lower()).strip("-")[:40] or "proposta")}
+                                  for pid, v in s.get("proposte", {}).items()],
+                    "contatto": s.get("contatto")})
     return jsonify(out)
 
 import account, urllib.request, urllib.error
@@ -904,6 +907,52 @@ def invia():
     sess["inviate"] = sess.get("inviate", 0) + 1
     return jsonify(ok=True)
 
+# ——— ZIP per UltraPixel: lo stesso pacchetto si riscarica dal link riservato scritto nella mail
+#     (il server di Keliweb rifiuta gli allegati oltre il suo limite di upload PHP: senza link il file andava perso) ———
+ZIP_SECRET = os.environ.get("ZIP_SECRET") or ADMIN_SHA
+
+def _nome_file(pr):
+    return re.sub(r"[^a-z0-9]+", "-", str(pr["p"].get("nome", "proposta")).lower()).strip("-")[:40] or "proposta"
+
+def _firma_zip(sid, pid):
+    import hmac, hashlib
+    return hmac.new(ZIP_SECRET.encode(), f"zip|{sid}|{pid}".encode(), hashlib.sha256).hexdigest()[:32]
+
+def link_zip(sid, pid, nome):
+    host = request.host
+    base = ("http://" if host.startswith(("localhost", "127.0.0.1")) else "https://") + host   # dietro il proxy di Render la richiesta arriva in http
+    return f"{base}/api/zip/{sid}/{pid}/{_firma_zip(sid, pid)}/ultrapixel-{nome}.zip"
+
+def crea_zip(pr, pid, nome):
+    import zipfile
+    jpg = (FOTO.get(pid) or {}).get("jpg")
+    if not jpg and _foto_path(pid) and os.path.exists(_foto_path(pid)):
+        jpg = open(_foto_path(pid), "rb").read()
+    z = io.BytesIO()
+    with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr(f"etichetta-{nome}.svg", pr["r"]["stampa"])
+        if jpg:
+            zf.writestr(f"rendering-{nome}.jpg", jpg)
+        try:
+            zf.writestr(f"anteprima-contenitore-{nome}.png", _png(pr["r"]["contenitore"], width=800))
+            zf.writestr(f"anteprima-etichetta-{nome}.png", _png(pr["r"]["piatta"], width=1200))
+        except Exception as ex:
+            app.logger.error("anteprime zip: %s", ex)
+    return z, jpg
+
+@app.get("/api/zip/<sid>/<pid>/<tok>/<nomefile>")
+def scarica_zip(sid, pid, tok, nomefile):
+    import hmac
+    if not re.match(r"^[0-9a-f]{32}$", tok or "") or not hmac.compare_digest(tok, _firma_zip(sid, pid)):
+        abort(404)
+    sess = S.get(sid) or carica(sid); pr = proposta(sess, pid)
+    if not pr:
+        abort(404)
+    nome = _nome_file(pr)
+    z, _ = crea_zip(pr, pid, nome)
+    return Response(z.getvalue(), mimetype="application/zip",
+                    headers={"Content-Disposition": f'attachment; filename="ultrapixel-{nome}.zip"', "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex"})
+
 @app.post("/api/pacchetto")
 def pacchetto():
     """Il firewall di Keliweb blocca le richieste che partono dai server di Render: l'invio a lead.php lo fa il browser del cliente.
@@ -929,26 +978,13 @@ def pacchetto():
     salva(d.get("sid", ""), sess); evento(d, "scelta")
     if acc:   # sezione 3.6: il design scelto resta sull'account
         account.correggi(acc["email"], {"design_scelto": str(pr["p"].get("nome", ""))[:120], "design_data": time.time()})
-    nome = re.sub(r"[^a-z0-9]+", "-", str(pr["p"].get("nome", "proposta")).lower()).strip("-")[:40] or "proposta"
+    nome = _nome_file(pr)
     pid = d.get("pid", "")
     for _ in range(45):   # la foto è ancora in preparazione: la aspettiamo un po', così arriva insieme al file
         if (FOTO.get(pid) or {}).get("stato") != "corso":
             break
         time.sleep(2)
-    jpg = (FOTO.get(pid) or {}).get("jpg")
-    if not jpg and _foto_path(pid) and os.path.exists(_foto_path(pid)):
-        jpg = open(_foto_path(pid), "rb").read()
-    import zipfile
-    z = io.BytesIO()
-    with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
-        zf.writestr(f"etichetta-{nome}.svg", pr["r"]["stampa"])
-        if jpg:
-            zf.writestr(f"rendering-{nome}.jpg", jpg)
-        try:
-            zf.writestr(f"anteprima-contenitore-{nome}.png", _png(pr["r"]["contenitore"], width=800))
-            zf.writestr(f"anteprima-etichetta-{nome}.png", _png(pr["r"]["piatta"], width=1200))
-        except Exception as ex:
-            app.logger.error("anteprime zip: %s", ex)
+    z, jpg = crea_zip(pr, pid, nome)
     if acc and account.completo(acc):
         fisc = ("\n\nDATI DI FATTURAZIONE (account studio)\n" + "\n".join(f"{k}: {acc.get(k) or ''}" for k in ("ragione", "referente", "email", "telefono", "piva", "paese", "indirizzo", "cap", "citta", "sdi", "pec"))
                 + f"\nP.IVA verificata VIES: {'sì' if acc.get('piva_ok') else 'no'} · giri usati: {acc.get('giri_usati')}")
@@ -956,7 +992,9 @@ def pacchetto():
         fisc = f"\n\nAccount studio: {acc.get('email')} · giri usati: {acc.get('giri_usati')} · dati di fatturazione non ancora inseriti (chiederli con il preventivo)"
     else:
         fisc = "\n\nSenza account: richiesta fatta dopo il primo giro gratuito senza registrazione."
-    testo = riepilogo_testo(sess, pr) + fisc + "\n\nNello ZIP: file di stampa (SVG a livelli)" + (", rendering realistico visto dal cliente (JPG)" if jpg else "") + ", anteprime PNG."
+    # il link sta subito dopo il riepilogo: lead.php taglia il messaggio a 5000 caratteri
+    testo = riepilogo_testo(sess, pr) + "\n\nNello ZIP: file di stampa (SVG a livelli)" + (", rendering realistico visto dal cliente (JPG)" if jpg else "") + ", anteprime PNG." + \
+            "\nScarica lo ZIP (link riservato, funziona anche se l'allegato non arriva): " + link_zip(d.get("sid", ""), pid, nome) + fisc
     return jsonify(testo=testo, zip=base64.b64encode(z.getvalue()).decode(), zipname=f"ultrapixel-{nome}.zip",
                    svg=pr["r"]["stampa"], filename=f"etichetta-{nome}.svg", endpoint=LEAD_ENDPOINT)
 
