@@ -331,7 +331,8 @@ def consent_ml(C, P):
             '<script src="/assets/tag.js" defer></script>')
 
 
-def shell_ml(C, P, path, meta, body, extra_head="", extra_foot="", cls="", langs=None):
+def shell_ml(C, P, path, meta, body, extra_head="", extra_foot="", cls="", langs=None, sector=""):
+    """sector: key of the sector a page belongs to (wine, food, ...). assets/form.js remembers it for the visit and saves it with a request."""
     s, ui = C["site"], C["ui"]; url = pub(C, C["lang"], path[len(P) - 1:]) if path.endswith("/") else s["url"].rstrip("/") + path
     ui = dict(ui, sustain=C["sustainability"]["nav"])
     studio = (f'<a class="price" href="{e(studio_link(C, "header"))}">{e(ui["studioNav"])}</a>' if s.get("studioUrl") else "")
@@ -362,7 +363,7 @@ def shell_ml(C, P, path, meta, body, extra_head="", extra_foot="", cls="", langs
 <link rel="stylesheet" href="/assets/ml.css">
 {lang_hint(C)}{extra_head}
 </head>
-<body class="{cls}">
+<body class="{cls}"{f' data-sector="{e(sector)}"' if sector else ""}>
 <header class="nav2" id="nav2">
   <a class="logo" href="{P}" aria-label="UltraPixel"><img src="/assets/logo.png" alt="UltraPixel" width="370" height="133"></a>
   <nav id="nav">{nav}<a class="only-m" href="{P}samples/">{e(ui["requestSamples"])} ↗</a><div class="mlsw" aria-label="{e(ui["language"])}">{"".join(f"""<a href="{lhref(l, path, P, langs)}" hreflang="{l}" lang="{l}"{' aria-current="true"' if l == C["lang"] else ""}>{l.upper()}</a>""" for l in LANGS)}</div></nav>
@@ -387,7 +388,7 @@ def shell_ml(C, P, path, meta, body, extra_head="", extra_foot="", cls="", langs
   <p class="mi dim legal">© {e(s["legalName"])} / {e(s["address"])} / <a href="{P}privacy/">{e(ui["privacy"])}</a> / <a href="{P}cookies/">{e(ui["cookies"])}</a>{settings_link}</p>
   <p class="mi dim legal langs">{" / ".join(f"""<a href="{lhref(l, path, P, langs)}" hreflang="{l}"{' aria-current="true"' if l == C["lang"] else ""}>{LANG_NAMES[l]}</a>""" for l in LANGS)}</p>
 </footer>
-<script src="/assets/ml.js" defer></script><script src="/assets/lead.js" defer></script><script src="/assets/analytics.js" defer data-endpoint="{e(s["analyticsEndpoint"])}" data-lang="{C["lang"]}"></script>
+<script src="/assets/ml.js" defer></script><script src="/assets/lead.js" defer></script><script src="/assets/form.js" defer></script><script src="/assets/analytics.js" defer data-endpoint="{e(s["analyticsEndpoint"])}" data-lang="{C["lang"]}"></script>
 {consent_ml(C, P)}
 {extra_foot}
 </body>
@@ -577,7 +578,7 @@ def wine_ml(C, P, x):
             f'<section class="sec w">{top(fq["eyebrow"], fq["h2"])}<div class="faq">{"".join(f"<details><summary>{e(a)}</summary><p>{e(b)}</p></details>" for a, b in fq["items"])}</div></section>'
             + talk_ml(C, P))
     ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in fq["items"]]}, ensure_ascii=False)
-    return shell_ml(C, P, f'{P}{x["slug"]}/', w["meta"], body, extra_head=f'<script type="application/ld+json">{ld}</script>')
+    return shell_ml(C, P, f'{P}{x["slug"]}/', w["meta"], body, extra_head=f'<script type="application/ld+json">{ld}</script>', sector=x["key"])
 
 
 # the master design system is applied to the homepage and Wine & Spirits first
@@ -621,7 +622,7 @@ def sector_ml(C, P, x, n):
             f'<section class="sec w">{top(ui["proof"], ui["proofH"])}<div class="hang">{"".join(frame(C, *s) for s in d["shots"])}</div></section><hr class="spl">'
             f'<section class="sec">{top(ui["questions"], C["wine"]["faq"]["h2"])}{faq_block(C, d["faq"])}</section><hr class="spl">'
             + kit(C, P, x["title"]) + talk_ml(C, P))
-    return shell_ml(C, P, f'{P}{x["slug"]}/', x["meta"], body, extra_head=faq_ld(d["faq"]), cls=f'phys-{x["key"]}')
+    return shell_ml(C, P, f'{P}{x["slug"]}/', x["meta"], body, extra_head=faq_ld(d["faq"]), cls=f'phys-{x["key"]}', sector=x["key"])
 
 
 def landing_ml(C, P, x):
@@ -639,7 +640,7 @@ def landing_ml(C, P, x):
             f'<section class="sec w">{top(ui["proof"], ui["proofH"])}<div class="hang pair">{"".join(frame(C, *s) for s in x["shots"])}</div>'
             f'<div style="margin-top:clamp(34px,5vw,70px)"><span class="mi">{e(ui["related"])}</span><div class="tl">{"".join(f"""<a class="cta" href="{P}{h}">{e(l)} →</a>""" for l, h in x["links"])}</div></div></section>'
             + talk_ml(C, P))
-    return shell_ml(C, P, f'{P}{x["slug"]}/', x["meta"], body, extra_head=faq_ld(x["faq"]), cls=f'phys-{x["sector"]}')
+    return shell_ml(C, P, f'{P}{x["slug"]}/', x["meta"], body, extra_head=faq_ld(x["faq"]), cls=f'phys-{x["sector"]}', sector=x["sector"])
 
 
 def phead(eyebrow, h1, lead="", mega=True):
@@ -699,12 +700,48 @@ def form_data(C, sent=None):
             f'data-error="{e(ui["formError"])}" data-mail="{e(ui["formMail"])}" data-big="{e(ui["fileTooBig"])}" data-sending="{e(ui["sending"])}"')
 
 
+SHORT = {"samples": ("samples", "hintSamples"), "contact": ("specialist", "hintContact")}   # page -> request type saved, hint in the message field
+COUNTRY_GUESS = {"it": "Italia", "fr": "France"}   # pre-filled country where the page language is a safe guess (German and English are not)
+
+
+def direct_ml(C, s, ui):
+    cards = "".join(f'<div class="office"><span class="mi">{e(r)}</span><strong>{e(n)}</strong><address>{"<br>".join(e(l) for l in ls)}</address></div>' for r, n, ls in office_cards(C))
+    direct = (f'<div class="direct"><div class="offices">{cards}</div>'
+              f'<div class="reach"><p><a href="mailto:{e(s["email"])}">{e(s["email"])}</a></p><p><a href="tel:{e(s["phone"].replace(" ", ""))}">{e(s["phone"])}</a></p></div>')
+    if s.get("whatsapp"):
+        direct += (f'<div class="wa"><strong>{e(ui["whatsappH"])}</strong><p class="lead">{e(ui["whatsappP"])}</p>'
+                   f'<a class="wa-btn" href="{e(wa_url(C))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 3.5A11 11 0 0 0 2 18.6L1 23l4.6-1.2A11 11 0 1 0 20.5 3.5Zm-8.7 2a9 9 0 0 1 7.8 13.5l-.3.5-.8.2a9 9 0 0 1-8-1.3l-.5-.3-2.8.7.7-2.7-.3-.6a9 9 0 0 1 3.5-11Z"/></svg>WhatsApp</a></div>')
+    return direct + '</div>'
+
+
+def short_ml(C, P, key, p, f, s, ui, secs):
+    """Short request form (samples, contact): name, email, message required; company and country optional; file behind a link.
+    request_type is fixed by the page; sector is a hidden list that lead.js (?sector=) or form.js (sector page seen in this visit) fills, empty otherwise."""
+    rtype, hint = SHORT[key]
+    opt = lambda k: f'<span>{e(f[k])} <span class="opt">({e(f["optional"])})</span></span>'
+    upload = (f'<p class="full attach"><button type="button" class="alink" data-attach aria-expanded="false" aria-controls="f-filebox">{e(f["attach"])}</button></p>'
+              f'<label class="full" id="f-filebox" hidden>{e(f["file"])}<input id="f-file" name="file" type="file" accept="{FILE_ACCEPT}"><small class="mi dim">{e(f["fileHint"])}</small></label>'
+              if (FORM_ENDPOINT or s["formEndpoint"]) else "")
+    form = (f'<form class="form short" data-form data-short data-bad-email="{e(f["emailBad"])}" data-required="{e(f["required"])}" {form_data(C)}>'
+            f'<label>{e(f["name"])}<input id="f-name" name="name" autocomplete="name" required></label>'
+            f'<label>{e(f["email"])}<input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err"><small class="ferr" id="f-email-err" hidden></small></label>'
+            f'<label class="full">{e(f["message"])}<textarea id="f-message" name="message" required placeholder="{e(f[hint])}"></textarea></label>{upload}'
+            f'<label>{opt("company")}<input id="f-company" name="company" autocomplete="organization"></label>'
+            f'<label>{opt("country")}<input id="f-country" name="country" autocomplete="country-name" value="{e(COUNTRY_GUESS.get(C["lang"], ""))}"></label>'
+            f'<select name="sector" hidden tabindex="-1" aria-hidden="true"><option value="" data-en=""></option>{secs}</select>'
+            f'<input type="hidden" name="request_type" value="{rtype}">{HIDDEN()}'
+            f'<div class="full"><button class="cta pill" type="submit">{e(ui["send"])} ↗</button></div><p class="form-msg mi" hidden></p></form>')
+    return shell_ml(C, P, f"{P}{key}/", p["meta"], phead(ui["contact"], p["h1"], p["lead"], mega=False) + f'<hr class="spl"><section class="sec w"><div class="split"><div class="a">{form}</div><div class="b">{direct_ml(C, s, ui)}</div></div></section>')
+
+
 def form_ml(C, P, key, topic):
     """Request form. Besides the visible fields it records timestamp, source page, landing page, referrer and UTM values (assets/lead.js)."""
     p, f, s, ui = C["pages"][key], C["form"], C["site"], C["ui"]
     opts = "".join(f'<option value="{k}"{" selected" if k == topic else ""}>{e(v)}</option>' for k, v in f["topics"].items())
     en = {x["key"]: x["title"] for x in json.loads(rd(f"content/{DEFAULT}.json"))["sectors"]}   # the dataLayer gets the English name in every language
     secs = "".join(f"<option value=\"{x['key']}\" data-en=\"{e(en.get(x['key'], x['title']))}\">{e(x['title'])}</option>" for x in C["sectors"]) + f"<option value=\"other\" data-en=\"Other\">{e(ui['other'])}</option>"
+    if key in SHORT:   # samples and contact: three required fields; request type set by the page, sector by the visit (assets/form.js)
+        return short_ml(C, P, key, p, f, s, ui, secs)
     hidden = HIDDEN()
     upload = (f'<label class="full">{e(f["file"])}<input id="f-file" name="file" type="file" accept="{FILE_ACCEPT}"><small class="mi dim">{e(f["fileHint"])}</small></label>' if (FORM_ENDPOINT or s["formEndpoint"]) else "")
     form = (f'<form class="form" data-form {form_data(C)}>'

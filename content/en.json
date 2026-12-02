@@ -154,7 +154,13 @@
       "partner": "Become a commercial partner"
     },
     "file": "Label file or artwork (optional)",
-    "fileHint": "PDF, AI, EPS, image or ZIP, up to 25 MB."
+    "fileHint": "PDF, AI, EPS, image or ZIP, up to 25 MB.",
+    "optional": "optional",
+    "attach": "Attach a file",
+    "hintSamples": "Which product do you label, and which finishes would you like to see?",
+    "hintContact": "Tell us about the product, the quantity and when you need the labels.",
+    "emailBad": "Please check the email address. It should look like name@company.com.",
+    "required": "Please fill in this field."
   },
   "home": {
     "meta": {

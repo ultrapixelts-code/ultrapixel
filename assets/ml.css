@@ -594,3 +594,11 @@ body.ck-open .lhint{display:none}
   #film .panel.hero h1{font-size:clamp(28px,min(8.4vw,5.6vh),48px)}
   html[lang=fr] #film .panel.hero h1,html[lang=de] #film .panel.hero h1{font-size:clamp(26px,min(7.4vw,5vh),44px)}
 }
+/* short request forms (samples, contact) */
+.form .opt{letter-spacing:.06em;text-transform:none}
+.form .attach{margin:-10px 0 0}
+.form .alink{background:none;border:0;padding:0;font:400 15px var(--body);letter-spacing:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.form .ferr{font:400 14px/1.4 var(--body);letter-spacing:0;text-transform:none;color:#b3261e}
+.form input[aria-invalid]{border-bottom-color:#b3261e}
+.form textarea::placeholder{color:var(--tgt);opacity:1}
+.form label[hidden],.form p[hidden]{display:none}
