@@ -399,10 +399,10 @@ def top(eyebrow, h2, p="", cls="h2"):
     return f'<header class="top"><span class="mi">{e(eyebrow)}</span><h2 class="{cls} rv">{e(h2)}</h2>{f"<p class=lead>{e(p)}</p>" if p else ""}</header>'
 
 
-def talk_ml(C, P):
+def talk_ml(C, P, quote_href=None):
     ui, h = C["ui"], C["home"]
     return (f'<hr class="spl"><section class="sec talk"><h2 class="mega rv">{e(h["contact"]["h2a"])} <span>{e(h["contact"]["h2b"])}</span></h2>'
-            f'<div class="ctas" style="margin-top:clamp(28px,4vw,56px)"><a class="cta pill" href="{P}contact/?topic=quote">{e(ui["requestQuote"])} ↗</a><a class="cta pill ghost" href="{P}samples/">{e(ui["requestSamples"])} ↗</a>'
+            f'<div class="ctas" style="margin-top:clamp(28px,4vw,56px)"><a class="cta pill" href="{e(quote_href or f"{P}contact/?topic=quote")}">{e(ui["requestQuote"])} ↗</a><a class="cta pill ghost" href="{P}samples/">{e(ui["requestSamples"])} ↗</a>'
             f'<a class="cta" href="{P}contact/?topic=specialist">{e(ui["talkSpecialist"])} →</a></div></section>')
 
 
@@ -543,14 +543,44 @@ def frame(C, code, caption, image="", note=""):
     return f'<figure class="frame"><b>{e(code)}</b><span>{e(caption)}</span><span class="mi dim">{e(C["wine"]["slot"])}</span></figure>'
 
 
+def wine_ads_ml(C, P, sq):
+    """Top of the wine page for visitors who come from ads (content wine.ads, only in the languages listed in wine.ads.langs):
+    three reasons, a strip of finished work, a short samples request form, the pair of hero buttons halfway down the long content
+    and, on phones, a request bar fixed to the bottom of the screen. Returns None where it is not published."""
+    a, s, ui, f = C["wine"].get("ads"), C["site"], C["ui"], C["form"]
+    if not a or C["lang"] not in a.get("langs", []):
+        return None
+    he = C["wine"]["hero"]; samples = f"{P}samples/?sector={sq}"
+    pair = f'<div class="ctas"><a class="cta pill" href="{samples}">{e(he["cta1"])} ↗</a><a class="cta pill ghost" href="{P}quote/">{e(he["cta2"])} ↗</a></div>'
+    reasons = (f'<section class="sec w adr" aria-label="{e(a["reasonsLabel"])}"><div class="trio">'
+               + "".join(f'<div><h3>{e(t)}</h3><p>{e(p)}</p></div>' for t, p in a["reasons"]) + '</div></section><hr class="spl">')
+    work = (f'<section class="sec adw"><header class="adw-h"><span class="mi">{e(a["workEyebrow"])}</span><a class="cta" href="{P}work/">{e(a["workLink"])} →</a></header>'
+            f'<div class="adw-s">' + "".join(f'<figure><img data-src="/assets/{e(img)}" alt="{e(cap)}" decoding="async" width="480" height="600"><noscript><img src="/assets/{e(img)}" alt="{e(cap)}" width="480" height="600"></noscript><figcaption class="mi">{e(cap)}</figcaption></figure>' for img, cap in a["shots"])
+            + '</div></section><hr class="spl">')
+    form = ""
+    if FORM_ENDPOINT or s["formEndpoint"]:
+        wa = (f'<a class="adf-wa" href="{e(wa_url(C))}" target="_blank" rel="noopener">{e(a["formWhatsapp"])}</a>' if s.get("whatsapp") else "")
+        form = (f'<section class="sec w adf" id="ad-form"><div class="split"><div class="a"><h2 class="h2">{e(a["formH2"])}</h2><p class="lead">{e(a["formP"])}</p></div>'
+                f'<div class="b"><form class="form" data-form data-here data-track="ads-wine" {form_data(C, a["formSent"])}>'
+                f'<label>{e(f["name"])}<input name="name" autocomplete="name" required></label><label>{e(f["email"])}<input name="email" type="email" autocomplete="email" required></label>'
+                f'<label class="full">{e(a["formMessage"])}<textarea name="message" required></textarea></label>'
+                f'<input type="hidden" name="request_type" value="samples"><input type="hidden" name="sector" value="wine"><input type="hidden" name="company" value="{e(a["formCompany"])}">{HIDDEN()}'
+                f'<div class="full adf-go"><button class="cta pill" type="submit">{e(a["formSend"])} ↗</button>{wa}</div><p class="form-msg mi" hidden></p></form></div></div></section><hr class="spl">')
+    mid = f'<section class="sec adm"><span class="mi">{e(a["midLabel"])}</span>{pair}</section><hr class="spl">'
+    bar = f'<div class="adbar" id="adbar" hidden><a class="cta pill" href="{samples}">{e(a["sticky"])} ↗</a></div>'
+    return {"top": reasons + work + form, "mid": mid, "midAfter": a.get("midAfterScene", 5), "bar": bar}
+
+
 def wine_ml(C, P, x):
     w, ui = C["wine"], C["ui"]; he = w["hero"]
     sq = x["title"].replace("&", "%26").replace(" ", "+")
+    ads = wine_ads_ml(C, P, sq)
+    qh = f"{P}quote/" if ads else f"{P}contact/?topic=quote&sector={sq}"
     fl = (f'<div class="wphoto" data-light><img src="/assets/{e(he["image"])}" alt="Wine and spirits bottles with textured, foiled labels" width="1800" height="1200" data-par></div>' if he.get("image")
           else '<div class="float" id="float"><div class="tilt"><img src="/assets/final.webp" alt="UltraPixel wine label" width="1500" height="1000"><div class="gl"></div></div></div>')
     hero = (f'<section class="whero{" ph" if he.get("image") else ""}">{fl}'
             f'<div class="say"><span class="mi">{e(he["sector"])}</span><h1><span class="xl">{e(he["xl"])}</span> <span class="sub">{e(he["subh"])}</span></h1><p class="lead">{e(he["lead"])}</p>'
-            f'<div class="ctas"><a class="cta pill" href="{P}samples/?sector={sq}">{e(he["cta1"])} ↗</a><a class="cta pill ghost" href="{P}contact/?topic=quote&sector={sq}">{e(he["cta2"])} ↗</a></div></div>'
+            f'<div class="ctas"><a class="cta pill" href="{P}samples/?sector={sq}">{e(he["cta1"])} ↗</a><a class="cta pill ghost" href="{qh}">{e(he["cta2"])} ↗</a></div></div>'
             f'<div class="meta"><span class="mi">{e(he["system"])}</span><span class="mi dim">{e(ui["conceptLabel"])}</span></div></section>')
     who = "".join(f'<div><h3 class="rv">{e(a)}</h3><p>{e(b)}</p></div>' for a, b in w["for"]["items"])
     scenes = ""
@@ -563,10 +593,13 @@ def wine_ml(C, P, x):
                        f'<path pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="{rd("src/die.txt")}"/></svg></div>{ov}</section>')
         else:
             scenes += f'<section class="ms {it["fx"]}" data-light>{codes}<img class="bgi" src="/assets/{e(real or it["macro"])}" alt="{e(it["title"])}" loading="lazy">{ov}</section>'
+        if ads and i + 1 == ads["midAfter"]:   # the pair of hero buttons halfway down the long content
+            scenes += ads["mid"]
     m, r, pr, g, fq = w["materials"], w["runs"], w["process"], w["gallery"], w["faq"]
-    body = (hero + '<hr class="spl">'
+    body = (hero + '<hr class="spl">' + (ads["top"] if ads else "") +
             f'<section class="sec w">{top(w["for"]["eyebrow"], w["for"]["h2"])}<div class="trio">{who}</div></section><hr class="spl">'
             f'<section class="sec">{top(w["finish"]["eyebrow"], w["finish"]["h2"])}</section>{scenes}'
+
             f'<section class="sec"><div class="split"><div class="a"><span class="mi">{e(m["eyebrow"])}</span><h2 class="h2 rv" style="margin:18px 0 22px">{e(m["h2"])}</h2><p class="lead">{e(m["p"])}</p>'
             f'<ul class="rows big" style="margin-top:34px">{"".join(f"<li>{e(i)}</li>" for i in m["items"])}</ul></div><div class="b">{frame(C, m["shot"], m["h2"], m.get("image", ""), m.get("note", ""))}</div></div></section><hr class="spl">'
             f'<section class="sec w"><div class="split r"><div class="a"><span class="mi">{e(r["eyebrow"])}</span><h2 class="h2 rv" style="margin:18px 0 30px">{e(r["h2"])}</h2><div class="rows">{"".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for a, b in r["items"])}</div></div>'
@@ -575,9 +608,10 @@ def wine_ml(C, P, x):
             f'<section class="sec w">{top(g["eyebrow"], g["h2"])}<div class="hang">{"".join(frame(C, *s) for s in g["shots"])}</div></section><hr class="spl">'
             f'<section class="sec callx"><h2 class="mega rv">{e(w["kit"]["h2"])}</h2><p class="lead">{e(w["kit"]["p"])}</p><div><a class="cta pill" href="{P}samples/?sector={sq}">{e(w["kit"]["cta"])} ↗</a></div></section><hr class="spl">'
             f'<section class="sec w">{top(fq["eyebrow"], fq["h2"])}<div class="faq">{"".join(f"<details><summary>{e(a)}</summary><p>{e(b)}</p></details>" for a, b in fq["items"])}</div></section>'
-            + talk_ml(C, P))
+            + talk_ml(C, P, qh if ads else None))
     ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": b}} for a, b in fq["items"]]}, ensure_ascii=False)
-    return shell_ml(C, P, f'{P}{x["slug"]}/', w["meta"], body, extra_head=f'<script type="application/ld+json">{ld}</script>')
+    return shell_ml(C, P, f'{P}{x["slug"]}/', w["meta"], body, extra_head=f'<script type="application/ld+json">{ld}</script>',
+                    extra_foot=(ads["bar"] + '<script src="/assets/adbar.js" defer></script>') if ads else "")
 
 
 # the master design system is applied to the homepage and Wine & Spirits first
