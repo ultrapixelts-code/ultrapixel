@@ -25,8 +25,8 @@
     var gc=function(){var m=d.cookie.match(/(?:^|; )up_gclid=([^;]*)/);return m?decodeURIComponent(m[1]):''};
     var t=q.get('topic'),sel=f.querySelector('[name=request_type]');if(t&&sel&&sel.querySelector('option[value="'+t+'"]'))sel.value=t;
     var qm=q.get('msg'),ta=f.querySelector('[name=message]');if(qm&&ta)ta.value=qm;
-    var sq=q.get('sector'),sc=f.querySelector('[name=sector]');if(sq&&sc)[].forEach.call(sc.options,function(o){if(o.text===sq||o.value===sq)sc.value=o.value});
-    var started=false;f.addEventListener('input',function(){if(!started){started=true;window.upTrack&&upTrack('form_start',{form:location.pathname})}});
+    var sq=q.get('sector'),sc=f.querySelector('[name=sector]');if(sq&&sc&&sc.options)[].forEach.call(sc.options,function(o){if(o.text===sq||o.value===sq)sc.value=o.value});
+    var started=false;f.addEventListener('input',function(){if(!started){started=true;window.upTrack&&upTrack('form_start',{form:f.dataset.track||location.pathname})}});
     var msg=f.querySelector('.form-msg'),say=function(k){msg.textContent=f.dataset[k];msg.hidden=false},btn=f.querySelector('[type=submit]'),busy=false;
     f.addEventListener('submit',function(e){
       e.preventDefault();if(busy||!f.reportValidity())return;
@@ -35,13 +35,15 @@
       if(f.dataset.endpoint){
         /* sent as a form with the file (label artwork) attached, when there is one; the page can add its own (f.upExtra) */
         var fd=new FormData(f);if(typeof f.upExtra==='function')f.upExtra(fd);
+        /* company is optional on the short forms; the server still asks for it, so an empty one is sent as "-" */
+        if(!String(fd.get('company')||'').trim())fd.set('company','-');
         var fl=fd.get('file');if(fl&&typeof fl!=='string'&&!fl.size){fd.delete('file');fl=null}
         if(fl&&fl.size>25*1048576){say('big');return}
         busy=true;if(btn)btn.disabled=true;say('sending');
         fetch(f.dataset.endpoint,{method:'POST',headers:{Accept:'application/json'},body:fd})
           .then(function(r){if(r.status===413)throw 413;if(!r.ok)throw 0;return r.json().catch(function(){return{}})})
           .then(function(j){
-            var sc=f.querySelector('[name=sector]'),so=sc&&sc.options[sc.selectedIndex];data.sector_name=so?(so.getAttribute('data-en')||so.text):'';
+            var sc=f.querySelector('[name=sector]'),so=sc&&sc.options?sc.options[sc.selectedIndex]:null;data.sector_name=so?(so.getAttribute('data-en')||so.text):(sc&&sc.value==='wine'?'Wine & Spirits':'');
             f.reset();f.classList.add('sent');say('sent');window.upTrack&&upTrack('form_success',{request_type:data.request_type,sector:data.sector,file:!!fl});
             if(j&&j.ok&&j.accepted!==false&&!data.website)conversion(data,!!fl);
           })

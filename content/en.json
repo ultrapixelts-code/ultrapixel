@@ -2604,7 +2604,66 @@
       ]
     },
     "slot": "Photo to come",
-    "macroNote": ""
+    "macroNote": "",
+    "ads": {
+      "_note": "Top of the wine page for visitors who come from ads. Published only in the languages listed in langs (texts approved by Gabriele first).",
+      "langs": [
+        "it"
+      ],
+      "reasonsLabel": "Why UltraPixel",
+      "reasons": [
+        [
+          "Every finish",
+          "Hot foil, embossing and tactile varnish, in register on one label."
+        ],
+        [
+          "From 250 labels",
+          "From a 250-label minimum run up to large volumes."
+        ],
+        [
+          "Made in Italy",
+          "Printed in Trieste, delivered across Europe."
+        ]
+      ],
+      "workEyebrow": "Finished work",
+      "workLink": "See all work",
+      "shots": [
+        [
+          "c-foil-t.webp",
+          "Gold foil"
+        ],
+        [
+          "c-emboss-t.webp",
+          "Sculpted emboss"
+        ],
+        [
+          "c-screen-t.webp",
+          "Gloss screen"
+        ],
+        [
+          "c-register-t.webp",
+          "Foil in register"
+        ],
+        [
+          "c-paper-t.webp",
+          "Natural paper"
+        ],
+        [
+          "c-diecut-t.webp",
+          "Shaped die-cut"
+        ]
+      ],
+      "formH2": "Get wine label samples",
+      "formP": "We reply within one working day.",
+      "formMessage": "What wine do you make and how many labels do you need?",
+      "formSend": "Send the request",
+      "formSent": "Thank you, we have your request. We reply within one working day.",
+      "formWhatsapp": "Or write to us on WhatsApp",
+      "formCompany": "-",
+      "midLabel": "Ready when you are",
+      "midAfterScene": 5,
+      "sticky": "Request samples"
+    }
   },
   "sectorPages": {
     "cosmetic": {
