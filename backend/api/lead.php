@@ -9,7 +9,7 @@ if (!empty($d['website'])) { echo '{"ok":true,"accepted":false}'; exit; }   // h
 try { if (limited('lead', 5, 600)) { http_response_code(429); exit('{"error":"rate"}'); } } catch (Throwable $e) { error_log('UltraPixel rate limit: ' . $e->getMessage()); }
 $r = [];
 foreach (LEAD_FIELDS as $f) $r[$f] = clip($d[$f] ?? '', $f === 'message' ? 5000 : ($f === 'referrer' ? 1000 : 300));
-if ($r['name'] === '' || $r['company'] === '' || $r['message'] === '' || !filter_var($r['email'], FILTER_VALIDATE_EMAIL)) { http_response_code(400); exit('{"error":"fields"}'); }
+if ($r['name'] === '' || $r['message'] === '' || !filter_var($r['email'], FILTER_VALIDATE_EMAIL)) { http_response_code(400); exit('{"error":"fields"}'); }
 $host = parse_url($r['referrer'], PHP_URL_HOST) ?: '';
 $r['source'] = classify($r['utm_source'], $host);
 $file = save_upload();

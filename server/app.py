@@ -287,7 +287,7 @@ def preview_lead():
     if d.get("website"):
         return jsonify(ok=True, accepted=False)          # honeypot, come lead.php
     email = (d.get("email") or "").strip()
-    if not (d.get("name") or "").strip() or not (d.get("company") or "").strip() or not (d.get("message") or "").strip() or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+    if not (d.get("name") or "").strip() or not (d.get("message") or "").strip() or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
         return jsonify(error="fields"), 400
     f = request.files.get("file")
     app.logger.warning("preview lead: %s / %s / gclid=%s / file=%s", d.get("request_type"), d.get("sector"), d.get("gclid") or "-", f.filename if f else "-")
