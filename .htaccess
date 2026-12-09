@@ -60,10 +60,48 @@ RewriteRule ^contatti_eng\.html$ https://ultrapixel.it/en/contact/ [R=301,L,NC]
 RewriteCond %{HTTP_HOST} ^(www\.)?ultrapixel\.it$ [NC]
 RewriteRule ^cookies(_eng)?\.html$ https://ultrapixel.it/cookies/ [R=301,L,NC]
 
-# Topics no longer on the site: 410 Gone.
-# If UltraPixel still sells one of these, replace "- [G,L,NC]" with a 301 to the closest page.
+# Topics no longer on the site (09/12/2026: were 410, but the hosting turned 410 into a 301 to /410.shtml,
+# which is a 404 — Google listed them as "Non trovata (404)"). Now each goes to the closest page.
 RewriteCond %{HTTP_HOST} ^(www\.)?ultrapixel\.it$ [NC]
-RewriteRule ^(ribbontermici|cartetrasferimentotermico|etichetteneutre|stampaticommerciali|blog)(_eng)?\.html$ - [G,L,NC]
+RewriteRule ^(ribbontermici|cartetrasferimentotermico)\.html$ https://ultrapixel.it/etichette-dati-variabili/ [R=301,L,NC]
+RewriteCond %{HTTP_HOST} ^(www\.)?ultrapixel\.it$ [NC]
+RewriteRule ^(ribbontermici|cartetrasferimentotermico)_eng\.html$ https://ultrapixel.it/en/variable-data-labels/ [R=301,L,NC]
+RewriteCond %{HTTP_HOST} ^(www\.)?ultrapixel\.it$ [NC]
+RewriteRule ^(etichetteneutre|etichette|stampaticommerciali|company)\.html$ https://ultrapixel.it/produttore-etichette-italia/ [R=301,L,NC]
+RewriteCond %{HTTP_HOST} ^(www\.)?ultrapixel\.it$ [NC]
+RewriteRule ^(etichetteneutre|etichette|stampaticommerciali|company)_eng\.html$ https://ultrapixel.it/en/ [R=301,L,NC]
+RewriteCond %{HTTP_HOST} ^(www\.)?ultrapixel\.it$ [NC]
+RewriteRule ^blog(_eng)?\.html$ https://ultrapixel.it/blog/ [R=301,L,NC]
+RewriteCond %{HTTP_HOST} ^(www\.)?ultrapixel\.it$ [NC]
+RewriteRule ^index\.html$ https://ultrapixel.it/ [R=301,L,NC]
+
+# ---------------------------------------------------------------- 1a. old pages of the previous site on ultrapixel.fr
+# The old Italian site was also published on ultrapixel.fr: Google still has those addresses (404 in Search Console).
+# Each one goes to the French page on the same subject.
+RewriteCond %{HTTP_HOST} ^(www\.)?ultrapixel\.fr$ [NC]
+RewriteRule ^(index|ultrapixel)(_eng)?\.html$ https://ultrapixel.fr/ [R=301,L,NC]
+RewriteCond %{HTTP_HOST} ^(www\.)?ultrapixel\.fr$ [NC]
+RewriteRule ^(etichetteadesive|etichette|etichetteneutre|stampaticommerciali|company)(_eng)?\.html$ https://ultrapixel.fr/fabricant-etiquettes-italie/ [R=301,L,NC]
+RewriteCond %{HTTP_HOST} ^(www\.)?ultrapixel\.fr$ [NC]
+RewriteRule ^(etichettedigitali|grafica|polipropilene|polipropylene|pvc|manuale)(_eng)?\.html$ https://ultrapixel.fr/technologies/ [R=301,L,NC]
+RewriteCond %{HTTP_HOST} ^(www\.)?ultrapixel\.fr$ [NC]
+RewriteRule ^(pregiate|cartemetalizzate|cartecolorate|cartepatinate|cartenaturali)(_eng)?\.html$ https://ultrapixel.fr/etiquettes-premium/ [R=301,L,NC]
+RewriteCond %{HTTP_HOST} ^(www\.)?ultrapixel\.fr$ [NC]
+RewriteRule ^(enologico|wineelabel)(_eng)?\.html$ https://ultrapixel.fr/etiquettes-vins-spiritueux/ [R=301,L,NC]
+RewriteCond %{HTTP_HOST} ^(www\.)?ultrapixel\.fr$ [NC]
+RewriteRule ^alimentare(_eng)?\.html$ https://ultrapixel.fr/etiquettes-alimentaires/ [R=301,L,NC]
+RewriteCond %{HTTP_HOST} ^(www\.)?ultrapixel\.fr$ [NC]
+RewriteRule ^farmaceutico(_eng)?\.html$ https://ultrapixel.fr/etiquettes-pharmaceutiques/ [R=301,L,NC]
+RewriteCond %{HTTP_HOST} ^(www\.)?ultrapixel\.fr$ [NC]
+RewriteRule ^(chimico|elettronico)(_eng)?\.html$ https://ultrapixel.fr/etiquettes-industrielles-chimiques/ [R=301,L,NC]
+RewriteCond %{HTTP_HOST} ^(www\.)?ultrapixel\.fr$ [NC]
+RewriteRule ^(logistico|codiciean|ribbontermici|cartetrasferimentotermico)(_eng)?\.html$ https://ultrapixel.fr/etiquettes-donnees-variables/ [R=301,L,NC]
+RewriteCond %{HTTP_HOST} ^(www\.)?ultrapixel\.fr$ [NC]
+RewriteRule ^contatti(_eng)?\.html$ https://ultrapixel.fr/contact/ [R=301,L,NC]
+RewriteCond %{HTTP_HOST} ^(www\.)?ultrapixel\.fr$ [NC]
+RewriteRule ^cookies(_eng)?\.html$ https://ultrapixel.fr/cookies/ [R=301,L,NC]
+RewriteCond %{HTTP_HOST} ^(www\.)?ultrapixel\.fr$ [NC]
+RewriteRule ^blog(_eng)?\.html$ https://ultrapixel.fr/blog/ [R=301,L,NC]
 
 # ---- BEGIN addresses in the language of the page (written by build.py --htaccess, do not edit by hand)
 RewriteCond %{HTTP_HOST} ^(www\.)?ultrapixel\.fr$ [NC]
