@@ -1669,16 +1669,22 @@
       "slug": "industrial-label-supply",
       "sector": "industrial",
       "h1": "Industrial label supply: from short runs to very large volumes",
-      "lead": "UltraPixel supplies self-adhesive labels to manufacturers and groups under framework agreements: many references, reorders with controlled colour, batch traceability and rolls prepared for automatic labelling lines.",
+      "lead": "UltraPixel produces millions of labels a day and supplies multinational groups and manufacturers under framework agreements: stock and call-off deliveries, many references, reorders with controlled colour, batch traceability and rolls prepared for automatic labelling lines.",
       "cap": [
+        "Millions of labels a day",
         "From short runs to very large volumes",
         "Framework agreements with agreed prices",
+        "Stock held and call-off deliveries",
+        "Supplier to multinational groups",
         "Many references and versions managed together",
         "Colour measured and controlled on every reorder",
         "Batch traceability from material to finished roll",
-        "Variable data, codes and numbering"
+        "Variable data, codes and numbering",
+        "Samples and print proofs to test on your line",
+        "Printed and blank labels on rolls"
       ],
       "apps": [
+        "Tobacco",
         "Food and beverage producers",
         "Cosmetics and nutraceuticals",
         "Pharma",
@@ -1698,12 +1704,24 @@
       ],
       "faq": [
         [
+          "What is your production capacity?",
+          "Millions of labels a day."
+        ],
+        [
           "What volumes can you supply?",
           "From short runs to very large volumes. A reference can start as a short run and grow into continuous supply."
         ],
         [
           "Do you work under framework agreements?",
           "Yes. Prices and specifications are agreed for the references in the agreement, and every order is produced against them."
+        ],
+        [
+          "Do you hold stock and deliver on call-off?",
+          "Yes. For customers with a framework agreement we produce, hold stock and deliver on call-off."
+        ],
+        [
+          "Who do you supply?",
+          "Multinational groups and manufacturers in tobacco, food and beverage, pharma and industrial sectors, alongside smaller brands."
         ],
         [
           "How do you keep colour consistent between reorders?",
@@ -1720,6 +1738,22 @@
         [
           "Are rolls prepared for automatic labelling lines?",
           "Yes. Core, outer diameter, winding direction and labels per roll follow your labeller's specification."
+        ],
+        [
+          "Can we test the labels on our line before ordering?",
+          "Yes. We send samples and print proofs to test on your containers and on your labelling line."
+        ],
+        [
+          "Do you also supply blank labels?",
+          "Yes. Blank labels on rolls as well as printed ones."
+        ],
+        [
+          "Do you provide the technical data sheets of the materials?",
+          "Yes, on request, for the materials and adhesives we propose."
+        ],
+        [
+          "Do you deliver outside Italy?",
+          "Yes, across Europe."
         ],
         [
           "Where are you based?",
@@ -1758,7 +1792,7 @@
       "macro": "c-press-line.webp",
       "meta": {
         "title": "Industrial label supplier: framework agreements and large volumes | UltraPixel",
-        "description": "Self-adhesive label supply for manufacturers and groups: from short runs to very large volumes, framework agreements, many references, controlled colour and batch traceability."
+        "description": "Self-adhesive label supply for manufacturers and groups: millions of labels a day, framework agreements, stock and call-off deliveries, many references, controlled colour and batch traceability."
       }
     }
   ],
