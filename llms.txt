@@ -42,6 +42,7 @@ UltraPixel also designs labels from scratch. Its AI label studio (studio.ultrapi
 - [Multilayer and booklet labels](https://ultrapixel-homepage.onrender.com/etichette-multistrato-booklet/) / [Multilayer and booklet labels (English)](https://ultrapixel-homepage.onrender.com/en/multilayer-booklet-labels/)
 - [Self-adhesive label manufacturer in Italy, delivering across Europe](https://ultrapixel-homepage.onrender.com/produttore-etichette-italia/) / [Self-adhesive label manufacturer in Italy, delivering across Europe (English)](https://ultrapixel-homepage.onrender.com/en/label-manufacturer-italy/)
 - [Industrial label supply: from short runs to very large volumes](https://ultrapixel-homepage.onrender.com/fornitura-etichette-industriale/) / [Industrial label supply: from short runs to very large volumes (English)](https://ultrapixel-homepage.onrender.com/en/industrial-label-supply/)
+- [Blank labels on rolls, from small formats to very large volumes](https://ultrapixel-homepage.onrender.com/etichette-neutre-in-bobina/) / [Blank labels on rolls, from small formats to very large volumes (English)](https://ultrapixel-homepage.onrender.com/en/blank-labels-rolls/)
 
 ## Tools
 

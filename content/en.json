@@ -1721,7 +1721,7 @@
         ],
         [
           "Who do you supply?",
-          "Multinational groups and manufacturers in tobacco, food and beverage, pharma and industrial sectors, alongside smaller brands."
+          "Multinational groups and manufacturers in tobacco, coffee, food and beverage, pharma and industrial sectors, alongside smaller brands."
         ],
         [
           "How do you keep colour consistent between reorders?",
@@ -1776,16 +1776,16 @@
       ],
       "links": [
         [
+          "Blank labels on rolls",
+          "blank-labels-rolls/"
+        ],
+        [
           "Industrial & Chemical",
           "industrial-chemical/"
         ],
         [
           "Variable-data labels: codes, numbering and QR",
           "variable-data-labels/"
-        ],
-        [
-          "About UltraPixel",
-          "about/"
         ]
       ],
       "cta": "quote",
@@ -1795,6 +1795,108 @@
         "description": "Self-adhesive label supply for manufacturers and groups: millions of labels a day, framework agreements, stock and call-off deliveries, many references, controlled colour and batch traceability."
       },
       "eyebrow": "For procurement teams"
+    },
+    {
+      "slug": "blank-labels-rolls",
+      "sector": "industrial",
+      "eyebrow": "Blank labels",
+      "h1": "Blank labels on rolls, from small formats to very large volumes",
+      "lead": "UltraPixel produces blank self-adhesive labels on rolls in paper and film: die-cut to your size, in one or more lanes, on the core and with the labels per roll that your printer or labeller needs. Supplied under framework agreements, with stock and call-off deliveries.",
+      "cap": [
+        "Blank labels die-cut to your size, including small formats",
+        "One or more lanes across the roll",
+        "Core, outer diameter and labels per roll to your specification",
+        "Small rolls rewound on request",
+        "Millions of labels a day",
+        "Framework agreements with agreed prices",
+        "Stock held and call-off deliveries"
+      ],
+      "apps": [
+        "Production and packaging lines",
+        "Equipment and component identification",
+        "Logistics and warehouse labels",
+        "Food and beverage producers"
+      ],
+      "mats": [
+        "Uncoated and coated papers",
+        "White and clear films",
+        "Adhesive chosen for the surface and the conditions"
+      ],
+      "tech": [
+        "Die-cutting"
+      ],
+      "faq": [
+        [
+          "Which sizes can you make?",
+          "Labels are die-cut to your size. If we already have a die for your format there is no tooling cost; otherwise the die is made once."
+        ],
+        [
+          "Which cores and roll sizes do you supply?",
+          "Core, outer diameter, winding direction and labels per roll follow the specification of your printer or labeller, including small rolls."
+        ],
+        [
+          "Can the labels run in several lanes across the roll?",
+          "Yes, in one or more lanes."
+        ],
+        [
+          "Which materials do you use for blank labels?",
+          "Uncoated and coated papers and white or clear films, with the adhesive chosen for the surface and the conditions."
+        ],
+        [
+          "What volumes can you supply?",
+          "From short runs to very large volumes. A reference can start as a short run and grow into continuous supply."
+        ],
+        [
+          "Do you hold stock and deliver on call-off?",
+          "Yes. For customers with a framework agreement we produce, hold stock and deliver on call-off."
+        ],
+        [
+          "Do you work under framework agreements?",
+          "Yes. Prices and specifications are agreed for the references in the agreement, and every order is produced against them."
+        ],
+        [
+          "Can you also print the same label?",
+          "Yes. The same label can be supplied blank or printed, with fixed or variable data."
+        ],
+        [
+          "Do you deliver outside Italy?",
+          "Yes, across Europe."
+        ]
+      ],
+      "shots": [
+        [
+          "L-29",
+          "Finished rolls",
+          "c-rolls.webp",
+          ""
+        ],
+        [
+          "L-30",
+          "Production floor",
+          "c-press-rolls.webp",
+          ""
+        ]
+      ],
+      "links": [
+        [
+          "Industrial label supply",
+          "industrial-label-supply/"
+        ],
+        [
+          "Industrial & Chemical",
+          "industrial-chemical/"
+        ],
+        [
+          "Variable-data labels: codes, numbering and QR",
+          "variable-data-labels/"
+        ]
+      ],
+      "cta": "quote",
+      "macro": "c-roll-macro.webp",
+      "meta": {
+        "title": "Blank labels on rolls: sizes, lanes and cores to specification | UltraPixel",
+        "description": "Blank self-adhesive labels on rolls in paper and film, die-cut to size in one or more lanes, with core and labels per roll to specification. Framework agreements, stock and call-off deliveries."
+      }
     }
   ],
   "work": {

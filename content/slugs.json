@@ -30,7 +30,8 @@
       "quote": "prezzo-etichette",
       "samples": "campioni",
       "partners": "partner",
-      "industrial-label-supply": "fornitura-etichette-industriale"
+      "industrial-label-supply": "fornitura-etichette-industriale",
+      "blank-labels-rolls": "etichette-neutre-in-bobina"
     },
     "blog": {
       "digital-vs-flexo-label-printing": "stampa-etichette-digitale-o-flexo",
@@ -98,7 +99,8 @@
       "samples": "echantillons",
       "partners": "partenaires",
       "privacy": "confidentialite",
-      "industrial-label-supply": "fourniture-etiquettes-industrielle"
+      "industrial-label-supply": "fourniture-etiquettes-industrielle",
+      "blank-labels-rolls": "etiquettes-vierges-en-bobines"
     },
     "blog": {
       "digital-vs-flexo-label-printing": "impression-etiquettes-numerique-ou-flexo",
@@ -166,7 +168,8 @@
       "samples": "muster",
       "partners": "vertriebspartner",
       "privacy": "datenschutz",
-      "industrial-label-supply": "etiketten-industrielle-versorgung"
+      "industrial-label-supply": "etiketten-industrielle-versorgung",
+      "blank-labels-rolls": "blanko-etiketten-auf-rolle"
     },
     "blog": {
       "digital-vs-flexo-label-printing": "digital-oder-flexodruck-etiketten",
