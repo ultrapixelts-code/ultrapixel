@@ -11,7 +11,7 @@ Variabili d'ambiente:
   ORDINI_NOTIFY_TO   chi riceve dati e avvisi di pagamento (più indirizzi separati da virgola)
   ORDINI_KEY_SHA     sha256 della chiave della pagina interna /ordini (se manca vale ADMIN_SHA dello studio)
   BONIFICO_IBAN, BONIFICO_BIC, BONIFICO_BANCA, BONIFICO_INTESTATARIO   coordinate mostrate al cliente; senza IBAN il bonifico non è offerto
-  ORDINI_PROVA=1     solo sul servizio di prova e solo senza STRIPE_SECRET_KEY: la carta è simulata e le mail non partono (si leggono in /ordini)
+  ORDINI_PROVA=1     solo sul servizio di prova e solo senza STRIPE_SECRET_KEY: la carta è simulata; le mail partono solo se SMTP_* è configurato (si leggono comunque in /ordini)
 """
 import hashlib, json, os, re, secrets, sqlite3, threading, time, urllib.error
 from flask import jsonify, request, send_from_directory, abort, redirect
@@ -197,7 +197,7 @@ def salva_dati(o, d):
 # ——— mail ———
 def _posta(o, a, oggetto, testo):
     inviata = 0
-    if account.smtp_ok() and not prova():
+    if account.smtp_ok():   # anche sul servizio di prova, se la posta è configurata
         for dest in [s.strip() for s in a.split(",") if s.strip()]:
             try:
                 account.invia_mail(dest, oggetto, testo); inviata = 1
@@ -402,7 +402,7 @@ def registra(app, stripe, ip, admin_sha):
         if err:
             return jsonify(error=err), 422
         invia_link(o, "https://" + request.host)
-        return jsonify(ordine=o, url=f"https://{request.host}/ordine/{o['token']}", inviata=account.smtp_ok() and not prova())
+        return jsonify(ordine=o, url=f"https://{request.host}/ordine/{o['token']}", inviata=account.smtp_ok())
 
     @app.post("/api/ordini/<t>/<azione>")
     def ordini_azione(t, azione):
