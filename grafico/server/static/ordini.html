@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Link di pagamento | UltraPixel</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#101214;--gra:#34383B;--tgt:#686D71;--hair:rgba(167,173,176,.55);--cer:#F4F4F0;--pap:#FBFBF8;--ok:#1F6B45;--ko:#A3261C;--warn:#8A5A00}
+*{box-sizing:border-box}body{margin:0;background:var(--cer);color:var(--ink);font:400 15px/1.5 "Archivo",Arial,sans-serif}
+header{display:flex;align-items:center;gap:18px;padding:14px clamp(16px,3vw,40px);border-bottom:1px solid var(--hair);background:#fff}
+header img{height:30px}header span{font:400 11px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--tgt)}
+header button{margin-left:auto}
+main{max-width:1180px;margin:0 auto;padding:28px clamp(16px,3vw,40px) 80px}
+h1{font-weight:700;font-stretch:80%;text-transform:uppercase;font-size:30px;margin:0 0 4px}h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:34px 0 12px;border-top:1px solid var(--ink);padding-top:14px}
+p{margin:0 0 10px;color:var(--gra)}
+.card{background:var(--pap);border:1px solid var(--hair);border-radius:2px;padding:18px}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.f{display:flex;flex-direction:column;gap:4px;grid-column:span 12}.f.c3{grid-column:span 3}.f.c4{grid-column:span 4}.f.c5{grid-column:span 5}.f.c2{grid-column:span 2}.f.c6{grid-column:span 6}.f.c7{grid-column:span 7}
+label{font-size:12px;color:var(--gra)}
+input,select{font:inherit;background:#fff;border:1px solid var(--hair);border-radius:2px;padding:9px 10px;min-height:40px;width:100%}
+input:focus,select:focus{outline:2px solid var(--ink);outline-offset:1px}
+button{font:600 14px "Archivo",Arial,sans-serif;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:2px;padding:0 16px;min-height:40px}
+button.s{background:transparent;color:var(--ink);min-height:32px;padding:0 10px;font-weight:500;font-size:13px}button.x{border-color:var(--hair);color:var(--tgt)}
+.riga{display:grid;grid-template-columns:1fr 150px 130px 40px;gap:8px;margin-bottom:8px}
+.tot{display:flex;justify-content:flex-end;gap:16px;align-items:center;margin-top:12px;font-variant-numeric:tabular-nums}
+.tot b{font-size:18px}
+#out{margin-top:14px;padding:14px;border:1px solid var(--ok);background:#EEF6F0;border-radius:2px;display:none;gap:12px;align-items:center;flex-wrap:wrap}
+#out code{font:500 13px "DM Mono",monospace;overflow-wrap:anywhere;flex:1;min-width:240px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font:400 11px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--tgt);padding:8px 10px;border-bottom:1px solid var(--ink)}
+td{padding:10px;border-bottom:1px solid var(--hair);vertical-align:top}td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.b{display:inline-block;font:500 11px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border:1px solid currentColor;border-radius:2px;white-space:nowrap}
+.b.pagato{color:var(--ok)}.b.bonifico{color:var(--warn)}.b.aperto{color:var(--tgt)}.b.annullato{color:var(--ko)}
+.az{display:flex;gap:6px;flex-wrap:wrap}
+details{margin-top:6px;font-size:13px;color:var(--gra)}details pre{white-space:pre-wrap;font:400 12px/1.5 "DM Mono",monospace;margin:6px 0 0}
+.note{font-size:13px;color:var(--tgt)}.err{color:var(--ko);min-height:1.3em;margin-top:8px}
+.avviso{background:#FFF4D6;border:1px solid #E5C76B;color:#5C4300;font-size:13px;padding:8px 12px;border-radius:2px;margin:0 0 16px}
+#gate{max-width:420px;margin:12vh auto}
+@media (max-width:760px){.f.c2,.f.c3,.f.c4,.f.c5,.f.c6,.f.c7{grid-column:span 12}.riga{grid-template-columns:1fr 1fr}table,thead,tbody,tr,td{display:block}thead{display:none}td{border:0;padding:3px 0}tr{border-bottom:1px solid var(--hair);padding:12px 0}td.n{text-align:left}}
+</style>
+</head>
+<body>
+<header><img src="/static/logo.png" alt="UltraPixel"><span>Link di pagamento · uso interno</span><button class="s x" id="esci" hidden>Esci</button></header>
+<main>
+<div id="gate" class="card"><h1>Accesso</h1><p>Pagina interna UltraPixel.</p><form id="gf"><div class="f"><label for="k">Chiave</label><input id="k" type="password" autocomplete="current-password"></div><p class="err" id="ge"></p><button>Entra</button></form></div>
+<div id="in" hidden>
+<h1>Link di pagamento</h1><p>Per ogni preventivo accettato da un cliente nuovo: crea il link, mandalo al cliente. Lui inserisce i dati e paga il 100% in anticipo.</p>
+<div id="stato"></div>
+<h2>Nuovo link</h2>
+<form id="nf" class="card">
+<div class="g">
+ <div class="f c3"><label for="prev">N. preventivo Madiwor</label><input id="prev" required></div>
+ <div class="f c7"><label for="link">Link del preventivo (Madiwor → Actions → Share)</label><input id="link" placeholder="https://ultrapixel.madiwor.net/F/…"></div>
+ <div class="f c2"><label for="lingua">Lingua</label><select id="lingua"><option value="it">Italiano</option><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option></select></div>
+ <div class="f c6"><label for="cliente">Cliente (come lo conosciamo)</label><input id="cliente"></div>
+</div>
+<p style="margin:16px 0 8px;font-size:12px">Righe del preventivo: importo totale della riga, senza IVA. Spedizione e impianti su righe a parte.</p>
+<div id="righe"></div>
+<button type="button" class="s" id="piu">+ Riga</button>
+<div class="tot"><span class="note">L’IVA si calcola da sola in base al paese e alla partita IVA del cliente.</span><span>Imponibile</span><b id="tot">0,00 €</b><button>Crea il link</button></div>
+<p class="err" id="ne"></p>
+<div id="out"><code id="url"></code><button type="button" class="s" id="copia">Copia il link</button><a id="apri" target="_blank" rel="noopener">Apri</a></div>
+</form>
+<h2>Link creati</h2>
+<div class="card" style="padding:0 8px"><table><thead><tr><th>Preventivo</th><th>Cliente</th><th>Stato</th><th style="text-align:right">Totale</th><th>Azioni</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div id="posta"></div>
+</div>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K='';try{K=sessionStorage.getItem('up_ordini')||''}catch(e){}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function eur(x){return new Intl.NumberFormat('it',{style:'currency',currency:'EUR'}).format(x||0)}
+function data(t){return t?new Date(t*1000).toLocaleString('it',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):''}
+function call(m,p,b){return fetch('/api/ordini'+p,{method:m,headers:{'X-Key':K,'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}},function(){return{ok:false,j:{}}})})}
+function num(v){v=String(v).replace(/[^0-9.,]/g,'');if(v.indexOf(',')>=0)v=v.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');return parseFloat(v)||0}
+function riga(){var d=document.createElement('div');d.className='riga';d.innerHTML='<input placeholder="Descrizione (es. Etichette 100x60 Epique, CMYK + oro a caldo)" aria-label="Descrizione"><input placeholder="Quantità (es. 5.000 pz)" aria-label="Quantità"><input placeholder="Importo €" inputmode="decimal" aria-label="Importo"><button type="button" class="s x" aria-label="Togli riga">×</button>';
+ d.lastChild.onclick=function(){d.remove();tot()};d.children[2].oninput=tot;$('righe').appendChild(d)}
+function righe(){return [].map.call($('righe').children,function(d){return{descrizione:d.children[0].value,quantita:d.children[1].value,importo:num(d.children[2].value)}})}
+function tot(){$('tot').textContent=eur(righe().reduce(function(a,r){return a+r.importo},0))}
+function scheda(o){var x=o.dati;if(!x)return'';return'<details><summary>Dati del cliente</summary><pre>'+esc([x.ragione,x.paese+' '+x.piva+(x.paese==='IT'?'':(o.piva_ok?' (VIES ok)':' (VIES non verificata)')),x.indirizzo+', '+x.cap+' '+x.citta+(x.provincia?' ('+x.provincia+')':''),'SDI: '+(x.sdi||'-')+'   PEC: '+(x.pec||'-')+'   CF: '+(x.cf||'-'),x.referente+' · '+x.email+' · '+(x.telefono||'-'),'Amministrazione: '+(x.email_amm||'-'),'Consegna: '+(x.consegna||'stesso indirizzo'),'Note: '+(x.note||'-'),'Regime IVA: '+o.regime].join('\n'))+'</pre></details>'}
+function carica(){return call('GET','').then(function(r){if(!r.ok){K='';try{sessionStorage.removeItem('up_ordini')}catch(e){}$('gate').hidden=false;$('in').hidden=true;$('esci').hidden=true;return false}
+ var j=r.j;$('gate').hidden=true;$('in').hidden=false;$('esci').hidden=false;
+ var av=[];if(j.prova)av.push('Servizio di PROVA: la carta è simulata e le mail non partono (le vedi in fondo alla pagina).');else{if(!j.carta)av.push('Carta non attiva: manca la chiave Stripe.');if(!j.smtp)av.push('Le mail non partono: posta non configurata.')}
+ if(!j.bonifico)av.push('Bonifico non offerto: manca l’IBAN nelle impostazioni del servizio.');
+ $('stato').innerHTML=(av.length?'<p class="avviso">'+av.map(esc).join('<br>')+'</p>':'')+'<p class="note">Dati e avvisi di pagamento arrivano a: '+esc(j.notify)+'</p>';
+ $('tb').innerHTML=j.ordini.map(function(o){var u=location.origin+'/ordine/'+o.token,st={aperto:o.dati?'Dati inseriti':'Link non usato',bonifico:'Attesa bonifico',pagato:'Pagato'+(o.metodo?' · '+o.metodo:''),annullato:'Annullato'}[o.stato];
+  return'<tr><td><strong>'+esc(o.preventivo)+'</strong><br><span class="note">'+data(o.creato)+'</span></td><td>'+esc((o.dati||{}).ragione||o.cliente||'—')+scheda(o)+'</td><td><span class="b '+o.stato+'">'+esc(st)+'</span>'+(o.pagato_il?'<br><span class="note">'+data(o.pagato_il)+'</span>':'')+'</td><td class="n">'+(o.dati?'<strong>'+eur(o.totale)+'</strong><br><span class="note">netto '+eur(o.netto)+'</span>':eur(o.netto)+'<br><span class="note">+ IVA</span>')+'</td><td><div class="az"><button class="s" data-c="'+esc(u)+'">Copia link</button>'+
+   (o.dati&&o.stato!=='pagato'&&o.stato!=='annullato'?'<button class="s" data-a="ricevuto" data-t="'+o.token+'" data-q="Confermi che il bonifico di '+esc(eur(o.totale))+' è arrivato? Il cliente riceve la mail di pagamento ricevuto.">Bonifico arrivato</button>':'')+
+   (o.stato!=='pagato'&&o.stato!=='annullato'?'<button class="s x" data-a="annulla" data-t="'+o.token+'" data-q="Annullare il link del preventivo '+esc(o.preventivo)+'? Il cliente non potrà più usarlo.">Annulla</button>':'')+'</div></td></tr>'}).join('')||'<tr><td colspan="5" class="note">Ancora nessun link.</td></tr>';
+ $('posta').innerHTML=j.posta&&j.posta.length?'<h2>Mail che partirebbero (solo in prova)</h2>'+j.posta.map(function(m){return'<details class="card" style="margin-bottom:8px"><summary><strong>'+esc(m.oggetto)+'</strong> → '+esc(m.a)+' · '+data(m.t)+'</summary><pre>'+esc(m.testo)+'</pre></details>'}).join(''):'';
+ return true})}
+var attesa=null;
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.c){try{navigator.clipboard.writeText(b.dataset.c)}catch(x){}var v=b.textContent;b.textContent='Copiato';setTimeout(function(){b.textContent=v},1400)}
+ if(b.dataset.a){if(attesa!==b){attesa=b;b.dataset.v=b.textContent;b.textContent='Sicuro? Clicca ancora';b.title=b.dataset.q;setTimeout(function(){if(attesa===b){attesa=null;b.textContent=b.dataset.v}},4000);return}
+  attesa=null;b.disabled=true;call('POST','/'+b.dataset.t+'/'+b.dataset.a).then(carica)}});
+$('gf').onsubmit=function(e){e.preventDefault();K=$('k').value;carica().then(function(ok){if(ok){try{sessionStorage.setItem('up_ordini',K)}catch(x){}}else $('ge').textContent='Chiave non valida.'})};
+$('esci').onclick=function(){K='';try{sessionStorage.removeItem('up_ordini')}catch(x){}location.reload()};
+$('piu').onclick=riga;riga();
+$('nf').onsubmit=function(e){e.preventDefault();$('ne').textContent='';call('POST','',{preventivo:$('prev').value,link:$('link').value,cliente:$('cliente').value,lingua:$('lingua').value,righe:righe()}).then(function(r){
+ if(!r.ok){$('ne').textContent={campi:'Servono il numero del preventivo e almeno una riga con descrizione e importo.',link:'Il link deve essere quello di Madiwor (https://ultrapixel.madiwor.net/…).',importo:'Controlla gli importi.'}[r.j.error]||'Non riuscito: riprova.';return}
+ $('out').style.display='flex';$('url').textContent=r.j.url;$('apri').href=r.j.url;$('copia').dataset.c=r.j.url;$('prev').value=$('link').value=$('cliente').value='';$('righe').innerHTML='';riga();tot();carica()})};
+if(K)carica();
+})();
+</script>
+</body>
+</html>

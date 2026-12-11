@@ -689,6 +689,8 @@ def chiudi_sessione(sessione):
     s = stripe("GET", "checkout/sessions/" + sessione)
     if s.get("payment_status") != "paid":
         return False
+    if ordine.paga_sessione(sessione, s.get("payment_intent") or ""):   # pagamento di un preventivo (pagina /ordine), non dei giri
+        return True
     pg, a = account.pagamento_chiudi(sessione, s.get("payment_intent") or "")
     if pg:
         notifica_pagamento({**pg, "stripe_pi": s.get("payment_intent")}, a)
@@ -750,6 +752,10 @@ def stripe_webhook():
         except Exception as ex:
             app.logger.error("webhook: %s", ex); return jsonify(ok=False), 500
     return jsonify(ok=True)
+
+# ——— nuovi clienti: dati di fatturazione + pagamento anticipato collegati al preventivo (ordine.py) ———
+import ordine
+ordine.registra(app, stripe, ip, ADMIN_SHA)
 
 @app.post("/api/chat")
 def chat():

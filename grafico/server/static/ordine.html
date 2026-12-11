@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>UltraPixel</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#101214;--gra:#34383B;--tgt:#686D71;--hair:rgba(167,173,176,.55);--cer:#F4F4F0;--pap:#FBFBF8;--ok:#1F6B45;--ko:#A3261C;--warn:#8A5A00}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--cer);color:var(--ink);font:400 16px/1.55 "Archivo",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+header{display:flex;align-items:center;gap:18px;padding:14px clamp(16px,4vw,56px);border-bottom:1px solid var(--hair)}
+header img{height:32px;display:block}
+header nav{margin-left:auto;display:flex;gap:14px}
+header nav button{all:unset;cursor:pointer;font:400 11px "DM Mono",monospace;letter-spacing:.14em;color:var(--tgt);padding:4px 0}
+header nav button[aria-current]{color:var(--ink);box-shadow:inset 0 -1px 0 var(--ink)}
+.mi{font:400 11px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--tgt)}
+main{max-width:1120px;margin:0 auto;padding:36px clamp(16px,4vw,40px) 90px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(24px,4vw,56px);align-items:start}
+.top{grid-column:1/-1}
+h1{font-weight:700;font-stretch:78%;text-transform:uppercase;letter-spacing:-.02em;font-size:clamp(32px,5.4vw,56px);line-height:.98;margin:6px 0 12px;text-wrap:balance}
+.lead{color:var(--gra);max-width:60ch;margin:0}
+h2{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin:0 0 16px;display:flex;gap:10px;align-items:baseline}
+h2 b{font:500 11px "DM Mono",monospace;color:var(--tgt);letter-spacing:.14em}
+section.step{border-top:1px solid var(--ink);padding:18px 0 34px}
+section.step[hidden]{display:none}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 14px}
+.f{grid-column:span 6;display:flex;flex-direction:column;gap:5px}
+.f.h{grid-column:span 3}.f.t{grid-column:span 2}.f.q{grid-column:span 4}
+label{font-size:13px;color:var(--gra)}
+label i{font-style:normal;color:var(--tgt)}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--pap);border:1px solid var(--hair);border-radius:2px;padding:0 12px;width:100%;height:48px}
+textarea{height:auto;min-height:76px;padding:11px 12px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:1px;border-color:var(--ink)}
+.bad input,.bad select,.bad textarea{border-color:var(--ko)}
+.hint{font-size:13px;color:var(--tgt)}.hint:empty{display:none}
+.hint.ok{color:var(--ok)}.hint.ko{color:var(--ko)}.hint.warn{color:var(--warn)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--gra);grid-column:1/-1;cursor:pointer}
+.chk input{width:18px;height:18px;min-height:0;margin:2px 0 0;flex:none;accent-color:var(--ink)}
+button.go,a.go{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:var(--cer);font-weight:600;font-size:15px;padding:0 26px;min-height:52px;border-radius:2px;border:1px solid var(--ink);text-align:center}
+button.go:hover{background:#000}
+button.go.alt{background:transparent;color:var(--ink)}
+button.go.alt:hover{background:rgba(16,18,20,.06)}
+button.go[disabled]{opacity:.5;cursor:default}
+button.go:focus-visible,header nav button:focus-visible,.lnk:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.lnk{all:unset;cursor:pointer;font-size:14px;color:var(--gra);text-decoration:underline;text-underline-offset:3px}
+.err{color:var(--ko);font-size:14px;margin:14px 0 0;min-height:1.4em}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:22px}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.opt{border:1px solid var(--hair);background:var(--pap);border-radius:2px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.opt h3{margin:0;font-size:17px}.opt p{margin:0;font-size:14px;color:var(--gra);flex:1}
+.opt button{width:100%}
+.bank{margin:18px 0 0;border:1px solid var(--ink);background:var(--pap);padding:20px;border-radius:2px}
+.bank dl{display:grid;grid-template-columns:auto 1fr auto;gap:8px 16px;margin:12px 0 0;align-items:baseline}
+.bank dt{font:400 11px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--tgt)}
+.bank dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.bank dd.mono{font:500 15px "DM Mono",monospace}
+.cp{all:unset;cursor:pointer;font:400 11px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--tgt);border-bottom:1px solid var(--hair)}
+.who{font-size:14px;color:var(--gra);background:var(--pap);border:1px solid var(--hair);padding:14px 16px;border-radius:2px;display:flex;gap:14px;justify-content:space-between;align-items:flex-start;margin-bottom:20px}
+aside{position:sticky;top:20px;border:1px solid var(--ink);background:var(--pap);border-radius:2px;padding:22px}
+aside h3{margin:4px 0 14px;font-size:22px;font-weight:700;font-stretch:85%;line-height:1.1}
+aside ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+aside li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--hair);font-size:14px}
+aside li span:first-child{color:var(--gra)}aside li small{display:block;color:var(--tgt);font-size:12px}
+aside li span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tot{display:flex;justify-content:space-between;padding:7px 0;font-size:14px;color:var(--gra);font-variant-numeric:tabular-nums}
+.tot.big{font-size:22px;font-weight:700;color:var(--ink);border-top:1px solid var(--ink);margin-top:8px;padding-top:12px}
+.reg{font-size:12px;color:var(--tgt);margin:8px 0 0}
+aside a{color:var(--ink);font-size:14px;display:inline-block;margin-top:14px;text-underline-offset:3px}
+.done{grid-column:1;border-top:1px solid var(--ink);padding-top:20px}
+.done .big{font-size:clamp(24px,3.4vw,34px);font-weight:700;font-stretch:85%;line-height:1.1;margin:6px 0 10px}
+.badge{display:inline-block;font:500 11px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;border:1px solid currentColor;border-radius:2px}
+.badge.ok{color:var(--ok)}.badge.wait{color:var(--warn)}
+.prova{background:#FFF4D6;border-bottom:1px solid #E5C76B;color:#5C4300;font-size:13px;padding:8px clamp(16px,4vw,56px)}
+footer{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 40px;font-size:12px;color:var(--tgt)}
+footer a{color:inherit}
+@media (max-width:860px){main{grid-template-columns:1fr}aside{position:static;grid-row:2}.pay{grid-template-columns:1fr}.f.h,.f.t,.f.q{grid-column:span 6}.bank dl{grid-template-columns:1fr auto}.bank dt{grid-column:1/-1;margin-bottom:-6px}}
+@media (prefers-reduced-motion:no-preference){section.step,.done,aside{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<div class="prova" id="prova" hidden></div>
+<header><a href="https://ultrapixel.it/"><img src="/static/logo.png" alt="UltraPixel"></a><nav id="lg" aria-label="Language"></nav></header>
+<main id="app" aria-live="polite"></main>
+<footer id="foot"></footer>
+<script>
+(function(){
+var T={
+it:{eyebrow:'Preventivo {n}',h1:'Dati e pagamento',lead:'Per avviare il lavoro ci servono i dati della tua azienda e il pagamento anticipato. Bastano due minuti.',
+ s1:'Dati di fatturazione',s2:'Pagamento',country:'Paese',vat:'Partita IVA',comp:'Ragione sociale',addr:'Indirizzo (via e numero)',cap:'CAP',city:'Città',prov:'Provincia',cf:'Codice fiscale',sdi:'Codice SDI',pec:'PEC',
+ ref:'Nome e cognome del referente',email:'Email',phone:'Telefono',emailA:'Email dell’amministrazione',opt:'facoltativo',sdiH:'Per la fattura elettronica serve il codice SDI (7 caratteri) oppure la PEC.',
+ other:'La merce va consegnata a un altro indirizzo',ship:'Indirizzo di consegna',shipP:'Azienda, via, CAP, città, paese, orari di ricevimento',notes:'Note',save:'Continua al pagamento',saving:'Un momento…',
+ vOk:'Verificata nel registro europeo VIES',vKo:'Partita IVA non trovata nel registro europeo VIES: controlla il numero',vNa:'Registro VIES non raggiungibile ora: se resta non verificata applichiamo l’IVA italiana',vIt:'Numero non valido: la partita IVA italiana ha 11 cifre',
+ eFields:'Compila i campi evidenziati.',eEmail:'Controlla l’indirizzo email.',eVat:'La partita IVA non risulta valida: controlla il numero e il paese.',eSdi:'Inserisci il codice SDI (7 caratteri) oppure la PEC.',eGen:'Qualcosa non ha funzionato: riprova tra poco.',
+ sum:'Riepilogo',net:'Imponibile',vatL:'IVA',total:'Totale da pagare',totalP:'Totale',open:'Apri il preventivo completo',vatLater:'L’IVA si calcola dopo aver inserito i dati.',
+ r22:'IVA italiana 22%',rEu:'Cessione intracomunitaria: IVA non applicata (inversione contabile)',rEx:'Esportazione fuori UE: IVA non applicata',rUn:'Partita IVA non verificata in VIES: applicata l’IVA italiana 22%. Se è un errore scrivici prima di pagare.',
+ edit:'Modifica i dati',cardT:'Carta',cardP:'Paghi ora in modo sicuro con carta. L’ordine è confermato subito.',cardB:'Paga {t} con carta',bankT:'Bonifico anticipato',bankP:'Ricevi le coordinate bancarie. Il lavoro parte quando il bonifico arriva sul conto.',bankB:'Pago con bonifico',
+ bankH:'Coordinate per il bonifico',amount:'Importo',holder:'Intestatario',ref2:'Causale',bankW:'Te le abbiamo mandate anche per email. Appena arriva il bonifico ti avvisiamo e mettiamo il lavoro in produzione.',copy:'Copia',copied:'Copiato',wait:'In attesa del bonifico',orCard:'Preferisci chiudere subito? Puoi ancora pagare con carta.',
+ paidB:'Pagamento ricevuto',paidH:'Grazie, l’ordine è confermato.',paidP:'Abbiamo ricevuto {t} per il preventivo {n}. La fattura ti arriva nei prossimi giorni all’indirizzo {e}.',
+ off:'Questo link non è più attivo.',offP:'Scrivici a info@ultrapixel.it e ti mandiamo un link aggiornato.',nf:'Link non valido',nfP:'Controlla di aver copiato tutto l’indirizzo ricevuto per email, oppure scrivici a info@ultrapixel.it.',
+ confirm:'Con il pagamento confermi l’ordine del preventivo {n}.',priv:'Usiamo questi dati solo per l’ordine e la fattura.',privL:'Informativa privacy',privU:'https://ultrapixel.it/privacy/',
+ pv:'Versione di prova: nessun pagamento reale e nessuna mail inviata.',pvH:'Pagamento con carta (simulato)',pvP:'Sul sito vero qui si apre la pagina di pagamento Stripe con l’importo di {t}. In prova il pagamento viene solo simulato.',pvB:'Simula pagamento riuscito',pvX:'Annulla e torna indietro',noPay:'Il pagamento online non è ancora attivo: scrivici a info@ultrapixel.it.'},
+en:{eyebrow:'Quote {n}',h1:'Details and payment',lead:'To start your job we need your company details and payment in advance. It takes two minutes.',
+ s1:'Billing details',s2:'Payment',country:'Country',vat:'VAT number',comp:'Company name',addr:'Address (street and number)',cap:'Postcode',city:'City',prov:'Province',cf:'Tax code',sdi:'SDI code',pec:'PEC',
+ ref:'Contact person, full name',email:'Email',phone:'Phone',emailA:'Accounts department email',opt:'optional',sdiH:'For e-invoicing we need the SDI code (7 characters) or a PEC address.',
+ other:'Deliver the goods to a different address',ship:'Delivery address',shipP:'Company, street, postcode, city, country, receiving hours',notes:'Notes',save:'Continue to payment',saving:'One moment…',
+ vOk:'Verified in the EU VIES register',vKo:'VAT number not found in the EU VIES register: please check it',vNa:'VIES register unavailable right now: if it stays unverified, Italian VAT applies',vIt:'Invalid number: an Italian VAT number has 11 digits',
+ eFields:'Please fill in the highlighted fields.',eEmail:'Please check the email address.',eVat:'The VAT number does not appear to be valid: check the number and the country.',eSdi:'Enter the SDI code (7 characters) or a PEC address.',eGen:'Something went wrong: please try again shortly.',
+ sum:'Summary',net:'Net amount',vatL:'VAT',total:'Total to pay',totalP:'Total',open:'Open the full quote',vatLater:'VAT is calculated once you enter your details.',
+ r22:'Italian VAT 22%',rEu:'Intra-Community supply: no VAT charged (reverse charge)',rEx:'Export outside the EU: no VAT charged',rUn:'VAT number not verified in VIES: Italian VAT 22% applied. If this is wrong, write to us before paying.',
+ edit:'Edit details',cardT:'Card',cardP:'Pay securely by card now. Your order is confirmed straight away.',cardB:'Pay {t} by card',bankT:'Bank transfer in advance',bankP:'Get our bank details. The job starts when the transfer reaches our account.',bankB:'Pay by bank transfer',
+ bankH:'Bank transfer details',amount:'Amount',holder:'Account holder',ref2:'Reference',bankW:'We have also emailed them to you. As soon as the transfer arrives we let you know and the job goes into production.',copy:'Copy',copied:'Copied',wait:'Waiting for the transfer',orCard:'Prefer to close it now? You can still pay by card.',
+ paidB:'Payment received',paidH:'Thank you, your order is confirmed.',paidP:'We have received {t} for quote {n}. The invoice will reach {e} in the next few days.',
+ off:'This link is no longer active.',offP:'Write to info@ultrapixel.it and we will send you an updated link.',nf:'Invalid link',nfP:'Check that you copied the whole address from the email, or write to info@ultrapixel.it.',
+ confirm:'By paying you confirm the order for quote {n}.',priv:'We use these details only for the order and the invoice.',privL:'Privacy notice',privU:'https://ultrapixel.it/en/privacy/',
+ pv:'Test version: no real payment and no email is sent.',pvH:'Card payment (simulated)',pvP:'On the real site the Stripe payment page opens here for {t}. In this test the payment is only simulated.',pvB:'Simulate a successful payment',pvX:'Cancel and go back',noPay:'Online payment is not active yet: write to info@ultrapixel.it.'},
+fr:{eyebrow:'Devis {n}',h1:'Coordonnées et paiement',lead:'Pour lancer votre commande, il nous faut les coordonnées de votre entreprise et le paiement à l’avance. Deux minutes suffisent.',
+ s1:'Coordonnées de facturation',s2:'Paiement',country:'Pays',vat:'Numéro de TVA',comp:'Raison sociale',addr:'Adresse (rue et numéro)',cap:'Code postal',city:'Ville',prov:'Province',cf:'Code fiscal',sdi:'Code SDI',pec:'PEC',
+ ref:'Prénom et nom du contact',email:'E-mail',phone:'Téléphone',emailA:'E-mail de la comptabilité',opt:'facultatif',sdiH:'Pour la facture électronique, il faut le code SDI (7 caractères) ou une PEC.',
+ other:'Livrer la marchandise à une autre adresse',ship:'Adresse de livraison',shipP:'Société, rue, code postal, ville, pays, horaires de réception',notes:'Remarques',save:'Continuer vers le paiement',saving:'Un instant…',
+ vOk:'Vérifié dans le registre européen VIES',vKo:'Numéro de TVA introuvable dans VIES : vérifiez-le',vNa:'Registre VIES indisponible : s’il reste non vérifié, la TVA italienne s’applique',vIt:'Numéro non valide : la TVA italienne compte 11 chiffres',
+ eFields:'Remplissez les champs signalés.',eEmail:'Vérifiez l’adresse e-mail.',eVat:'Le numéro de TVA ne semble pas valide : vérifiez le numéro et le pays.',eSdi:'Saisissez le code SDI (7 caractères) ou une PEC.',eGen:'Une erreur est survenue : réessayez dans un instant.',
+ sum:'Récapitulatif',net:'Montant HT',vatL:'TVA',total:'Total à payer',totalP:'Total',open:'Ouvrir le devis complet',vatLater:'La TVA est calculée une fois vos coordonnées saisies.',
+ r22:'TVA italienne 22 %',rEu:'Livraison intracommunautaire : TVA non facturée (autoliquidation)',rEx:'Exportation hors UE : TVA non facturée',rUn:'Numéro de TVA non vérifié dans VIES : TVA italienne 22 % appliquée. En cas d’erreur, écrivez-nous avant de payer.',
+ edit:'Modifier les coordonnées',cardT:'Carte',cardP:'Payez maintenant par carte, en toute sécurité. Votre commande est confirmée aussitôt.',cardB:'Payer {t} par carte',bankT:'Virement anticipé',bankP:'Recevez nos coordonnées bancaires. Le travail démarre à réception du virement.',bankB:'Payer par virement',
+ bankH:'Coordonnées pour le virement',amount:'Montant',holder:'Titulaire',ref2:'Référence',bankW:'Nous vous les avons aussi envoyées par e-mail. Dès réception du virement, nous vous prévenons et le travail part en production.',copy:'Copier',copied:'Copié',wait:'En attente du virement',orCard:'Vous préférez conclure tout de suite ? Vous pouvez encore payer par carte.',
+ paidB:'Paiement reçu',paidH:'Merci, votre commande est confirmée.',paidP:'Nous avons reçu {t} pour le devis {n}. La facture arrivera à {e} dans les prochains jours.',
+ off:'Ce lien n’est plus actif.',offP:'Écrivez à info@ultrapixel.it et nous vous enverrons un lien à jour.',nf:'Lien non valide',nfP:'Vérifiez que vous avez copié toute l’adresse reçue par e-mail, ou écrivez à info@ultrapixel.it.',
+ confirm:'En payant, vous confirmez la commande du devis {n}.',priv:'Ces données servent uniquement à la commande et à la facture.',privL:'Politique de confidentialité',privU:'https://ultrapixel.fr/confidentialite/',
+ pv:'Version de test : aucun paiement réel, aucun e-mail envoyé.',pvH:'Paiement par carte (simulé)',pvP:'Sur le vrai site, la page de paiement Stripe s’ouvre ici pour {t}. Dans ce test, le paiement est seulement simulé.',pvB:'Simuler un paiement réussi',pvX:'Annuler et revenir',noPay:'Le paiement en ligne n’est pas encore actif : écrivez à info@ultrapixel.it.'},
+de:{eyebrow:'Angebot {n}',h1:'Daten und Zahlung',lead:'Um Ihren Auftrag zu starten, benötigen wir Ihre Firmendaten und die Vorauszahlung. Das dauert zwei Minuten.',
+ s1:'Rechnungsdaten',s2:'Zahlung',country:'Land',vat:'USt-IdNr.',comp:'Firmenname',addr:'Adresse (Straße und Hausnummer)',cap:'PLZ',city:'Ort',prov:'Provinz',cf:'Steuernummer',sdi:'SDI-Code',pec:'PEC',
+ ref:'Ansprechpartner, Vor- und Nachname',email:'E-Mail',phone:'Telefon',emailA:'E-Mail der Buchhaltung',opt:'optional',sdiH:'Für die E-Rechnung benötigen wir den SDI-Code (7 Zeichen) oder eine PEC-Adresse.',
+ other:'Die Ware an eine andere Adresse liefern',ship:'Lieferadresse',shipP:'Firma, Straße, PLZ, Ort, Land, Warenannahmezeiten',notes:'Anmerkungen',save:'Weiter zur Zahlung',saving:'Einen Moment…',
+ vOk:'Im EU-Register VIES bestätigt',vKo:'USt-IdNr. im EU-Register VIES nicht gefunden: bitte prüfen',vNa:'VIES-Register gerade nicht erreichbar: bleibt sie unbestätigt, gilt die italienische MwSt.',vIt:'Ungültige Nummer: die italienische USt-IdNr. hat 11 Ziffern',
+ eFields:'Bitte füllen Sie die markierten Felder aus.',eEmail:'Bitte prüfen Sie die E-Mail-Adresse.',eVat:'Die USt-IdNr. scheint nicht gültig zu sein: bitte Nummer und Land prüfen.',eSdi:'Bitte SDI-Code (7 Zeichen) oder PEC angeben.',eGen:'Etwas hat nicht funktioniert: bitte gleich noch einmal versuchen.',
+ sum:'Übersicht',net:'Nettobetrag',vatL:'MwSt.',total:'Zu zahlender Betrag',totalP:'Gesamt',open:'Vollständiges Angebot öffnen',vatLater:'Die MwSt. wird nach Eingabe Ihrer Daten berechnet.',
+ r22:'Italienische MwSt. 22 %',rEu:'Innergemeinschaftliche Lieferung: keine MwSt. (Reverse Charge)',rEx:'Ausfuhr außerhalb der EU: keine MwSt.',rUn:'USt-IdNr. in VIES nicht bestätigt: italienische MwSt. 22 % berechnet. Falls das nicht stimmt, schreiben Sie uns vor der Zahlung.',
+ edit:'Daten ändern',cardT:'Karte',cardP:'Jetzt sicher mit Karte zahlen. Ihre Bestellung ist sofort bestätigt.',cardB:'{t} mit Karte zahlen',bankT:'Vorkasse per Überweisung',bankP:'Sie erhalten unsere Bankverbindung. Der Auftrag startet, sobald die Überweisung eingegangen ist.',bankB:'Per Überweisung zahlen',
+ bankH:'Bankverbindung',amount:'Betrag',holder:'Kontoinhaber',ref2:'Verwendungszweck',bankW:'Wir haben sie Ihnen auch per E-Mail geschickt. Sobald die Überweisung eingeht, informieren wir Sie und der Auftrag geht in Produktion.',copy:'Kopieren',copied:'Kopiert',wait:'Warten auf die Überweisung',orCard:'Lieber gleich abschließen? Sie können weiterhin mit Karte zahlen.',
+ paidB:'Zahlung erhalten',paidH:'Vielen Dank, Ihre Bestellung ist bestätigt.',paidP:'Wir haben {t} für das Angebot {n} erhalten. Die Rechnung geht in den nächsten Tagen an {e}.',
+ off:'Dieser Link ist nicht mehr aktiv.',offP:'Schreiben Sie an info@ultrapixel.it, wir senden Ihnen einen aktuellen Link.',nf:'Ungültiger Link',nfP:'Bitte prüfen Sie, ob Sie die ganze Adresse aus der E-Mail kopiert haben, oder schreiben Sie an info@ultrapixel.it.',
+ confirm:'Mit der Zahlung bestätigen Sie die Bestellung zum Angebot {n}.',priv:'Wir verwenden diese Daten nur für Bestellung und Rechnung.',privL:'Datenschutzhinweise',privU:'https://ultrapixel.it/de/datenschutz/',
+ pv:'Testversion: keine echte Zahlung, es wird keine E-Mail gesendet.',pvH:'Kartenzahlung (simuliert)',pvP:'Auf der echten Seite öffnet sich hier die Stripe-Zahlungsseite über {t}. In diesem Test wird die Zahlung nur simuliert.',pvB:'Erfolgreiche Zahlung simulieren',pvX:'Abbrechen und zurück',noPay:'Die Online-Zahlung ist noch nicht aktiv: schreiben Sie an info@ultrapixel.it.'}};
+var UE=['AT','BE','BG','CY','CZ','DE','DK','EE','EL','ES','FI','FR','HR','HU','IE','IT','LT','LU','LV','MT','NL','PL','PT','RO','SE','SI','SK'];
+var ALTRI=['CH','GB','NO','IS','LI','MC','SM','VA','AD','AL','BA','ME','MK','RS','XK','TR','UA','MD','US','CA','MX','BR','AR','CL','AE','SA','QA','IL','MA','TN','EG','ZA','IN','CN','JP','KR','SG','HK','AU','NZ'];
+var tok=location.pathname.split('/').pop(),api='/api/ordine/'+tok,O=null,LG='it',vista='',app=document.getElementById('app'),qs=new URLSearchParams(location.search);
+function t(k,v){var s=(T[LG]||T.en)[k]||k;for(var x in v||{})s=s.split('{'+x+'}').join(v[x]);return s}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function eur(x){return new Intl.NumberFormat(LG,{style:'currency',currency:'EUR'}).format(x||0)}
+function call(m,p,b){return fetch(api+p,{method:m,headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined}).then(function(r){return r.json().then(function(j){return{ok:r.ok,st:r.status,j:j}},function(){return{ok:false,st:r.status,j:{}}})})}
+function paesi(){var dn;try{dn=new Intl.DisplayNames([LG],{type:'region'})}catch(e){}
+ var a=UE.concat(ALTRI).map(function(c){var n=c;try{n=dn.of(c==='EL'?'GR':c)||c}catch(e){}return[c,n]});a.sort(function(x,y){return x[1].localeCompare(y[1],LG)});return a}
+function regime(){if(!O.dati)return'';var p=O.dati.paese;if(p==='IT')return t('r22');if(UE.indexOf(p)>=0)return O.piva_ok?t('rEu'):t('rUn');return t('rEx')}
+function lingue(){var n=document.getElementById('lg');n.innerHTML='';Object.keys(T).forEach(function(l){var b=document.createElement('button');b.textContent=l.toUpperCase();if(l===LG)b.setAttribute('aria-current','true');b.onclick=function(){LG=l;render()};n.appendChild(b)})}
+function riepilogo(){var h='<aside><span class="mi">'+esc(t('sum'))+'</span><h3>'+esc(t('eyebrow',{n:O.preventivo}))+'</h3><ul>';
+ O.righe.forEach(function(r){h+='<li><span>'+esc(r.descrizione)+(r.quantita?'<small>'+esc(r.quantita)+'</small>':'')+'</span><span>'+eur(r.importo)+'</span></li>'});
+ h+='</ul><div class="tot"><span>'+esc(t('net'))+'</span><span>'+eur(O.netto)+'</span></div>';
+ if(O.dati){h+='<div class="tot"><span>'+esc(t('vatL'))+(O.aliquota?' '+Math.round(O.aliquota*100)+'%':'')+'</span><span>'+eur(O.iva)+'</span></div><div class="tot big"><span>'+esc(t(O.stato==='pagato'?'totalP':'total'))+'</span><span>'+eur(O.totale)+'</span></div><p class="reg">'+esc(regime())+'</p>'}
+ else h+='<p class="reg">'+esc(t('vatLater'))+'</p>';
+ if(O.link)h+='<a href="'+esc(O.link)+'" target="_blank" rel="noopener noreferrer">'+esc(t('open'))+' ↗</a>';
+ return h+'</aside>'}
+function campo(id,lab,cls,o){o=o||{};return '<div class="f '+(cls||'')+'" data-f="'+id+'"><label for="'+id+'">'+esc(lab)+(o.opt?' <i>· '+esc(t('opt'))+'</i>':'')+'</label>'+(o.html||'<input id="'+id+'" name="'+id+'" type="'+(o.type||'text')+'" autocomplete="'+(o.ac||'off')+'"'+(o.im?' inputmode="'+o.im+'"':'')+(o.max?' maxlength="'+o.max+'"':'')+'>')+(o.hint?'<span class="hint" id="h-'+id+'">'+esc(o.hintT||'')+'</span>':'')+'</div>'}
+function modulo(){var sel='<select id="paese" name="paese" autocomplete="country">'+paesi().map(function(p){return'<option value="'+p[0]+'">'+esc(p[1])+'</option>'}).join('')+'</select>';
+ return '<section class="step"><h2><b>01</b>'+esc(t('s1'))+'</h2><form id="fm" novalidate><div class="grid">'+
+ campo('paese',t('country'),'t',{html:sel})+campo('piva',t('vat'),'q',{hint:1,ac:'off'})+
+ campo('ragione',t('comp'),'',{ac:'organization'})+campo('indirizzo',t('addr'),'',{ac:'street-address'})+
+ campo('cap',t('cap'),'t',{ac:'postal-code'})+campo('citta',t('city'),'q',{ac:'address-level2'})+
+ '<div class="grid" id="it" style="grid-column:1/-1" hidden>'+campo('provincia',t('prov'),'t',{max:2})+campo('cf',t('cf'),'q',{opt:1})+campo('sdi',t('sdi'),'t',{max:7})+campo('pec',t('pec'),'q',{type:'email',hint:1,hintT:t('sdiH')})+'</div>'+
+ campo('referente',t('ref'),'h',{ac:'name'})+campo('email',t('email'),'h',{type:'email',ac:'email'})+
+ campo('telefono',t('phone'),'h',{type:'tel',ac:'tel',opt:1})+campo('email_amm',t('emailA'),'h',{type:'email',opt:1})+
+ '<label class="chk"><input type="checkbox" id="altro"> <span>'+esc(t('other'))+'</span></label>'+
+ '<div class="f" id="cons" hidden><label for="consegna">'+esc(t('ship'))+'</label><textarea id="consegna" name="consegna" placeholder="'+esc(t('shipP'))+'"></textarea></div>'+
+ campo('note',t('notes'),'',{opt:1,html:'<textarea id="note" name="note"></textarea>'})+
+ '</div><p class="err" id="err" role="alert"></p><div class="row"><button class="go" id="sv" type="submit">'+esc(t('save'))+' →</button></div></form></section>'}
+function pagamento(){var d=O.dati,h='<section class="step"><h2><b>01</b>'+esc(t('s1'))+'</h2><div class="who"><span><strong>'+esc(d.ragione)+'</strong><br>'+esc(d.paese+' '+d.piva)+' · '+esc(d.indirizzo+', '+d.cap+' '+d.citta)+'<br>'+esc(d.referente+' · '+d.email)+'</span><button class="lnk" id="ed">'+esc(t('edit'))+'</button></div></section>';
+ h+='<section class="step"><h2><b>02</b>'+esc(t('s2'))+'</h2>';
+ if(O.stato==='bonifico'&&O.banca){var b=O.banca;h+='<span class="badge wait">'+esc(t('wait'))+'</span><div class="bank"><strong>'+esc(t('bankH'))+'</strong><dl>'+
+  [['amount',eur(O.totale),'',O.totale.toFixed(2).replace('.',',')],['holder',b.intestatario,''],['IBAN',b.iban,'mono'],b.bic?['BIC',b.bic,'mono']:null,['ref2',b.causale,'']].filter(Boolean).map(function(r){return'<dt>'+esc(r[0]===r[0].toUpperCase()?r[0]:t(r[0]))+'</dt><dd class="'+r[2]+'">'+esc(r[1])+'</dd><button class="cp" data-c="'+esc(r[3]||r[1])+'">'+esc(t('copy'))+'</button>'}).join('')+
+  '</dl></div><p class="hint" style="margin:12px 0 22px">'+esc(t('bankW'))+'</p>';
+  if(O.carta)h+='<p style="margin:0 0 12px;color:var(--gra);font-size:14px">'+esc(t('orCard'))+'</p><button class="go alt" id="card">'+esc(t('cardB',{t:eur(O.totale)}))+'</button>'}
+ else if(!O.carta&&!O.bonifico)h+='<p>'+esc(t('noPay'))+'</p>';
+ else{h+='<div class="pay">';
+  if(O.carta)h+='<div class="opt"><h3>'+esc(t('cardT'))+'</h3><p>'+esc(t('cardP'))+'</p><button class="go" id="card">'+esc(t('cardB',{t:eur(O.totale)}))+'</button></div>';
+  if(O.bonifico)h+='<div class="opt"><h3>'+esc(t('bankT'))+'</h3><p>'+esc(t('bankP'))+'</p><button class="go alt" id="bank">'+esc(t('bankB'))+'</button></div>';
+  h+='</div>'}
+ return h+'<p class="err" id="err" role="alert"></p><p class="hint" style="margin-top:14px">'+esc(t('confirm',{n:O.preventivo}))+'</p></section>'}
+function render(){document.documentElement.lang=LG;lingue();
+ var pv=document.getElementById('prova');pv.hidden=!(O&&O.prova);pv.textContent=t('pv');
+ document.getElementById('foot').innerHTML='UltraPixel S.r.l. · Via J. Ressel 3, 34018 San Dorligo della Valle (TS), Italia · info@ultrapixel.it · '+esc(t('priv'))+' <a href="'+t('privU')+'" target="_blank" rel="noopener">'+esc(t('privL'))+'</a>';
+ if(!O){document.title=t('nf')+' | UltraPixel';app.innerHTML='<div class="top"><span class="mi">UltraPixel</span><h1>'+esc(t('nf'))+'</h1><p class="lead">'+esc(t('nfP'))+'</p></div>';return}
+ document.title=t('eyebrow',{n:O.preventivo})+' · '+t('h1')+' | UltraPixel';
+ var top='<div class="top"><span class="mi">'+esc(t('eyebrow',{n:O.preventivo}))+(O.cliente?' · '+esc(O.cliente):'')+'</span><h1>'+esc(t('h1'))+'</h1>',h;
+ if(O.stato==='annullato'){app.innerHTML=top.replace(t('h1'),t('off'))+'<p class="lead">'+esc(t('offP'))+'</p></div>';return}
+ if(O.stato==='pagato'){app.innerHTML=top+'</div><div class="done"><span class="badge ok">'+esc(t('paidB'))+'</span><p class="big">'+esc(t('paidH'))+'</p><p class="lead">'+esc(t('paidP',{t:eur(O.totale),n:O.preventivo,e:(O.dati||{}).email||''}))+'</p></div>'+riepilogo();return}
+ if(vista==='prova'){app.innerHTML=top+'</div><div><section class="step"><h2><b>02</b>'+esc(t('pvH'))+'</h2><p class="lead">'+esc(t('pvP',{t:eur(O.totale)}))+'</p><div class="row"><button class="go" id="pvb">'+esc(t('pvB'))+'</button><button class="lnk" id="pvx">'+esc(t('pvX'))+'</button></div></section></div>'+riepilogo();
+  document.getElementById('pvb').onclick=function(){this.disabled=true;call('POST','/carta-prova').then(function(r){if(r.ok)O=r.j;vista='';history.replaceState(null,'',location.pathname);render()})};
+  document.getElementById('pvx').onclick=function(){vista='';history.replaceState(null,'',location.pathname);render()};return}
+ var form=!O.dati||vista==='dati';
+ app.innerHTML=top+'<p class="lead">'+esc(t('lead'))+'</p></div><div>'+(form?modulo():pagamento())+'</div>'+riepilogo();
+ form?legaModulo():legaPagamento()}
+function legaModulo(){var fm=document.getElementById('fm'),d=O.dati||{},g=function(i){return document.getElementById(i)};
+ ['piva','ragione','indirizzo','cap','citta','provincia','cf','sdi','pec','referente','email','telefono','email_amm','consegna','note'].forEach(function(k){if(d[k])g(k).value=d[k]});
+ var lgP={it:'IT',fr:'FR',de:'DE',en:'IT'}[LG];g('paese').value=d.paese||lgP;if(d.consegna){g('altro').checked=true;g('cons').hidden=false}
+ function it(){g('it').hidden=g('paese').value!=='IT'}it();
+ g('altro').onchange=function(){g('cons').hidden=!this.checked;if(this.checked)g('consegna').focus()};
+ var ult='';function vies(){var p=g('paese').value,v=g('piva').value.trim(),h=g('h-piva');if(!v||p+v===ult)return;ult=p+v;h.className='hint';h.textContent='';
+  if(p==='IT'&&!/^(IT)?\d{11}$/i.test(v.replace(/[\s.]/g,''))){h.className='hint ko';h.textContent=t('vIt');return}
+  if(UE.indexOf(p)<0)return;h.textContent='…';
+  call('POST','/vies',{paese:p,piva:v}).then(function(r){var j=r.j;if(!g('piva')||p+g('piva').value.trim()!==ult)return;
+   if(j.valida===true){h.className='hint ok';h.textContent='✓ '+t('vOk');if(j.ragione&&!g('ragione').value)g('ragione').value=j.ragione;if(j.indirizzo&&!g('indirizzo').value)g('indirizzo').value=j.indirizzo}
+   else if(j.valida===false&&p!=='IT'){h.className='hint ko';h.textContent=t('vKo')}
+   else if(p!=='IT'){h.className='hint warn';h.textContent=t('vNa')}else h.textContent=''})}
+ g('piva').onblur=vies;g('paese').onchange=function(){it();ult='';vies()};
+ fm.onsubmit=function(e){e.preventDefault();var b={},err=g('err'),sv=g('sv');[].forEach.call(fm.elements,function(x){if(x.name)b[x.name]=x.value});if(!g('altro').checked)b.consegna='';
+  [].forEach.call(fm.querySelectorAll('.bad'),function(x){x.classList.remove('bad')});err.textContent='';sv.disabled=true;sv.textContent=t('saving');
+  call('POST','/dati',b).then(function(r){if(r.ok){O=r.j;vista='';render();window.scrollTo({top:0});return}
+   sv.disabled=false;sv.textContent=t('save')+' →';err.textContent=t({campi:'eFields',email:'eEmail',piva:'eVat',sdi:'eSdi'}[r.j.error]||'eGen');
+   var c=r.j.campo&&fm.querySelector('[data-f="'+r.j.campo+'"]');if(c){c.classList.add('bad');c.querySelector('input,select,textarea').focus()}
+  },function(){sv.disabled=false;sv.textContent=t('save')+' →';err.textContent=t('eGen')})}}
+function legaPagamento(){var g=function(i){return document.getElementById(i)},err=g('err');
+ g('ed').onclick=function(){vista='dati';render()};
+ if(g('card'))g('card').onclick=function(){var b=this;b.disabled=true;call('POST','/carta').then(function(r){if(r.ok&&r.j.url){if(r.j.url.charAt(0)==='/'){vista='prova';history.replaceState(null,'',r.j.url);render()}else location.href=r.j.url}else{b.disabled=false;err.textContent=t(r.st===503?'noPay':'eGen')}},function(){b.disabled=false;err.textContent=t('eGen')})};
+ if(g('bank'))g('bank').onclick=function(){var b=this;b.disabled=true;call('POST','/bonifico').then(function(r){if(r.ok){O=r.j;render()}else{b.disabled=false;err.textContent=t('eGen')}},function(){b.disabled=false;err.textContent=t('eGen')})};
+ [].forEach.call(document.querySelectorAll('.cp'),function(b){b.onclick=function(){var x=b.getAttribute('data-c');try{navigator.clipboard.writeText(x).then(function(){b.textContent=t('copied');setTimeout(function(){b.textContent=t('copy')},1500)})}catch(e){}}})}
+var s=qs.get('pagato');
+call('GET',s?'/verifica?s='+encodeURIComponent(s):'').then(function(r){if(r.ok){O=r.j;LG=T[O.lingua]?O.lingua:'en';if(qs.get('carta_prova')&&O.prova&&O.dati&&O.stato!=='pagato')vista='prova';if(s)history.replaceState(null,'',location.pathname)}render()},function(){render()});
+})();
+</script>
+</body>
+</html>
