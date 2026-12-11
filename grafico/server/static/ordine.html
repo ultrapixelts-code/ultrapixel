@@ -88,7 +88,7 @@ footer a{color:inherit}
 <script>
 (function(){
 var T={
-it:{eyebrow:'Preventivo {n}',h1:'Dati e pagamento',lead:'Per avviare il lavoro ci servono i dati della tua azienda e il pagamento anticipato. Bastano due minuti.',
+it:{eyebrow:'Preventivo {n}',eyebrowA:'Ordine {n}',h1:'Dati e pagamento',lead:'Per avviare il lavoro ci servono i dati della tua azienda e il pagamento anticipato. Bastano due minuti.',
  s1:'Dati di fatturazione',s2:'Pagamento',country:'Paese',vat:'Partita IVA',comp:'Ragione sociale',addr:'Indirizzo (via e numero)',cap:'CAP',city:'Città',prov:'Provincia',cf:'Codice fiscale',sdi:'Codice SDI',pec:'PEC',
  ref:'Nome e cognome del referente',email:'Email',phone:'Telefono',emailA:'Email dell’amministrazione',opt:'facoltativo',sdiH:'Per la fattura elettronica serve il codice SDI (7 caratteri) oppure la PEC.',
  other:'La merce va consegnata a un altro indirizzo',ship:'Indirizzo di consegna',shipP:'Azienda, via, CAP, città, paese, orari di ricevimento',notes:'Note',save:'Continua al pagamento',saving:'Un momento…',
@@ -98,11 +98,11 @@ it:{eyebrow:'Preventivo {n}',h1:'Dati e pagamento',lead:'Per avviare il lavoro c
  r22:'IVA italiana 22%',rEu:'Cessione intracomunitaria: IVA non applicata (inversione contabile)',rEx:'Esportazione fuori UE: IVA non applicata',rUn:'Partita IVA non verificata in VIES: applicata l’IVA italiana 22%. Se è un errore scrivici prima di pagare.',
  edit:'Modifica i dati',cardT:'Carta',cardP:'Paghi ora in modo sicuro con carta. L’ordine è confermato subito.',cardB:'Paga {t} con carta',bankT:'Bonifico anticipato',bankP:'Ricevi le coordinate bancarie. Il lavoro parte quando il bonifico arriva sul conto.',bankB:'Pago con bonifico',
  bankH:'Coordinate per il bonifico',amount:'Importo',holder:'Intestatario',ref2:'Causale',bankW:'Te le abbiamo mandate anche per email. Appena arriva il bonifico ti avvisiamo e mettiamo il lavoro in produzione.',copy:'Copia',copied:'Copiato',wait:'In attesa del bonifico',orCard:'Preferisci chiudere subito? Puoi ancora pagare con carta.',
- paidB:'Pagamento ricevuto',paidH:'Grazie, l’ordine è confermato.',paidP:'Abbiamo ricevuto {t} per il preventivo {n}. La fattura ti arriva nei prossimi giorni all’indirizzo {e}.',
+ paidB:'Pagamento ricevuto',paidH:'Grazie, l’ordine è confermato.',paidP:'Abbiamo ricevuto {t} ({n}). La fattura ti arriva nei prossimi giorni all’indirizzo {e}.',
  off:'Questo link non è più attivo.',offP:'Scrivici a info@ultrapixel.it e ti mandiamo un link aggiornato.',nf:'Link non valido',nfP:'Controlla di aver copiato tutto l’indirizzo ricevuto per email, oppure scrivici a info@ultrapixel.it.',
- confirm:'Con il pagamento confermi l’ordine del preventivo {n}.',priv:'Usiamo questi dati solo per l’ordine e la fattura.',privL:'Informativa privacy',privU:'https://ultrapixel.it/privacy/',
+ confirm:'Con il pagamento confermi l’ordine ({n}).',priv:'Usiamo questi dati solo per l’ordine e la fattura.',privL:'Informativa privacy',privU:'https://ultrapixel.it/privacy/',
  pv:'Versione di prova: nessun pagamento reale e nessuna mail inviata.',pvH:'Pagamento con carta (simulato)',pvP:'Sul sito vero qui si apre la pagina di pagamento Stripe con l’importo di {t}. In prova il pagamento viene solo simulato.',pvB:'Simula pagamento riuscito',pvX:'Annulla e torna indietro',noPay:'Il pagamento online non è ancora attivo: scrivici a info@ultrapixel.it.'},
-en:{eyebrow:'Quote {n}',h1:'Details and payment',lead:'To start your job we need your company details and payment in advance. It takes two minutes.',
+en:{eyebrow:'Quote {n}',eyebrowA:'Order {n}',h1:'Details and payment',lead:'To start your job we need your company details and payment in advance. It takes two minutes.',
  s1:'Billing details',s2:'Payment',country:'Country',vat:'VAT number',comp:'Company name',addr:'Address (street and number)',cap:'Postcode',city:'City',prov:'Province',cf:'Tax code',sdi:'SDI code',pec:'PEC',
  ref:'Contact person, full name',email:'Email',phone:'Phone',emailA:'Accounts department email',opt:'optional',sdiH:'For e-invoicing we need the SDI code (7 characters) or a PEC address.',
  other:'Deliver the goods to a different address',ship:'Delivery address',shipP:'Company, street, postcode, city, country, receiving hours',notes:'Notes',save:'Continue to payment',saving:'One moment…',
@@ -112,11 +112,11 @@ en:{eyebrow:'Quote {n}',h1:'Details and payment',lead:'To start your job we need
  r22:'Italian VAT 22%',rEu:'Intra-Community supply: no VAT charged (reverse charge)',rEx:'Export outside the EU: no VAT charged',rUn:'VAT number not verified in VIES: Italian VAT 22% applied. If this is wrong, write to us before paying.',
  edit:'Edit details',cardT:'Card',cardP:'Pay securely by card now. Your order is confirmed straight away.',cardB:'Pay {t} by card',bankT:'Bank transfer in advance',bankP:'Get our bank details. The job starts when the transfer reaches our account.',bankB:'Pay by bank transfer',
  bankH:'Bank transfer details',amount:'Amount',holder:'Account holder',ref2:'Reference',bankW:'We have also emailed them to you. As soon as the transfer arrives we let you know and the job goes into production.',copy:'Copy',copied:'Copied',wait:'Waiting for the transfer',orCard:'Prefer to close it now? You can still pay by card.',
- paidB:'Payment received',paidH:'Thank you, your order is confirmed.',paidP:'We have received {t} for quote {n}. The invoice will reach {e} in the next few days.',
+ paidB:'Payment received',paidH:'Thank you, your order is confirmed.',paidP:'We have received {t} ({n}). The invoice will reach {e} in the next few days.',
  off:'This link is no longer active.',offP:'Write to info@ultrapixel.it and we will send you an updated link.',nf:'Invalid link',nfP:'Check that you copied the whole address from the email, or write to info@ultrapixel.it.',
- confirm:'By paying you confirm the order for quote {n}.',priv:'We use these details only for the order and the invoice.',privL:'Privacy notice',privU:'https://ultrapixel.it/en/privacy/',
+ confirm:'By paying you confirm the order ({n}).',priv:'We use these details only for the order and the invoice.',privL:'Privacy notice',privU:'https://ultrapixel.it/en/privacy/',
  pv:'Test version: no real payment and no email is sent.',pvH:'Card payment (simulated)',pvP:'On the real site the Stripe payment page opens here for {t}. In this test the payment is only simulated.',pvB:'Simulate a successful payment',pvX:'Cancel and go back',noPay:'Online payment is not active yet: write to info@ultrapixel.it.'},
-fr:{eyebrow:'Devis {n}',h1:'Coordonnées et paiement',lead:'Pour lancer votre commande, il nous faut les coordonnées de votre entreprise et le paiement à l’avance. Deux minutes suffisent.',
+fr:{eyebrow:'Devis {n}',eyebrowA:'Commande {n}',h1:'Coordonnées et paiement',lead:'Pour lancer votre commande, il nous faut les coordonnées de votre entreprise et le paiement à l’avance. Deux minutes suffisent.',
  s1:'Coordonnées de facturation',s2:'Paiement',country:'Pays',vat:'Numéro de TVA',comp:'Raison sociale',addr:'Adresse (rue et numéro)',cap:'Code postal',city:'Ville',prov:'Province',cf:'Code fiscal',sdi:'Code SDI',pec:'PEC',
  ref:'Prénom et nom du contact',email:'E-mail',phone:'Téléphone',emailA:'E-mail de la comptabilité',opt:'facultatif',sdiH:'Pour la facture électronique, il faut le code SDI (7 caractères) ou une PEC.',
  other:'Livrer la marchandise à une autre adresse',ship:'Adresse de livraison',shipP:'Société, rue, code postal, ville, pays, horaires de réception',notes:'Remarques',save:'Continuer vers le paiement',saving:'Un instant…',
@@ -126,11 +126,11 @@ fr:{eyebrow:'Devis {n}',h1:'Coordonnées et paiement',lead:'Pour lancer votre co
  r22:'TVA italienne 22 %',rEu:'Livraison intracommunautaire : TVA non facturée (autoliquidation)',rEx:'Exportation hors UE : TVA non facturée',rUn:'Numéro de TVA non vérifié dans VIES : TVA italienne 22 % appliquée. En cas d’erreur, écrivez-nous avant de payer.',
  edit:'Modifier les coordonnées',cardT:'Carte',cardP:'Payez maintenant par carte, en toute sécurité. Votre commande est confirmée aussitôt.',cardB:'Payer {t} par carte',bankT:'Virement anticipé',bankP:'Recevez nos coordonnées bancaires. Le travail démarre à réception du virement.',bankB:'Payer par virement',
  bankH:'Coordonnées pour le virement',amount:'Montant',holder:'Titulaire',ref2:'Référence',bankW:'Nous vous les avons aussi envoyées par e-mail. Dès réception du virement, nous vous prévenons et le travail part en production.',copy:'Copier',copied:'Copié',wait:'En attente du virement',orCard:'Vous préférez conclure tout de suite ? Vous pouvez encore payer par carte.',
- paidB:'Paiement reçu',paidH:'Merci, votre commande est confirmée.',paidP:'Nous avons reçu {t} pour le devis {n}. La facture arrivera à {e} dans les prochains jours.',
+ paidB:'Paiement reçu',paidH:'Merci, votre commande est confirmée.',paidP:'Nous avons reçu {t} ({n}). La facture arrivera à {e} dans les prochains jours.',
  off:'Ce lien n’est plus actif.',offP:'Écrivez à info@ultrapixel.it et nous vous enverrons un lien à jour.',nf:'Lien non valide',nfP:'Vérifiez que vous avez copié toute l’adresse reçue par e-mail, ou écrivez à info@ultrapixel.it.',
- confirm:'En payant, vous confirmez la commande du devis {n}.',priv:'Ces données servent uniquement à la commande et à la facture.',privL:'Politique de confidentialité',privU:'https://ultrapixel.fr/confidentialite/',
+ confirm:'En payant, vous confirmez la commande ({n}).',priv:'Ces données servent uniquement à la commande et à la facture.',privL:'Politique de confidentialité',privU:'https://ultrapixel.fr/confidentialite/',
  pv:'Version de test : aucun paiement réel, aucun e-mail envoyé.',pvH:'Paiement par carte (simulé)',pvP:'Sur le vrai site, la page de paiement Stripe s’ouvre ici pour {t}. Dans ce test, le paiement est seulement simulé.',pvB:'Simuler un paiement réussi',pvX:'Annuler et revenir',noPay:'Le paiement en ligne n’est pas encore actif : écrivez à info@ultrapixel.it.'},
-de:{eyebrow:'Angebot {n}',h1:'Daten und Zahlung',lead:'Um Ihren Auftrag zu starten, benötigen wir Ihre Firmendaten und die Vorauszahlung. Das dauert zwei Minuten.',
+de:{eyebrow:'Angebot {n}',eyebrowA:'Bestellung {n}',h1:'Daten und Zahlung',lead:'Um Ihren Auftrag zu starten, benötigen wir Ihre Firmendaten und die Vorauszahlung. Das dauert zwei Minuten.',
  s1:'Rechnungsdaten',s2:'Zahlung',country:'Land',vat:'USt-IdNr.',comp:'Firmenname',addr:'Adresse (Straße und Hausnummer)',cap:'PLZ',city:'Ort',prov:'Provinz',cf:'Steuernummer',sdi:'SDI-Code',pec:'PEC',
  ref:'Ansprechpartner, Vor- und Nachname',email:'E-Mail',phone:'Telefon',emailA:'E-Mail der Buchhaltung',opt:'optional',sdiH:'Für die E-Rechnung benötigen wir den SDI-Code (7 Zeichen) oder eine PEC-Adresse.',
  other:'Die Ware an eine andere Adresse liefern',ship:'Lieferadresse',shipP:'Firma, Straße, PLZ, Ort, Land, Warenannahmezeiten',notes:'Anmerkungen',save:'Weiter zur Zahlung',saving:'Einen Moment…',
@@ -140,9 +140,9 @@ de:{eyebrow:'Angebot {n}',h1:'Daten und Zahlung',lead:'Um Ihren Auftrag zu start
  r22:'Italienische MwSt. 22 %',rEu:'Innergemeinschaftliche Lieferung: keine MwSt. (Reverse Charge)',rEx:'Ausfuhr außerhalb der EU: keine MwSt.',rUn:'USt-IdNr. in VIES nicht bestätigt: italienische MwSt. 22 % berechnet. Falls das nicht stimmt, schreiben Sie uns vor der Zahlung.',
  edit:'Daten ändern',cardT:'Karte',cardP:'Jetzt sicher mit Karte zahlen. Ihre Bestellung ist sofort bestätigt.',cardB:'{t} mit Karte zahlen',bankT:'Vorkasse per Überweisung',bankP:'Sie erhalten unsere Bankverbindung. Der Auftrag startet, sobald die Überweisung eingegangen ist.',bankB:'Per Überweisung zahlen',
  bankH:'Bankverbindung',amount:'Betrag',holder:'Kontoinhaber',ref2:'Verwendungszweck',bankW:'Wir haben sie Ihnen auch per E-Mail geschickt. Sobald die Überweisung eingeht, informieren wir Sie und der Auftrag geht in Produktion.',copy:'Kopieren',copied:'Kopiert',wait:'Warten auf die Überweisung',orCard:'Lieber gleich abschließen? Sie können weiterhin mit Karte zahlen.',
- paidB:'Zahlung erhalten',paidH:'Vielen Dank, Ihre Bestellung ist bestätigt.',paidP:'Wir haben {t} für das Angebot {n} erhalten. Die Rechnung geht in den nächsten Tagen an {e}.',
+ paidB:'Zahlung erhalten',paidH:'Vielen Dank, Ihre Bestellung ist bestätigt.',paidP:'Wir haben {t} erhalten ({n}). Die Rechnung geht in den nächsten Tagen an {e}.',
  off:'Dieser Link ist nicht mehr aktiv.',offP:'Schreiben Sie an info@ultrapixel.it, wir senden Ihnen einen aktuellen Link.',nf:'Ungültiger Link',nfP:'Bitte prüfen Sie, ob Sie die ganze Adresse aus der E-Mail kopiert haben, oder schreiben Sie an info@ultrapixel.it.',
- confirm:'Mit der Zahlung bestätigen Sie die Bestellung zum Angebot {n}.',priv:'Wir verwenden diese Daten nur für Bestellung und Rechnung.',privL:'Datenschutzhinweise',privU:'https://ultrapixel.it/de/datenschutz/',
+ confirm:'Mit der Zahlung bestätigen Sie die Bestellung ({n}).',priv:'Wir verwenden diese Daten nur für Bestellung und Rechnung.',privL:'Datenschutzhinweise',privU:'https://ultrapixel.it/de/datenschutz/',
  pv:'Testversion: keine echte Zahlung, es wird keine E-Mail gesendet.',pvH:'Kartenzahlung (simuliert)',pvP:'Auf der echten Seite öffnet sich hier die Stripe-Zahlungsseite über {t}. In diesem Test wird die Zahlung nur simuliert.',pvB:'Erfolgreiche Zahlung simulieren',pvX:'Abbrechen und zurück',noPay:'Die Online-Zahlung ist noch nicht aktiv: schreiben Sie an info@ultrapixel.it.'}};
 var UE=['AT','BE','BG','CY','CZ','DE','DK','EE','EL','ES','FI','FR','HR','HU','IE','IT','LT','LU','LV','MT','NL','PL','PT','RO','SE','SI','SK'];
 var ALTRI=['CH','GB','NO','IS','LI','MC','SM','VA','AD','AL','BA','ME','MK','RS','XK','TR','UA','MD','US','CA','MX','BR','AR','CL','AE','SA','QA','IL','MA','TN','EG','ZA','IN','CN','JP','KR','SG','HK','AU','NZ'];
@@ -153,9 +153,10 @@ function eur(x){return new Intl.NumberFormat(LG,{style:'currency',currency:'EUR'
 function call(m,p,b){return fetch(api+p,{method:m,headers:b?{'Content-Type':'application/json'}:{},body:b?JSON.stringify(b):undefined}).then(function(r){return r.json().then(function(j){return{ok:r.ok,st:r.status,j:j}},function(){return{ok:false,st:r.status,j:{}}})})}
 function paesi(){var dn;try{dn=new Intl.DisplayNames([LG],{type:'region'})}catch(e){}
  var a=UE.concat(ALTRI).map(function(c){var n=c;try{n=dn.of(c==='EL'?'GR':c)||c}catch(e){}return[c,n]});a.sort(function(x,y){return x[1].localeCompare(y[1],LG)});return a}
+function rf(){return t(O.auto?'eyebrowA':'eyebrow',{n:O.preventivo})}
 function regime(){if(!O.dati)return'';var p=O.dati.paese;if(p==='IT')return t('r22');if(UE.indexOf(p)>=0)return O.piva_ok?t('rEu'):t('rUn');return t('rEx')}
 function lingue(){var n=document.getElementById('lg');n.innerHTML='';Object.keys(T).forEach(function(l){var b=document.createElement('button');b.textContent=l.toUpperCase();if(l===LG)b.setAttribute('aria-current','true');b.onclick=function(){LG=l;render()};n.appendChild(b)})}
-function riepilogo(){var h='<aside><span class="mi">'+esc(t('sum'))+'</span><h3>'+esc(t('eyebrow',{n:O.preventivo}))+'</h3><ul>';
+function riepilogo(){var h='<aside><span class="mi">'+esc(t('sum'))+'</span><h3>'+esc(rf())+'</h3><ul>';
  O.righe.forEach(function(r){h+='<li><span>'+esc(r.descrizione)+(r.quantita?'<small>'+esc(r.quantita)+'</small>':'')+'</span><span>'+eur(r.importo)+'</span></li>'});
  h+='</ul><div class="tot"><span>'+esc(t('net'))+'</span><span>'+eur(O.netto)+'</span></div>';
  if(O.dati){h+='<div class="tot"><span>'+esc(t('vatL'))+(O.aliquota?' '+Math.round(O.aliquota*100)+'%':'')+'</span><span>'+eur(O.iva)+'</span></div><div class="tot big"><span>'+esc(t(O.stato==='pagato'?'totalP':'total'))+'</span><span>'+eur(O.totale)+'</span></div><p class="reg">'+esc(regime())+'</p>'}
@@ -186,15 +187,15 @@ function pagamento(){var d=O.dati,h='<section class="step"><h2><b>01</b>'+esc(t(
   if(O.carta)h+='<div class="opt"><h3>'+esc(t('cardT'))+'</h3><p>'+esc(t('cardP'))+'</p><button class="go" id="card">'+esc(t('cardB',{t:eur(O.totale)}))+'</button></div>';
   if(O.bonifico)h+='<div class="opt"><h3>'+esc(t('bankT'))+'</h3><p>'+esc(t('bankP'))+'</p><button class="go alt" id="bank">'+esc(t('bankB'))+'</button></div>';
   h+='</div>'}
- return h+'<p class="err" id="err" role="alert"></p><p class="hint" style="margin-top:14px">'+esc(t('confirm',{n:O.preventivo}))+'</p></section>'}
+ return h+'<p class="err" id="err" role="alert"></p><p class="hint" style="margin-top:14px">'+esc(t('confirm',{n:rf()}))+'</p></section>'}
 function render(){document.documentElement.lang=LG;lingue();
  var pv=document.getElementById('prova');pv.hidden=!(O&&O.prova);pv.textContent=t('pv');
  document.getElementById('foot').innerHTML='UltraPixel S.r.l. · Via J. Ressel 3, 34018 San Dorligo della Valle (TS), Italia · info@ultrapixel.it · '+esc(t('priv'))+' <a href="'+t('privU')+'" target="_blank" rel="noopener">'+esc(t('privL'))+'</a>';
  if(!O){document.title=t('nf')+' | UltraPixel';app.innerHTML='<div class="top"><span class="mi">UltraPixel</span><h1>'+esc(t('nf'))+'</h1><p class="lead">'+esc(t('nfP'))+'</p></div>';return}
- document.title=t('eyebrow',{n:O.preventivo})+' · '+t('h1')+' | UltraPixel';
- var top='<div class="top"><span class="mi">'+esc(t('eyebrow',{n:O.preventivo}))+(O.cliente?' · '+esc(O.cliente):'')+'</span><h1>'+esc(t('h1'))+'</h1>',h;
+ document.title=rf()+' · '+t('h1')+' | UltraPixel';
+ var top='<div class="top"><span class="mi">'+esc(rf())+(O.cliente?' · '+esc(O.cliente):'')+'</span><h1>'+esc(t('h1'))+'</h1>',h;
  if(O.stato==='annullato'){app.innerHTML=top.replace(t('h1'),t('off'))+'<p class="lead">'+esc(t('offP'))+'</p></div>';return}
- if(O.stato==='pagato'){app.innerHTML=top+'</div><div class="done"><span class="badge ok">'+esc(t('paidB'))+'</span><p class="big">'+esc(t('paidH'))+'</p><p class="lead">'+esc(t('paidP',{t:eur(O.totale),n:O.preventivo,e:(O.dati||{}).email||''}))+'</p></div>'+riepilogo();return}
+ if(O.stato==='pagato'){app.innerHTML=top+'</div><div class="done"><span class="badge ok">'+esc(t('paidB'))+'</span><p class="big">'+esc(t('paidH'))+'</p><p class="lead">'+esc(t('paidP',{t:eur(O.totale),n:rf(),e:(O.dati||{}).email||''}))+'</p></div>'+riepilogo();return}
  if(vista==='prova'){app.innerHTML=top+'</div><div><section class="step"><h2><b>02</b>'+esc(t('pvH'))+'</h2><p class="lead">'+esc(t('pvP',{t:eur(O.totale)}))+'</p><div class="row"><button class="go" id="pvb">'+esc(t('pvB'))+'</button><button class="lnk" id="pvx">'+esc(t('pvX'))+'</button></div></section></div>'+riepilogo();
   document.getElementById('pvb').onclick=function(){this.disabled=true;call('POST','/carta-prova').then(function(r){if(r.ok)O=r.j;vista='';history.replaceState(null,'',location.pathname);render()})};
   document.getElementById('pvx').onclick=function(){vista='';history.replaceState(null,'',location.pathname);render()};return}
@@ -203,7 +204,7 @@ function render(){document.documentElement.lang=LG;lingue();
  form?legaModulo():legaPagamento()}
 function legaModulo(){var fm=document.getElementById('fm'),d=O.dati||{},g=function(i){return document.getElementById(i)};
  ['piva','ragione','indirizzo','cap','citta','provincia','cf','sdi','pec','referente','email','telefono','email_amm','consegna','note'].forEach(function(k){if(d[k])g(k).value=d[k]});
- var lgP={it:'IT',fr:'FR',de:'DE',en:'IT'}[LG];g('paese').value=d.paese||lgP;if(d.consegna){g('altro').checked=true;g('cons').hidden=false}
+ var lgP={it:'IT',fr:'FR',de:'DE',en:'IT'}[LG];g('paese').value=d.paese||lgP;if(!d.email&&O.email)g('email').value=O.email;if(d.consegna){g('altro').checked=true;g('cons').hidden=false}
  function it(){g('it').hidden=g('paese').value!=='IT'}it();
  g('altro').onchange=function(){g('cons').hidden=!this.checked;if(this.checked)g('consegna').focus()};
  var ult='';function vies(){var p=g('paese').value,v=g('piva').value.trim(),h=g('h-piva');if(!v||p+v===ult)return;ult=p+v;h.className='hint';h.textContent='';

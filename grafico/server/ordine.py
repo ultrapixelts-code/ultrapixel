@@ -39,6 +39,11 @@ def init():
           aliquota real, iva real, totale real, regime text, sessione text, stripe_pi text, scelto_il real, pagato_il real);
         create table if not exists posta(t real, ordine integer, a text, oggetto text, testo text, inviata integer);
         """)
+        for col in ("email text", "auto integer default 0"):
+            try:
+                c.execute("alter table ordine add column " + col)
+            except sqlite3.OperationalError:
+                pass   # già presente
 
 def prova():
     return os.environ.get("ORDINI_PROVA") == "1" and not os.environ.get("STRIPE_SECRET_KEY")
@@ -80,8 +85,16 @@ def regime_iva(paese, piva_ok):
         return .22, "IVA 22% (P.IVA UE non verificata in VIES)"
     return 0.0, "Cessione all'esportazione non imponibile IVA (art. 8 D.P.R. 633/72)"
 
+RIF = {"it": ("preventivo", "n."), "en": ("quote", "ref."), "fr": ("devis", "réf."), "de": ("Angebot", "Nr.")}
+RIGA = {"it": "Ordine etichette", "en": "Label order", "fr": "Commande d'étiquettes", "de": "Etikettenbestellung"}
+TLD = {"it": "it", "fr": "fr", "be": "fr", "de": "de", "at": "de"}
+
+def rif(o, lg="it"):
+    """«preventivo 102449187» se c'è il numero Madiwor, altrimenti «n. UP-0007»."""
+    return f"{RIF[lg][1 if o['auto'] else 0]} {o['preventivo']}"
+
 def causale(o):
-    return f"Preventivo {o['preventivo']}"
+    return f"Ordine {o['preventivo']}" if o["auto"] else rif(o).capitalize()
 
 def _riga(r):
     o = dict(r); o["righe"] = json.loads(o["righe"] or "[]"); o["dati"] = json.loads(o["dati"] or "null")
@@ -96,14 +109,18 @@ def per_token(t):
 
 def pubblico(o):
     b = banca()
-    return {"preventivo": o["preventivo"], "link": o["link"], "cliente": o["cliente"], "lingua": o["lingua"], "righe": o["righe"], "netto": o["netto"],
+    return {"preventivo": o["preventivo"], "auto": bool(o["auto"]), "email": o["email"], "link": o["link"], "cliente": o["cliente"], "lingua": o["lingua"], "righe": o["righe"], "netto": o["netto"],
             "stato": o["stato"], "metodo": o["metodo"], "dati": o["dati"], "piva_ok": bool(o["piva_ok"]), "aliquota": o["aliquota"], "iva": o["iva"],
             "totale": o["totale"], "regime": o["regime"], "carta": carta_attiva(), "bonifico": bool(b),
             "banca": ({**b, "causale": causale(o)} if b and o["dati"] else None), "prova": prova()}
 
 def crea(d):
-    """Nuovo link. d: preventivo, link, cliente, lingua, righe[{descrizione, quantita, importo}]. Restituisce (ordine, errore)."""
-    prev = str(d.get("preventivo") or "").strip()[:40]
+    """Nuovo link: bastano email del cliente e importo senza IVA. Facoltativi: preventivo (n. Madiwor), link, cliente, lingua, righe.
+    Restituisce (ordine, errore)."""
+    email = str(d.get("email") or "").strip().lower()[:120]
+    if not re.fullmatch(r"[^@\s]{1,64}@[^@\s]+\.[A-Za-z]{2,}", email):
+        return None, "email"
+    lg = d.get("lingua") if d.get("lingua") in LINGUE else TLD.get(email.rsplit(".", 1)[-1], "en")
     righe = []
     for r in (d.get("righe") or [])[:30]:
         try:
@@ -113,17 +130,33 @@ def crea(d):
         descr = str(r.get("descrizione") or "").strip()[:300]
         if descr and imp > 0:
             righe.append({"descrizione": descr, "quantita": str(r.get("quantita") or "").strip()[:30], "importo": imp})
+    if not righe:
+        try:
+            imp = round(float(str(d.get("importo", "")).replace(",", ".")), 2)
+        except ValueError:
+            return None, "importo"
+        if not 0 < imp < 1000000:
+            return None, "importo"
+        righe = [{"descrizione": RIGA[lg], "quantita": "", "importo": imp}]
     link = str(d.get("link") or "").strip()
-    if not prev or not righe:
-        return None, "campi"
     if link and not LINK_OK.match(link):
         return None, "link"
-    lg = d.get("lingua") if d.get("lingua") in LINGUE else "it"
+    prev = str(d.get("preventivo") or "").strip()[:40]
     t = secrets.token_urlsafe(18)
     with _L, _db() as c:
-        c.execute("insert into ordine(token,preventivo,link,cliente,lingua,righe,netto,creato) values(?,?,?,?,?,?,?,?)",
-                  (t, prev, link, str(d.get("cliente") or "").strip()[:120], lg, json.dumps(righe, ensure_ascii=False), round(sum(r["importo"] for r in righe), 2), time.time()))
+        if not prev:
+            prev = "UP-%04d" % ((c.execute("select coalesce(max(id),0) from ordine").fetchone()[0]) + 1)
+            auto = 1
+        else:
+            auto = 0
+        c.execute("insert into ordine(token,preventivo,auto,email,link,cliente,lingua,righe,netto,creato) values(?,?,?,?,?,?,?,?,?,?)",
+                  (t, prev, auto, email, link, str(d.get("cliente") or "").strip()[:120], lg, json.dumps(righe, ensure_ascii=False), round(sum(r["importo"] for r in righe), 2), time.time()))
     return per_token(t), None
+
+def invia_link(o, base):
+    """Mail al cliente con il link personale."""
+    lg = o["lingua"]; t = T[lg]
+    _posta(o, o["email"], t["ls"], t["l"].format(p=rif(o, lg), n=eur(o["netto"]), u=f"{base}/ordine/{o['token']}"))
 
 def salva_dati(o, d):
     """Valida e salva i dati di fatturazione, calcola IVA e totale. Restituisce (ordine, errore, campo)."""
@@ -188,20 +221,24 @@ def scheda(o):
          f"Email amministrazione: {x.get('email_amm') or '-'}",
          f"Consegna: {x.get('consegna') or 'stesso indirizzo'}",
          f"Note del cliente: {x.get('note') or '-'}", "",
-         f"Preventivo: {o['preventivo']}" + (f"   {o['link']}" if o["link"] else "")]
+         f"Riferimento: {rif(o)}" + (f"   {o['link']}" if o["link"] else "") + f"   (link mandato a {o['email']})"]
     r += [f"  - {g['descrizione']}" + (f" · {g['quantita']}" if g.get("quantita") else "") + f" · {eur(g['importo'])}" for g in o["righe"]]
     r += [f"Imponibile: {eur(o['netto'])}   IVA: {eur(o['iva'])}   Totale: {eur(o['totale'])}", f"Regime IVA: {o['regime']}"]
     return r
 
-T = {  # mail al cliente
- "it": {"bs": "Dati per il bonifico – preventivo {p}", "b": "Buongiorno,\n\ngrazie per l'ordine del preventivo {p}. Per avviare il lavoro aspettiamo il bonifico anticipato:\n\nImporto: {t}\nIntestatario: {i}\nIBAN: {iban}\n{bic}Causale: {c}\n\nAppena arriva il pagamento ti avvisiamo e mettiamo il lavoro in produzione.\nPuoi sempre pagare con carta da qui: {u}\n\nUltraPixel S.r.l.",
-        "ps": "Pagamento ricevuto – preventivo {p}", "p": "Buongiorno,\n\nabbiamo ricevuto il pagamento di {t} per il preventivo {p}. Grazie: l'ordine è confermato e la fattura ti arriva nei prossimi giorni.\n\nUltraPixel S.r.l."},
- "en": {"bs": "Bank transfer details – quote {p}", "b": "Hello,\n\nthank you for ordering quote {p}. We start the job as soon as we receive the advance bank transfer:\n\nAmount: {t}\nAccount holder: {i}\nIBAN: {iban}\n{bic}Reference: {c}\n\nWe will let you know as soon as the payment arrives and the job goes into production.\nYou can still pay by card here: {u}\n\nUltraPixel S.r.l.",
-        "ps": "Payment received – quote {p}", "p": "Hello,\n\nwe have received your payment of {t} for quote {p}. Thank you: your order is confirmed and the invoice will follow in the next few days.\n\nUltraPixel S.r.l."},
- "fr": {"bs": "Coordonnées pour le virement – devis {p}", "b": "Bonjour,\n\nmerci pour la commande du devis {p}. Nous lançons le travail dès réception du virement anticipé :\n\nMontant : {t}\nTitulaire : {i}\nIBAN : {iban}\n{bic}Référence : {c}\n\nNous vous prévenons dès réception du paiement et le travail part en production.\nVous pouvez toujours payer par carte ici : {u}\n\nUltraPixel S.r.l.",
-        "ps": "Paiement reçu – devis {p}", "p": "Bonjour,\n\nnous avons bien reçu votre paiement de {t} pour le devis {p}. Merci : votre commande est confirmée et la facture vous parviendra dans les prochains jours.\n\nUltraPixel S.r.l."},
- "de": {"bs": "Bankverbindung für die Überweisung – Angebot {p}", "b": "Guten Tag,\n\nvielen Dank für die Bestellung zum Angebot {p}. Wir starten den Auftrag, sobald die Vorauszahlung per Überweisung eingegangen ist:\n\nBetrag: {t}\nKontoinhaber: {i}\nIBAN: {iban}\n{bic}Verwendungszweck: {c}\n\nSobald die Zahlung eingegangen ist, informieren wir Sie und der Auftrag geht in Produktion.\nSie können weiterhin hier mit Karte zahlen: {u}\n\nUltraPixel S.r.l.",
-        "ps": "Zahlung erhalten – Angebot {p}", "p": "Guten Tag,\n\nwir haben Ihre Zahlung von {t} für das Angebot {p} erhalten. Vielen Dank: Ihre Bestellung ist bestätigt, die Rechnung folgt in den nächsten Tagen.\n\nUltraPixel S.r.l."},
+T = {  # mail al cliente ({p} = «preventivo 123» oppure «ordine UP-0007»)
+ "it": {"ls": "Conferma il tuo ordine – UltraPixel", "l": "Buongiorno,\n\nper confermare l'ordine ({p}, {n} + IVA) inserisci i dati della tua azienda e paga da questa pagina:\n\n{u}\n\nBastano due minuti: puoi pagare con carta o con bonifico anticipato. Appena riceviamo il pagamento mettiamo il lavoro in produzione.\n\nUltraPixel S.r.l.",
+        "bs": "Dati per il bonifico – UltraPixel", "b": "Buongiorno,\n\ngrazie per l'ordine ({p}). Per avviare il lavoro aspettiamo il bonifico anticipato:\n\nImporto: {t}\nIntestatario: {i}\nIBAN: {iban}\n{bic}Causale: {c}\n\nAppena arriva il pagamento ti avvisiamo e mettiamo il lavoro in produzione.\nPuoi sempre pagare con carta da qui: {u}\n\nUltraPixel S.r.l.",
+        "ps": "Pagamento ricevuto – UltraPixel", "pg": "Buongiorno,\n\nabbiamo ricevuto il pagamento di {t} ({p}). Grazie: l'ordine è confermato e la fattura ti arriva nei prossimi giorni.\n\nUltraPixel S.r.l."},
+ "en": {"ls": "Confirm your order – UltraPixel", "l": "Hello,\n\nto confirm your order ({p}, {n} + VAT) please enter your company details and pay on this page:\n\n{u}\n\nIt takes two minutes: you can pay by card or by bank transfer in advance. As soon as we receive the payment, the job goes into production.\n\nUltraPixel S.r.l.",
+        "bs": "Bank transfer details – UltraPixel", "b": "Hello,\n\nthank you for your order ({p}). We start the job as soon as we receive the advance bank transfer:\n\nAmount: {t}\nAccount holder: {i}\nIBAN: {iban}\n{bic}Reference: {c}\n\nWe will let you know as soon as the payment arrives and the job goes into production.\nYou can still pay by card here: {u}\n\nUltraPixel S.r.l.",
+        "ps": "Payment received – UltraPixel", "pg": "Hello,\n\nwe have received your payment of {t} ({p}). Thank you: your order is confirmed and the invoice will follow in the next few days.\n\nUltraPixel S.r.l."},
+ "fr": {"ls": "Confirmez votre commande – UltraPixel", "l": "Bonjour,\n\npour confirmer votre commande ({p}, {n} HT), saisissez les coordonnées de votre entreprise et payez sur cette page :\n\n{u}\n\nDeux minutes suffisent : vous pouvez payer par carte ou par virement anticipé. Dès réception du paiement, le travail part en production.\n\nUltraPixel S.r.l.",
+        "bs": "Coordonnées pour le virement – UltraPixel", "b": "Bonjour,\n\nmerci pour votre commande ({p}). Nous lançons le travail dès réception du virement anticipé :\n\nMontant : {t}\nTitulaire : {i}\nIBAN : {iban}\n{bic}Référence : {c}\n\nNous vous prévenons dès réception du paiement et le travail part en production.\nVous pouvez toujours payer par carte ici : {u}\n\nUltraPixel S.r.l.",
+        "ps": "Paiement reçu – UltraPixel", "pg": "Bonjour,\n\nnous avons bien reçu votre paiement de {t} ({p}). Merci : votre commande est confirmée et la facture vous parviendra dans les prochains jours.\n\nUltraPixel S.r.l."},
+ "de": {"ls": "Bestätigen Sie Ihre Bestellung – UltraPixel", "l": "Guten Tag,\n\num Ihre Bestellung zu bestätigen ({p}, {n} zzgl. MwSt.), geben Sie bitte Ihre Firmendaten ein und zahlen Sie auf dieser Seite:\n\n{u}\n\nDas dauert zwei Minuten: Sie können mit Karte oder per Vorkasse-Überweisung zahlen. Sobald die Zahlung eingegangen ist, geht der Auftrag in Produktion.\n\nUltraPixel S.r.l.",
+        "bs": "Bankverbindung für die Überweisung – UltraPixel", "b": "Guten Tag,\n\nvielen Dank für Ihre Bestellung ({p}). Wir starten den Auftrag, sobald die Vorauszahlung per Überweisung eingegangen ist:\n\nBetrag: {t}\nKontoinhaber: {i}\nIBAN: {iban}\n{bic}Verwendungszweck: {c}\n\nSobald die Zahlung eingegangen ist, informieren wir Sie und der Auftrag geht in Produktion.\nSie können weiterhin hier mit Karte zahlen: {u}\n\nUltraPixel S.r.l.",
+        "ps": "Zahlung erhalten – UltraPixel", "pg": "Guten Tag,\n\nwir haben Ihre Zahlung von {t} erhalten ({p}). Vielen Dank: Ihre Bestellung ist bestätigt, die Rechnung folgt in den nächsten Tagen.\n\nUltraPixel S.r.l."},
 }
 
 def scegli_bonifico(o, base):
@@ -213,12 +250,12 @@ def scegli_bonifico(o, base):
     primo = o["stato"] != "bonifico"; o = per_token(o["token"])
     if primo:
         rag = o["dati"]["ragione"]
-        _posta(o, notify_to(), f"Nuovo cliente, in attesa di bonifico {eur(o['totale'])} – {rag} – prev. {o['preventivo']}",
+        _posta(o, notify_to(), f"Nuovo cliente, in attesa di bonifico {eur(o['totale'])} – {rag} – {rif(o)}",
                "\n".join([f"NUOVO CLIENTE – ha scelto il BONIFICO ANTICIPATO ({eur(o['totale'])}, causale «{causale(o)}»).",
                           "Il lavoro parte quando arriva il bonifico: poi segnalo come ricevuto nella pagina interna (/ordini).", ""] + scheda(o)))
         t = T[o["lingua"]]
-        _posta(o, o["dati"]["email"], t["bs"].format(p=o["preventivo"]),
-               t["b"].format(p=o["preventivo"], t=eur(o["totale"]), i=b["intestatario"], iban=b["iban"], bic=(f"BIC: {b['bic']}\n" if b["bic"] else ""), c=causale(o), u=f"{base}/ordine/{o['token']}"))
+        _posta(o, o["dati"]["email"], t["bs"],
+               t["b"].format(p=rif(o, o["lingua"]), t=eur(o["totale"]), i=b["intestatario"], iban=b["iban"], bic=(f"BIC: {b['bic']}\n" if b["bic"] else ""), c=causale(o), u=f"{base}/ordine/{o['token']}"))
     return o
 
 def segna_pagato(o, metodo, pi=""):
@@ -229,10 +266,10 @@ def segna_pagato(o, metodo, pi=""):
         return False
     o = per_token(o["token"]); rag = (o["dati"] or {}).get("ragione", o["cliente"])
     come = {"carta": f"con CARTA (Stripe {pi or o['sessione'] or ''})", "bonifico": "con BONIFICO (segnato come ricevuto)"}[metodo]
-    _posta(o, notify_to(), f"Pagamento ricevuto {eur(o['totale'])} – {rag} – prev. {o['preventivo']}",
+    _posta(o, notify_to(), f"Pagamento ricevuto {eur(o['totale'])} – {rag} – {rif(o)}",
            "\n".join([f"NUOVO CLIENTE – PAGAMENTO RICEVUTO {come}, {time.strftime('%d/%m/%Y %H:%M', time.localtime())}.", "L'ordine è pagato al 100%: il lavoro può partire.", ""] + scheda(o)))
     if o["dati"]:
-        t = T[o["lingua"]]; _posta(o, o["dati"]["email"], t["ps"].format(p=o["preventivo"]), t["p"].format(p=o["preventivo"], t=eur(o["totale"])))
+        t = T[o["lingua"]]; _posta(o, o["dati"]["email"], t["ps"], t["pg"].format(p=rif(o, o["lingua"]), t=eur(o["totale"])))
     return True
 
 def paga_sessione(sessione, pi):
@@ -315,7 +352,7 @@ def registra(app, stripe, ip, admin_sha):
             return jsonify(url=f"/ordine/{t}?carta_prova=1")
         if not os.environ.get("STRIPE_SECRET_KEY"):
             return jsonify(error="non_attivo"), 503
-        nome = {"it": "Preventivo", "en": "Quote", "fr": "Devis", "de": "Angebot"}[o["lingua"]] + f" {o['preventivo']} – UltraPixel"
+        nome = ({"it": "Ordine", "en": "Order", "fr": "Commande", "de": "Bestellung"}[o["lingua"]] + " " + o["preventivo"] if o["auto"] else rif(o, o["lingua"]).capitalize()) + " – UltraPixel"
         try:
             s = stripe("POST", "checkout/sessions", {
                 "mode": "payment", "customer_email": o["dati"]["email"], "client_reference_id": f"ordine-{o['id']}", "locale": o["lingua"],
@@ -364,7 +401,8 @@ def registra(app, stripe, ip, admin_sha):
         interno(); o, err = crea(request.get_json(force=True, silent=True) or {})
         if err:
             return jsonify(error=err), 422
-        return jsonify(ordine=o, url=f"https://{request.host}/ordine/{o['token']}")
+        invia_link(o, "https://" + request.host)
+        return jsonify(ordine=o, url=f"https://{request.host}/ordine/{o['token']}", inviata=account.smtp_ok() and not prova())
 
     @app.post("/api/ordini/<t>/<azione>")
     def ordini_azione(t, azione):

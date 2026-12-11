@@ -28,7 +28,7 @@ button.s{background:transparent;color:var(--ink);min-height:32px;padding:0 10px;
 .tot{display:flex;justify-content:flex-end;gap:16px;align-items:center;margin-top:12px;font-variant-numeric:tabular-nums}
 .tot b{font-size:18px}
 #out{margin-top:14px;padding:14px;border:1px solid var(--ok);background:#EEF6F0;border-radius:2px;display:none;gap:12px;align-items:center;flex-wrap:wrap}
-#out code{font:500 13px "DM Mono",monospace;overflow-wrap:anywhere;flex:1;min-width:240px}
+#out strong{flex-basis:100%}#out code{font:500 13px "DM Mono",monospace;overflow-wrap:anywhere;flex:1;min-width:240px}
 table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font:400 11px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--tgt);padding:8px 10px;border-bottom:1px solid var(--ink)}
 td{padding:10px;border-bottom:1px solid var(--hair);vertical-align:top}td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .b{display:inline-block;font:500 11px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border:1px solid currentColor;border-radius:2px;white-space:nowrap}
@@ -46,25 +46,20 @@ details{margin-top:6px;font-size:13px;color:var(--gra)}details pre{white-space:p
 <main>
 <div id="gate" class="card"><h1>Accesso</h1><p>Pagina interna UltraPixel.</p><form id="gf"><div class="f"><label for="k">Chiave</label><input id="k" type="password" autocomplete="current-password"></div><p class="err" id="ge"></p><button>Entra</button></form></div>
 <div id="in" hidden>
-<h1>Link di pagamento</h1><p>Per ogni preventivo accettato da un cliente nuovo: crea il link, mandalo al cliente. Lui inserisce i dati e paga il 100% in anticipo.</p>
+<h1>Link di pagamento</h1><p>Scrivi la mail del cliente e l’importo: il link gli arriva subito per mail. Lui inserisce i suoi dati e paga il 100% in anticipo.</p>
 <div id="stato"></div>
-<h2>Nuovo link</h2>
-<form id="nf" class="card">
-<div class="g">
- <div class="f c3"><label for="prev">N. preventivo Madiwor</label><input id="prev" required></div>
- <div class="f c7"><label for="link">Link del preventivo (Madiwor → Actions → Share)</label><input id="link" placeholder="https://ultrapixel.madiwor.net/F/…"></div>
- <div class="f c2"><label for="lingua">Lingua</label><select id="lingua"><option value="it">Italiano</option><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option></select></div>
- <div class="f c6"><label for="cliente">Cliente (come lo conosciamo)</label><input id="cliente"></div>
+<form id="nf" class="card" style="margin-top:18px">
+<div class="g" style="align-items:end">
+ <div class="f c5"><label for="email">Email del cliente</label><input id="email" type="email" required autocomplete="off"></div>
+ <div class="f c3"><label for="importo">Importo senza IVA (€)</label><input id="importo" inputmode="decimal" required autocomplete="off"></div>
+ <div class="f c4"><button id="vai">Invia il link al cliente</button></div>
 </div>
-<p style="margin:16px 0 8px;font-size:12px">Righe del preventivo: importo totale della riga, senza IVA. Spedizione e impianti su righe a parte.</p>
-<div id="righe"></div>
-<button type="button" class="s" id="piu">+ Riga</button>
-<div class="tot"><span class="note">L’IVA si calcola da sola in base al paese e alla partita IVA del cliente.</span><span>Imponibile</span><b id="tot">0,00 €</b><button>Crea il link</button></div>
+<p class="note" style="margin:10px 0 0">L’IVA si calcola da sola in base al paese e alla partita IVA del cliente.</p>
 <p class="err" id="ne"></p>
-<div id="out"><code id="url"></code><button type="button" class="s" id="copia">Copia il link</button><a id="apri" target="_blank" rel="noopener">Apri</a></div>
+<div id="out"><strong id="esito"></strong><code id="url"></code><button type="button" class="s" id="copia">Copia il link</button></div>
 </form>
 <h2>Link creati</h2>
-<div class="card" style="padding:0 8px"><table><thead><tr><th>Preventivo</th><th>Cliente</th><th>Stato</th><th style="text-align:right">Totale</th><th>Azioni</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="card" style="padding:0 8px"><table><thead><tr><th>Rif.</th><th>Cliente</th><th>Stato</th><th style="text-align:right">Totale</th><th>Azioni</th></tr></thead><tbody id="tb"></tbody></table></div>
 <div id="posta"></div>
 </div>
 </main>
@@ -76,10 +71,6 @@ function eur(x){return new Intl.NumberFormat('it',{style:'currency',currency:'EU
 function data(t){return t?new Date(t*1000).toLocaleString('it',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):''}
 function call(m,p,b){return fetch('/api/ordini'+p,{method:m,headers:{'X-Key':K,'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}},function(){return{ok:false,j:{}}})})}
 function num(v){v=String(v).replace(/[^0-9.,]/g,'');if(v.indexOf(',')>=0)v=v.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(v))v=v.replace(/\./g,'');return parseFloat(v)||0}
-function riga(){var d=document.createElement('div');d.className='riga';d.innerHTML='<input placeholder="Descrizione (es. Etichette 100x60 Epique, CMYK + oro a caldo)" aria-label="Descrizione"><input placeholder="Quantità (es. 5.000 pz)" aria-label="Quantità"><input placeholder="Importo €" inputmode="decimal" aria-label="Importo"><button type="button" class="s x" aria-label="Togli riga">×</button>';
- d.lastChild.onclick=function(){d.remove();tot()};d.children[2].oninput=tot;$('righe').appendChild(d)}
-function righe(){return [].map.call($('righe').children,function(d){return{descrizione:d.children[0].value,quantita:d.children[1].value,importo:num(d.children[2].value)}})}
-function tot(){$('tot').textContent=eur(righe().reduce(function(a,r){return a+r.importo},0))}
 function scheda(o){var x=o.dati;if(!x)return'';return'<details><summary>Dati del cliente</summary><pre>'+esc([x.ragione,x.paese+' '+x.piva+(x.paese==='IT'?'':(o.piva_ok?' (VIES ok)':' (VIES non verificata)')),x.indirizzo+', '+x.cap+' '+x.citta+(x.provincia?' ('+x.provincia+')':''),'SDI: '+(x.sdi||'-')+'   PEC: '+(x.pec||'-')+'   CF: '+(x.cf||'-'),x.referente+' · '+x.email+' · '+(x.telefono||'-'),'Amministrazione: '+(x.email_amm||'-'),'Consegna: '+(x.consegna||'stesso indirizzo'),'Note: '+(x.note||'-'),'Regime IVA: '+o.regime].join('\n'))+'</pre></details>'}
 function carica(){return call('GET','').then(function(r){if(!r.ok){K='';try{sessionStorage.removeItem('up_ordini')}catch(e){}$('gate').hidden=false;$('in').hidden=true;$('esci').hidden=true;return false}
  var j=r.j;$('gate').hidden=true;$('in').hidden=false;$('esci').hidden=false;
@@ -87,9 +78,9 @@ function carica(){return call('GET','').then(function(r){if(!r.ok){K='';try{sess
  if(!j.bonifico)av.push('Bonifico non offerto: manca l’IBAN nelle impostazioni del servizio.');
  $('stato').innerHTML=(av.length?'<p class="avviso">'+av.map(esc).join('<br>')+'</p>':'')+'<p class="note">Dati e avvisi di pagamento arrivano a: '+esc(j.notify)+'</p>';
  $('tb').innerHTML=j.ordini.map(function(o){var u=location.origin+'/ordine/'+o.token,st={aperto:o.dati?'Dati inseriti':'Link non usato',bonifico:'Attesa bonifico',pagato:'Pagato'+(o.metodo?' · '+o.metodo:''),annullato:'Annullato'}[o.stato];
-  return'<tr><td><strong>'+esc(o.preventivo)+'</strong><br><span class="note">'+data(o.creato)+'</span></td><td>'+esc((o.dati||{}).ragione||o.cliente||'—')+scheda(o)+'</td><td><span class="b '+o.stato+'">'+esc(st)+'</span>'+(o.pagato_il?'<br><span class="note">'+data(o.pagato_il)+'</span>':'')+'</td><td class="n">'+(o.dati?'<strong>'+eur(o.totale)+'</strong><br><span class="note">netto '+eur(o.netto)+'</span>':eur(o.netto)+'<br><span class="note">+ IVA</span>')+'</td><td><div class="az"><button class="s" data-c="'+esc(u)+'">Copia link</button>'+
+  return'<tr><td><strong>'+esc(o.preventivo)+'</strong><br><span class="note">'+data(o.creato)+'</span></td><td>'+esc((o.dati||{}).ragione||o.cliente||o.email||'—')+((o.dati||{}).ragione&&o.email?'<br><span class="note">'+esc(o.email)+'</span>':'')+scheda(o)+'</td><td><span class="b '+o.stato+'">'+esc(st)+'</span>'+(o.pagato_il?'<br><span class="note">'+data(o.pagato_il)+'</span>':'')+'</td><td class="n">'+(o.dati?'<strong>'+eur(o.totale)+'</strong><br><span class="note">netto '+eur(o.netto)+'</span>':eur(o.netto)+'<br><span class="note">+ IVA</span>')+'</td><td><div class="az"><button class="s" data-c="'+esc(u)+'">Copia link</button>'+
    (o.dati&&o.stato!=='pagato'&&o.stato!=='annullato'?'<button class="s" data-a="ricevuto" data-t="'+o.token+'" data-q="Confermi che il bonifico di '+esc(eur(o.totale))+' è arrivato? Il cliente riceve la mail di pagamento ricevuto.">Bonifico arrivato</button>':'')+
-   (o.stato!=='pagato'&&o.stato!=='annullato'?'<button class="s x" data-a="annulla" data-t="'+o.token+'" data-q="Annullare il link del preventivo '+esc(o.preventivo)+'? Il cliente non potrà più usarlo.">Annulla</button>':'')+'</div></td></tr>'}).join('')||'<tr><td colspan="5" class="note">Ancora nessun link.</td></tr>';
+   (o.stato!=='pagato'&&o.stato!=='annullato'?'<button class="s x" data-a="annulla" data-t="'+o.token+'" data-q="Annullare il link '+esc(o.preventivo)+'? Il cliente non potrà più usarlo.">Annulla</button>':'')+'</div></td></tr>'}).join('')||'<tr><td colspan="5" class="note">Ancora nessun link.</td></tr>';
  $('posta').innerHTML=j.posta&&j.posta.length?'<h2>Mail che partirebbero (solo in prova)</h2>'+j.posta.map(function(m){return'<details class="card" style="margin-bottom:8px"><summary><strong>'+esc(m.oggetto)+'</strong> → '+esc(m.a)+' · '+data(m.t)+'</summary><pre>'+esc(m.testo)+'</pre></details>'}).join(''):'';
  return true})}
 var attesa=null;
@@ -99,10 +90,10 @@ document.addEventListener('click',function(e){var b=e.target.closest('button');i
   attesa=null;b.disabled=true;call('POST','/'+b.dataset.t+'/'+b.dataset.a).then(carica)}});
 $('gf').onsubmit=function(e){e.preventDefault();K=$('k').value;carica().then(function(ok){if(ok){try{sessionStorage.setItem('up_ordini',K)}catch(x){}}else $('ge').textContent='Chiave non valida.'})};
 $('esci').onclick=function(){K='';try{sessionStorage.removeItem('up_ordini')}catch(x){}location.reload()};
-$('piu').onclick=riga;riga();
-$('nf').onsubmit=function(e){e.preventDefault();$('ne').textContent='';call('POST','',{preventivo:$('prev').value,link:$('link').value,cliente:$('cliente').value,lingua:$('lingua').value,righe:righe()}).then(function(r){
- if(!r.ok){$('ne').textContent={campi:'Servono il numero del preventivo e almeno una riga con descrizione e importo.',link:'Il link deve essere quello di Madiwor (https://ultrapixel.madiwor.net/…).',importo:'Controlla gli importi.'}[r.j.error]||'Non riuscito: riprova.';return}
- $('out').style.display='flex';$('url').textContent=r.j.url;$('apri').href=r.j.url;$('copia').dataset.c=r.j.url;$('prev').value=$('link').value=$('cliente').value='';$('righe').innerHTML='';riga();tot();carica()})};
+$('nf').onsubmit=function(e){e.preventDefault();var b=$('vai');$('ne').textContent='';$('out').style.display='none';b.disabled=true;
+ call('POST','',{email:$('email').value,importo:num($('importo').value)}).then(function(r){b.disabled=false;
+ if(!r.ok){$('ne').textContent={email:'Controlla la mail del cliente.',importo:'Controlla l’importo.'}[r.j.error]||'Non riuscito: riprova.';return}
+ $('out').style.display='flex';$('esito').textContent=(r.j.inviata?'Link inviato a ':'Link creato per ')+r.j.ordine.email+' · '+eur(r.j.ordine.netto)+' + IVA';$('url').textContent=r.j.url;$('copia').dataset.c=r.j.url;$('email').value=$('importo').value='';carica()})};
 if(K)carica();
 })();
 </script>
