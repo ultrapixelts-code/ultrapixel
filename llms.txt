@@ -1,6 +1,6 @@
 # UltraPixel
 
-> UltraPixel is a manufacturer of premium and technical self-adhesive labels based in Trieste, Italy, serving brands across Europe.
+> UltraPixel is a manufacturer of premium and technical self-adhesive labels based in Trieste, Italy, supplying brands and manufacturers across Europe from short runs to very large volumes.
 
 UltraPixel Srl (VAT IT01240410322) was founded in 2013. It designs, prints and finishes self-adhesive labels in Trieste, Italy, for brands, wineries, manufacturers, agents and distributors in Italy and across Europe.
 
@@ -41,6 +41,7 @@ UltraPixel also designs labels from scratch. Its AI label studio (studio.ultrapi
 - [Variable-data labels: codes, numbering and QR](https://ultrapixel-homepage.onrender.com/etichette-dati-variabili/) / [Variable-data labels: codes, numbering and QR (English)](https://ultrapixel-homepage.onrender.com/en/variable-data-labels/)
 - [Multilayer and booklet labels](https://ultrapixel-homepage.onrender.com/etichette-multistrato-booklet/) / [Multilayer and booklet labels (English)](https://ultrapixel-homepage.onrender.com/en/multilayer-booklet-labels/)
 - [Self-adhesive label manufacturer in Italy, delivering across Europe](https://ultrapixel-homepage.onrender.com/produttore-etichette-italia/) / [Self-adhesive label manufacturer in Italy, delivering across Europe (English)](https://ultrapixel-homepage.onrender.com/en/label-manufacturer-italy/)
+- [Industrial label supply: from short runs to very large volumes](https://ultrapixel-homepage.onrender.com/fornitura-etichette-industriale/) / [Industrial label supply: from short runs to very large volumes (English)](https://ultrapixel-homepage.onrender.com/en/industrial-label-supply/)
 
 ## Tools
 

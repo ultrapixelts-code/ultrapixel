@@ -50,7 +50,7 @@
     "founded": "2013",
     "locality": "San Dorligo della Valle",
     "country": "IT",
-    "description": "UltraPixel is a manufacturer of premium and technical self-adhesive labels based in Trieste, Italy, serving brands across Europe.",
+    "description": "UltraPixel is a manufacturer of premium and technical self-adhesive labels based in Trieste, Italy, supplying brands and manufacturers across Europe from short runs to very large volumes.",
     "vatID": "IT01240410322",
     "street": "Via J. Ressel 3",
     "postalCode": "34018",
@@ -276,7 +276,7 @@
     "position": {
       "eyebrow": "From Trieste to Europe",
       "h2": "Made in Trieste. Delivered across Europe.",
-      "p": "UltraPixel produces premium and technical self-adhesive labels for brands across Europe, combining digital printing, special finishing, colour control and flexible production.",
+      "p": "UltraPixel produces premium and technical self-adhesive labels for brands and manufacturers across Europe, from short runs to very large volumes, combining digital printing, special finishing, colour control and flexible production.",
       "tag": "One production partner. Europe-wide service.",
       "mega": "Trieste → Europe",
       "chain": "Production / Logistics / Service"
@@ -1642,6 +1642,10 @@
       ],
       "links": [
         [
+          "Industrial label supply",
+          "industrial-label-supply/"
+        ],
+        [
           "About UltraPixel",
           "about/"
         ],
@@ -1659,6 +1663,102 @@
       "meta": {
         "title": "Self-adhesive label manufacturer in Italy | UltraPixel",
         "description": "UltraPixel is a manufacturer of premium and technical self-adhesive labels near Trieste, Italy, founded in 2013 and delivering across Europe."
+      }
+    },
+    {
+      "slug": "industrial-label-supply",
+      "sector": "industrial",
+      "h1": "Industrial label supply: from short runs to very large volumes",
+      "lead": "UltraPixel supplies self-adhesive labels to manufacturers and groups under framework agreements: many references, reorders with controlled colour, batch traceability and rolls prepared for automatic labelling lines.",
+      "cap": [
+        "From short runs to very large volumes",
+        "Framework agreements with agreed prices",
+        "Many references and versions managed together",
+        "Colour measured and controlled on every reorder",
+        "Batch traceability from material to finished roll",
+        "Variable data, codes and numbering"
+      ],
+      "apps": [
+        "Food and beverage producers",
+        "Cosmetics and nutraceuticals",
+        "Pharma",
+        "Industrial and chemical",
+        "Groups with many brands and references"
+      ],
+      "mats": [
+        "Papers, films and technical materials",
+        "Material and adhesive proposed for each container and line, with samples"
+      ],
+      "tech": [
+        "Digital printing",
+        "Variable data",
+        "Numbering",
+        "Die-cutting",
+        "Colour measurement and control"
+      ],
+      "faq": [
+        [
+          "What volumes can you supply?",
+          "From short runs to very large volumes. A reference can start as a short run and grow into continuous supply."
+        ],
+        [
+          "Do you work under framework agreements?",
+          "Yes. Prices and specifications are agreed for the references in the agreement, and every order is produced against them."
+        ],
+        [
+          "How do you keep colour consistent between reorders?",
+          "Colour is measured and controlled against the approved reference on every production."
+        ],
+        [
+          "How is production traced?",
+          "Every production batch is traceable from the material used to the finished rolls."
+        ],
+        [
+          "Can you manage a range with many references?",
+          "Yes. References and versions are managed together, including codes and variable data."
+        ],
+        [
+          "Are rolls prepared for automatic labelling lines?",
+          "Yes. Core, outer diameter, winding direction and labels per roll follow your labeller's specification."
+        ],
+        [
+          "Where are you based?",
+          "Production is in Italy, near Trieste. UltraPixel France has an office in Lyon."
+        ]
+      ],
+      "shots": [
+        [
+          "L-27",
+          "Production floor",
+          "c-press-line.webp",
+          ""
+        ],
+        [
+          "L-28",
+          "Finished rolls",
+          "c-rolls.webp",
+          ""
+        ]
+      ],
+      "links": [
+        [
+          "Industrial & Chemical",
+          "industrial-chemical/"
+        ],
+        [
+          "Variable-data labels: codes, numbering and QR",
+          "variable-data-labels/"
+        ],
+        [
+          "About UltraPixel",
+          "about/"
+        ]
+      ],
+      "cta": "quote",
+      "macro": "c-press-line.webp",
+      "meta": {
+        "title": "Industrial label supplier: framework agreements and large volumes | UltraPixel",
+        "description": "Self-adhesive label supply for manufacturers and groups: from short runs to very large volumes, framework agreements, many references, controlled colour and batch traceability."
       }
     }
   ],

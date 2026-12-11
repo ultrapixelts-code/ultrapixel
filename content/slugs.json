@@ -29,7 +29,8 @@
       "contact": "contatti",
       "quote": "prezzo-etichette",
       "samples": "campioni",
-      "partners": "partner"
+      "partners": "partner",
+      "industrial-label-supply": "fornitura-etichette-industriale"
     },
     "blog": {
       "digital-vs-flexo-label-printing": "stampa-etichette-digitale-o-flexo",
@@ -96,7 +97,8 @@
       "quote": "prix-etiquettes",
       "samples": "echantillons",
       "partners": "partenaires",
-      "privacy": "confidentialite"
+      "privacy": "confidentialite",
+      "industrial-label-supply": "fourniture-etiquettes-industrielle"
     },
     "blog": {
       "digital-vs-flexo-label-printing": "impression-etiquettes-numerique-ou-flexo",
@@ -163,7 +165,8 @@
       "quote": "etiketten-preis",
       "samples": "muster",
       "partners": "vertriebspartner",
-      "privacy": "datenschutz"
+      "privacy": "datenschutz",
+      "industrial-label-supply": "etiketten-industrielle-versorgung"
     },
     "blog": {
       "digital-vs-flexo-label-printing": "digital-oder-flexodruck-etiketten",
