@@ -666,7 +666,7 @@ def landing_ml(C, P, x):
     cta = (f'<a class="cta pill" href="{P}samples/">{e(ui["requestSamples"])} ↗</a><a class="cta pill ghost" href="{P}contact/?topic=quote">{e(ui["requestQuote"])} ↗</a>' if x["cta"] == "samples"
            else f'<a class="cta pill" href="{P}contact/?topic=quote">{e(ui["requestQuote"])} ↗</a><a class="cta pill ghost" href="{P}samples/">{e(ui["requestSamples"])} ↗</a>')
     col = lambda t, items: f'<div><span class="mi">{e(t)}</span><ul class="rows">{"".join(f"<li>{e(i)}</li>" for i in items)}</ul></div>'
-    body = (f'<section class="lhero"><div class="say"><span class="mi">{e(sec["title"])} / {e(ui["answer"])}</span><h1 class="h2">{e(x["h1"])}</h1><p class="lead">{e(x["lead"])}</p><div class="ctas">{cta}</div></div>'
+    body = (f'<section class="lhero"><div class="say"><span class="mi">{e(x.get("eyebrow") or sec["title"])} / {e(ui["answer"])}</span><h1 class="h2">{e(x["h1"])}</h1><p class="lead">{e(x["lead"])}</p><div class="ctas">{cta}</div></div>'
             f'<div class="med">{media}</div><div class="motif" aria-hidden="true"></div></section><hr class="spl">'
             f'<section class="sec w"><div class="tri">{col(ui["capability"], x["cap"])}{col(ui["applications"], x["apps"])}{col(ui["materials"], x["mats"])}</div>'
             f'<div style="margin-top:clamp(34px,5vw,70px)"><span class="mi">{e(ui["technologies"])}</span>{tech_links(C, P, x["tech"])}</div></section><hr class="spl">'
