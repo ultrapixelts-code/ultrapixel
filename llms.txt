@@ -43,6 +43,8 @@ UltraPixel also designs labels from scratch. Its AI label studio (studio.ultrapi
 - [Self-adhesive label manufacturer in Italy, delivering across Europe](https://ultrapixel-homepage.onrender.com/produttore-etichette-italia/) / [Self-adhesive label manufacturer in Italy, delivering across Europe (English)](https://ultrapixel-homepage.onrender.com/en/label-manufacturer-italy/)
 - [Industrial label supply: from short runs to very large volumes](https://ultrapixel-homepage.onrender.com/fornitura-etichette-industriale/) / [Industrial label supply: from short runs to very large volumes (English)](https://ultrapixel-homepage.onrender.com/en/industrial-label-supply/)
 - [Blank labels on rolls, from small formats to very large volumes](https://ultrapixel-homepage.onrender.com/etichette-neutre-in-bobina/) / [Blank labels on rolls, from small formats to very large volumes (English)](https://ultrapixel-homepage.onrender.com/en/blank-labels-rolls/)
+- [CLP hazard labels for chemical products](https://ultrapixel-homepage.onrender.com/etichette-prodotti-chimici-clp/) / [CLP hazard labels for chemical products (English)](https://ultrapixel-homepage.onrender.com/en/clp-chemical-labels/)
+- [Barcode labels and logistics labels on rolls](https://ultrapixel-homepage.onrender.com/etichette-codici-a-barre-logistica/) / [Barcode labels and logistics labels on rolls (English)](https://ultrapixel-homepage.onrender.com/en/barcode-logistics-labels/)
 
 ## Tools
 

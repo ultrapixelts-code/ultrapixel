@@ -1897,6 +1897,198 @@
         "title": "Blank labels on rolls: sizes, lanes and cores to specification | UltraPixel",
         "description": "Blank self-adhesive labels on rolls in paper and film, die-cut to size in one or more lanes, with core and labels per roll to specification. Framework agreements, stock and call-off deliveries."
       }
+    },
+    {
+      "slug": "clp-chemical-labels",
+      "sector": "industrial",
+      "h1": "CLP hazard labels for chemical products",
+      "lead": "UltraPixel prints hazard labels for chemical products from the artwork you supply: pictograms with red frame, small text and several languages on technical films, with adhesives chosen for drums, canisters and pails. From short runs to very large volumes, with batches and codes that change on every label.",
+      "cap": [
+        "Hazard pictograms with red frame, black symbol and white background",
+        "Small text and several languages on one label",
+        "A protective film over the print where handling and wear require it.",
+        "Batches, codes and QR codes that change on every label",
+        "Multilayer labels when the text does not fit",
+        "From short runs to very large volumes"
+      ],
+      "apps": [
+        "Drums, canisters and pails",
+        "Detergents and cleaning products",
+        "Lubricants and automotive fluids",
+        "Paints, coatings and building products"
+      ],
+      "mats": [
+        "Films and technical materials",
+        "Adhesives selected for rough, curved or hard-to-stick surfaces",
+        "Options for outdoor and demanding conditions"
+      ],
+      "tech": [
+        "Digital printing",
+        "Variable data",
+        "Lamination",
+        "Die-cutting",
+        "Multilayer / booklet labels"
+      ],
+      "faq": [
+        [
+          "What minimum sizes does CLP set for labels and pictograms?",
+          "They depend on the capacity of the package. Up to 3 litres: label at least 52 × 74 mm if possible, pictograms no smaller than 10 × 10 mm (16 × 16 mm if possible). Over 3 and up to 50 litres: label at least 74 × 105 mm, pictograms at least 23 × 23 mm. Each pictogram covers at least one fifteenth of the label area and never less than 1 cm². The full table is in Annex I, section 1.2.1.4, of Regulation (EC) No 1272/2008."
+        ],
+        [
+          "Do you print hazard and safety content?",
+          "We print the hazard and safety content you supply. Responsibility for the regulatory content stays with you."
+        ],
+        [
+          "Which label material suits drums and canisters?",
+          "It depends on the surface and the conditions. We propose a technical material and adhesive and send samples to test on your containers."
+        ],
+        [
+          "Can a label carry more text than fits?",
+          "Yes, with multilayer labels that open and close."
+        ],
+        [
+          "Can you print QR codes and serial numbers?",
+          "Yes. Variable data, numbering and QR codes can change on every label."
+        ],
+        [
+          "What volumes can you supply?",
+          "From short runs to very large volumes. A reference can start as a short run and grow into continuous supply."
+        ],
+        [
+          "Do you deliver outside Italy?",
+          "Yes, across Europe."
+        ]
+      ],
+      "shots": [
+        [
+          "L-31",
+          "Hazard label on a chemical container",
+          "c-ind-ghs.webp",
+          ""
+        ],
+        [
+          "L-32",
+          "Label on a canister",
+          "c-ind-canister.webp",
+          ""
+        ]
+      ],
+      "links": [
+        [
+          "Industrial & Chemical",
+          "industrial-chemical/"
+        ],
+        [
+          "Multilayer and booklet labels",
+          "multilayer-booklet-labels/"
+        ],
+        [
+          "Industrial label supply",
+          "industrial-label-supply/"
+        ]
+      ],
+      "cta": "quote",
+      "macro": "c-ind-ghs.webp",
+      "meta": {
+        "title": "CLP hazard labels for chemical products: drums, canisters, pails | UltraPixel",
+        "description": "Hazard labels for chemical products printed from your artwork on technical films: pictograms, small multilingual text, batches and codes. Adhesives chosen for drums, canisters and pails."
+      }
+    },
+    {
+      "slug": "barcode-logistics-labels",
+      "sector": "industrial",
+      "eyebrow": "Barcodes and logistics",
+      "h1": "Barcode labels and logistics labels on rolls",
+      "lead": "UltraPixel prints labels with EAN barcodes, QR codes, serial numbers and batches, fixed or changing on every label, and supplies the same formats as blank labels on rolls. Rolls are prepared to the specification of your printer or labeller, from short runs to very large volumes.",
+      "cap": [
+        "EAN barcodes and QR codes printed on the label",
+        "Codes, serials and batches that change on every label",
+        "Sequential numbering",
+        "Printed and blank labels on rolls",
+        "Core, outer diameter and labels per roll to your specification",
+        "Millions of labels a day"
+      ],
+      "apps": [
+        "Product barcodes for retail",
+        "Logistics and warehouse labels",
+        "Equipment and component identification",
+        "Traceability"
+      ],
+      "mats": [
+        "Uncoated and coated papers",
+        "White and clear films",
+        "Adhesive chosen for the surface and the conditions"
+      ],
+      "tech": [
+        "Digital printing",
+        "Variable data",
+        "Numbering",
+        "Die-cutting"
+      ],
+      "faq": [
+        [
+          "Can each label carry a different barcode or QR code?",
+          "Yes. Barcodes, QR codes and serial numbers can change on every label."
+        ],
+        [
+          "Can you print the same EAN code on a whole run?",
+          "Yes. A fixed code is part of the artwork and is printed with it."
+        ],
+        [
+          "What file do you need?",
+          "A data file with one row per label, together with the artwork. Tell us what changes and we confirm the format."
+        ],
+        [
+          "Do you also supply blank labels?",
+          "Yes. Blank labels on rolls as well as printed ones."
+        ],
+        [
+          "Which cores and roll sizes do you supply?",
+          "Core, outer diameter, winding direction and labels per roll follow the specification of your printer or labeller, including small rolls."
+        ],
+        [
+          "What volumes can you supply?",
+          "From short runs to very large volumes. A reference can start as a short run and grow into continuous supply."
+        ],
+        [
+          "Do you deliver outside Italy?",
+          "Yes, across Europe."
+        ]
+      ],
+      "shots": [
+        [
+          "L-33",
+          "Numbering, macro",
+          "c-serial.webp",
+          ""
+        ],
+        [
+          "L-34",
+          "QR code on a technical label",
+          "c-ind-plate.webp",
+          ""
+        ]
+      ],
+      "links": [
+        [
+          "Blank labels on rolls",
+          "blank-labels-rolls/"
+        ],
+        [
+          "Variable-data labels: codes, numbering and QR",
+          "variable-data-labels/"
+        ],
+        [
+          "Industrial label supply",
+          "industrial-label-supply/"
+        ]
+      ],
+      "cta": "quote",
+      "macro": "c-serial.webp",
+      "meta": {
+        "title": "Barcode labels and logistics labels on rolls: EAN, QR, serials | UltraPixel",
+        "description": "Labels with EAN barcodes, QR codes, serial numbers and batches, fixed or variable, and blank labels on rolls. Core and labels per roll to specification, from short runs to very large volumes."
+      }
     }
   ],
   "work": {
