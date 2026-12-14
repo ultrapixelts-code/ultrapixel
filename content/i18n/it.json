@@ -1182,9 +1182,7 @@
  "Label on a canister": "Etichetta su una tanica",
  "Blank and thermal labels on rolls, from small formats to very large volumes": "Etichette neutre e termiche in bobina, dai piccoli formati ai grandissimi volumi",
  "UltraPixel produces blank and thermal self-adhesive labels on rolls: die-cut to your size, in one or more lanes, on the core and with the labels per roll that your printer or labeller needs. Supplied under framework agreements, with stock and call-off deliveries.": "UltraPixel produce etichette autoadesive neutre e termiche in bobina: fustellate nel vostro formato, a una o più piste, sull'anima e con le etichette per bobina richieste dalla vostra stampante o etichettatrice. Fornite con contratti quadro, scorta a magazzino e consegne a chiamata.",
- "Thermal labels for thermal printers": "Etichette termiche per stampanti termiche",
  "Do you supply thermal labels?": "Fornite etichette termiche?",
- "Yes. We supply thermal labels on rolls. Tell us the printer model and whether it uses a ribbon, and we propose the right material.": "Sì. Forniamo etichette termiche in bobina. Diteci il modello della stampante e se usa il nastro, e vi proponiamo il materiale adatto.",
  "Blank and thermal labels on rolls: sizes, lanes and cores to specification | UltraPixel": "Etichette neutre e termiche in bobina: formati, piste e anime su specifica | UltraPixel",
  "Blank and thermal self-adhesive labels on rolls, die-cut to size in one or more lanes, with core and labels per roll to specification. Framework agreements, stock and call-off deliveries.": "Etichette autoadesive neutre e termiche in bobina, fustellate su misura a una o più piste, con anima ed etichette per bobina su specifica. Contratti quadro, scorta e consegne a chiamata.",
  "Labels for private-label products: many brands, one production": "Etichette per prodotti private label: tanti marchi, una sola produzione",
@@ -1204,5 +1202,8 @@
  "Yes. Codes and texts change by version and, with variable data, on every label.": "Sì. Codici e testi cambiano per versione e, con i dati variabili, su ogni etichetta.",
  "Labels for private-label products": "Etichette per prodotti private label",
  "Labels for private-label products: many versions in one order | UltraPixel": "Etichette per prodotti private label: tante versioni in un ordine | UltraPixel",
- "Labels for manufacturers and co-packers producing for several brands: many versions of the same format in one order, artwork changes without plates, consistent colour, from short runs to very large volumes.": "Etichette per produttori e terzisti che lavorano per più marchi: tante versioni dello stesso formato in un ordine, cambi di grafica senza lastre, colore costante, dalle piccole tirature ai grandissimi volumi."
+ "Labels for manufacturers and co-packers producing for several brands: many versions of the same format in one order, artwork changes without plates, consistent colour, from short runs to very large volumes.": "Etichette per produttori e terzisti che lavorano per più marchi: tante versioni dello stesso formato in un ordine, cambi di grafica senza lastre, colore costante, dalle piccole tirature ai grandissimi volumi.",
+ "Direct thermal and thermal transfer labels": "Etichette termiche dirette e a trasferimento termico",
+ "Yes. We supply both direct thermal labels and thermal transfer labels on rolls. Tell us the printer model and we propose the right material.": "Sì. Forniamo sia etichette termiche dirette sia etichette a trasferimento termico, in bobina. Diteci il modello della stampante e vi proponiamo il materiale adatto.",
+ "Direct thermal papers and materials for thermal transfer": "Carte termiche dirette e materiali per trasferimento termico"
 }

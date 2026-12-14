@@ -1161,9 +1161,7 @@
  "Label on a canister": "Etikett auf einem Kanister",
  "Blank and thermal labels on rolls, from small formats to very large volumes": "Blanko- und Thermoetiketten auf Rolle, von kleinen Formaten bis zu sehr großen Mengen",
  "UltraPixel produces blank and thermal self-adhesive labels on rolls: die-cut to your size, in one or more lanes, on the core and with the labels per roll that your printer or labeller needs. Supplied under framework agreements, with stock and call-off deliveries.": "UltraPixel produziert Blanko- und Thermo-Haftetiketten auf Rolle: in Ihrem Format gestanzt, ein- oder mehrbahnig, auf dem Kern und mit der Etikettenzahl pro Rolle, die Ihr Drucker oder Ihre Etikettieranlage benötigt. Geliefert im Rahmen von Rahmenverträgen, mit Lagerhaltung und Abruflieferungen.",
- "Thermal labels for thermal printers": "Thermoetiketten für Thermodrucker",
  "Do you supply thermal labels?": "Liefern Sie Thermoetiketten?",
- "Yes. We supply thermal labels on rolls. Tell us the printer model and whether it uses a ribbon, and we propose the right material.": "Ja. Wir liefern Thermoetiketten auf Rolle. Nennen Sie uns das Druckermodell und ob es ein Farbband verwendet, und wir schlagen das passende Material vor.",
  "Blank and thermal labels on rolls: sizes, lanes and cores to specification | UltraPixel": "Blanko- und Thermoetiketten auf Rolle: Formate, Bahnen und Kerne nach Vorgabe | UltraPixel",
  "Blank and thermal self-adhesive labels on rolls, die-cut to size in one or more lanes, with core and labels per roll to specification. Framework agreements, stock and call-off deliveries.": "Blanko- und Thermo-Haftetiketten auf Rolle, nach Maß gestanzt, ein- oder mehrbahnig, mit Kern und Etiketten pro Rolle nach Vorgabe. Rahmenverträge, Lagerhaltung und Abruflieferungen.",
  "Labels for private-label products: many brands, one production": "Etiketten für Handelsmarken: viele Marken, eine Produktion",
@@ -1183,5 +1181,8 @@
  "Yes. Codes and texts change by version and, with variable data, on every label.": "Ja. Codes und Texte wechseln je Variante und, mit variablen Daten, auf jedem Etikett.",
  "Labels for private-label products": "Etiketten für Handelsmarken",
  "Labels for private-label products: many versions in one order | UltraPixel": "Etiketten für Handelsmarken: viele Varianten in einem Auftrag | UltraPixel",
- "Labels for manufacturers and co-packers producing for several brands: many versions of the same format in one order, artwork changes without plates, consistent colour, from short runs to very large volumes.": "Etiketten für Hersteller und Lohnabfüller, die für mehrere Marken produzieren: viele Varianten desselben Formats in einem Auftrag, Motivwechsel ohne Druckplatten, konstante Farbe, von Kleinauflagen bis zu sehr großen Mengen."
+ "Labels for manufacturers and co-packers producing for several brands: many versions of the same format in one order, artwork changes without plates, consistent colour, from short runs to very large volumes.": "Etiketten für Hersteller und Lohnabfüller, die für mehrere Marken produzieren: viele Varianten desselben Formats in einem Auftrag, Motivwechsel ohne Druckplatten, konstante Farbe, von Kleinauflagen bis zu sehr großen Mengen.",
+ "Direct thermal and thermal transfer labels": "Thermodirekt- und Thermotransferetiketten",
+ "Yes. We supply both direct thermal labels and thermal transfer labels on rolls. Tell us the printer model and we propose the right material.": "Ja. Wir liefern sowohl Thermodirekt- als auch Thermotransferetiketten auf Rolle. Nennen Sie uns das Druckermodell und wir schlagen das passende Material vor.",
+ "Direct thermal papers and materials for thermal transfer": "Thermodirektpapiere und Materialien für Thermotransfer"
 }

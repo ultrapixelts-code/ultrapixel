@@ -1804,7 +1804,7 @@
       "lead": "UltraPixel produces blank and thermal self-adhesive labels on rolls: die-cut to your size, in one or more lanes, on the core and with the labels per roll that your printer or labeller needs. Supplied under framework agreements, with stock and call-off deliveries.",
       "cap": [
         "Blank labels die-cut to your size, including small formats",
-        "Thermal labels for thermal printers",
+        "Direct thermal and thermal transfer labels",
         "One or more lanes across the roll",
         "Core, outer diameter and labels per roll to your specification",
         "Small rolls rewound on request",
@@ -1819,6 +1819,7 @@
         "Food and beverage producers"
       ],
       "mats": [
+        "Direct thermal papers and materials for thermal transfer",
         "Uncoated and coated papers",
         "White and clear films",
         "Adhesive chosen for the surface and the conditions"
@@ -1829,7 +1830,7 @@
       "faq": [
         [
           "Do you supply thermal labels?",
-          "Yes. We supply thermal labels on rolls. Tell us the printer model and whether it uses a ribbon, and we propose the right material."
+          "Yes. We supply both direct thermal labels and thermal transfer labels on rolls. Tell us the printer model and we propose the right material."
         ],
         [
           "Which sizes can you make?",
