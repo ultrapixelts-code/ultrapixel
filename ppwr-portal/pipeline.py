@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
+import avery_data
 import i18n
 from errors import MaterialDataError, MaterialNotFoundError
 from parse_scheda import parse_scheda
@@ -100,6 +101,26 @@ def fedrigoni_compliance(mat, lang="it"):
         "pops": L["fedrigoni_pops"],
         "fonti": f"{FEDRIGONI_COMPLIANCE_SOURCE}; {FEDRIGONI_RECYCLABILITY_SOURCE}",
         "_pfas_missing": pfas_missing,
+    }
+
+
+def avery_compliance(mat, lang="it"):
+    """Dichiarazioni dalla lettera Avery Dennison (art. 16) per i materiali Fasson."""
+    source = str(mat.get("fonte") or "").lower()
+    if "fasson" not in source and "avery" not in source:
+        return None
+    L = i18n.DOC[i18n.normalize_lang(lang)]
+    codes = set(re.findall(r"[A-Z]{2}\d{3}", str(mat.get("id_materiale") or "").upper()))
+    in_annex = bool(codes & avery_data.PFAS_ANNEX_CODES)
+    return {
+        "identificazione": L["avery_identificazione"],
+        "riciclabilita": L["avery_riciclabilita"],
+        "liner": L["avery_liner"],
+        "pfas": L["avery_pfas_annex"] if in_annex else L["avery_pfas_ok"],
+        "metalli_pesanti": L["avery_metalli"],
+        "pops": L["avery_pops"],
+        "fonti": avery_data.SOURCE,
+        "_pfas_missing": in_annex,
     }
 
 
@@ -347,7 +368,8 @@ def run(scheda_path, output_path, materiali_path=None, ui_lang="it"):
         adesivo = clean_provisional_label(mat["adesivo_tipo"]) or "n.d."
     tipo_is_missing = is_missing(materiale_tipo)
     adesivo_is_missing = is_missing(adesivo)
-    conformita = fedrigoni_compliance(mat, lang=doc_lang) or missing_compliance(doc_lang)
+    conformita = (fedrigoni_compliance(mat, lang=doc_lang) or avery_compliance(mat, lang=doc_lang)
+                  or missing_compliance(doc_lang))
 
     hot_foil_notes = []
     attestation_notes = []

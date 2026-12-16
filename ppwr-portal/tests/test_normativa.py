@@ -57,8 +57,8 @@ class NormativaTests(unittest.TestCase):
     def test_catalog_counts(self):
         mats = load_materiali(MATERIALS)
         self.assertEqual(len(mats), 70)
-        self.assertEqual(sum(m["is_example"] == "true" for m in mats.values()), 60)
-        self.assertEqual(sum(m["is_example"] == "false" for m in mats.values()), 10)
+        self.assertEqual(sum(m["is_example"] == "true" for m in mats.values()), 58)
+        self.assertEqual(sum(m["is_example"] == "false" for m in mats.values()), 12)
 
     def test_example_material_prints_no_invented_numbers(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -100,7 +100,29 @@ class NormativaTests(unittest.TestCase):
         self.assertIn("12/08/2026", text)
         self.assertIn("50 ppm", text)
         self.assertIn("100 mg/kg", text)
+        self.assertIn("art. 5(4)", low)
         self.assertIn("intero sistema", text)
+
+    def test_fasson_sheet_uses_avery_letter_and_real_weights(self):
+        mats = load_materiali(MATERIALS)
+        for code, front in (("AU266", "115"), ("AA335", "95")):
+            self.assertEqual(mats[code]["is_example"], "false")
+            self.assertEqual(mats[code]["grammatura_frontale_gmq"], front)
+        with tempfile.TemporaryDirectory() as tmp:
+            data, text = generate(tmp, dict(mats["AU266"]), parsed("AU266"))
+        rows = {c: v for c, v, _ in data["pesi"]}
+        self.assertEqual(rows["Materiale frontale"], "1.1500")   # 100x100 mm x 115 g/m2
+        self.assertEqual(rows["Adesivo"], "n.d.")                # grammatura adesivo non pubblicata
+        self.assertFalse(data["_unvalidated"])
+        self.assertIn("Avery Dennison", text)
+        self.assertIn("art. 5(4)", text.lower())
+
+    def test_avery_pfas_annex_code_is_flagged(self):
+        from pipeline import avery_compliance
+        flagged = avery_compliance(row(id_materiale="AF188", fonte="Madiwor · FASSON ·"))
+        clean = avery_compliance(row(id_materiale="AU266", fonte="Avery Dennison PDS AU266"))
+        self.assertTrue(flagged["_pfas_missing"])
+        self.assertFalse(clean["_pfas_missing"])
 
     def test_french_sheet_has_responsibility_note(self):
         mat = row(fonte="Fedrigoni - scheda tecnica TEST (01/01/2026)")

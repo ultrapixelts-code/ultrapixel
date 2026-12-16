@@ -277,6 +277,28 @@ DOC = {
         "pct_unvalidated": "n.d. — dati del materiale non ancora validati",
         "metodo_hot_foil_nd": "Massa di foil trasferita non dichiarata dal fornitore: non stimata",
         "conf_not_acquired": "n.d. — dichiarazione del fornitore non ancora acquisita",
+        "avery_pfas_ok": (
+            "Non aggiunti intenzionalmente; secondo Avery Dennison non si prevede il superamento dei limiti "
+            "dell'art. 5(5) (solo contatto con alimenti, dal 12/08/2026: 25 ppb singolo PFAS, 250 ppb somma, "
+            "50 ppm totali). Le soglie valgono per l'imballaggio finito: la verifica spetta al fabbricante"
+        ),
+        "avery_pfas_annex": (
+            "Da verificare: il codice compare negli elenchi PFAS della lettera Avery Dennison (23/09/2026); "
+            "limiti dell'art. 5(5) non garantiti, non indicato per il contatto con alimenti"
+        ),
+        "avery_metalli": (
+            "Nessun metallo pesante aggiunto intenzionalmente; nessun motivo di ritenere superato il limite "
+            "di 100 mg/kg (somma Pb, Cd, Hg, Cr(VI), art. 5(4)) — Avery Dennison"
+        ),
+        "avery_pops": "Materie prime verificate rispetto a REACH e Reg. UE 2019/1021 (POP) — Avery Dennison",
+        "avery_identificazione": "Frontale carta (PAP) con adesivo permanente",
+        "avery_riciclabilita": (
+            "Art. 6(1) dal 12/08/2026. Secondo Avery Dennison la valutazione sui criteri di progettazione per il "
+            "riciclo (art. 6(2)) non è richiesta prima delle misure di esecuzione (non prima del 2030 circa); "
+            "la riciclabilità va valutata dal fabbricante sull'intero imballaggio"
+        ),
+        "avery_liner": "Si rimuove all'applicazione dell'etichetta; escluso dai pesi",
+        "avery_nessun_riciclato": "Nessun contenuto riciclato dichiarato: per Avery Dennison i materiali sono da considerare vergini",
         "comp_materiale_frontale": "Materiale frontale",
         "metodo_materiale_frontale": "Area × grammatura frontale",
         "comp_adesivo": "Adesivo",
@@ -320,7 +342,7 @@ DOC = {
             "secondo le attuali conoscenze del fornitore"
         ),
         "fedrigoni_metalli": "Cd, Cr(VI), Pb e Hg non intenzionalmente aggiunti oltre i limiti applicabili "
-                         "(art. 5(1): somma ≤ 100 mg/kg)",
+                         "(art. 5(4): somma ≤ 100 mg/kg)",
         "fedrigoni_pops": "Non intenzionalmente aggiunti (Allegato I Reg. UE 2019/1021)",
     },
     "fr": {
@@ -385,6 +407,28 @@ DOC = {
         "pct_unvalidated": "n.d. — données du matériau non encore validées",
         "metodo_hot_foil_nd": "Masse de foil transférée non déclarée par le fournisseur : non estimée",
         "conf_not_acquired": "n.d. — déclaration du fournisseur non encore obtenue",
+        "avery_pfas_ok": (
+            "Non ajoutés intentionnellement ; selon Avery Dennison, les limites de l'art. 5(5) ne devraient pas "
+            "être dépassées (uniquement contact alimentaire, à partir du 12/08/2026 : 25 ppb par PFAS, 250 ppb "
+            "somme, 50 ppm totaux). Les seuils s'appliquent à l'emballage fini : la vérification incombe au fabricant"
+        ),
+        "avery_pfas_annex": (
+            "À vérifier : le code figure dans les listes PFAS de la lettre Avery Dennison (23/09/2026) ; limites "
+            "de l'art. 5(5) non garanties, non recommandé pour le contact alimentaire"
+        ),
+        "avery_metalli": (
+            "Aucun métal lourd ajouté intentionnellement ; aucune raison de penser que la limite de 100 mg/kg "
+            "(somme Pb, Cd, Hg, Cr(VI), art. 5(4)) est dépassée — Avery Dennison"
+        ),
+        "avery_pops": "Matières premières contrôlées au regard de REACH et du Règl. UE 2019/1021 (POP) — Avery Dennison",
+        "avery_identificazione": "Frontal papier (PAP) avec adhésif permanent",
+        "avery_riciclabilita": (
+            "Art. 6(1) à partir du 12/08/2026. Selon Avery Dennison, l'évaluation des critères de conception pour "
+            "le recyclage (art. 6(2)) n'est pas exigée avant les mesures d'exécution (pas avant 2030 environ) ; "
+            "la recyclabilité doit être évaluée par le fabricant sur l'ensemble de l'emballage"
+        ),
+        "avery_liner": "Retiré à l'application de l'étiquette ; exclu des poids",
+        "avery_nessun_riciclato": "Aucun contenu recyclé déclaré : pour Avery Dennison, les matériaux sont à considérer comme vierges",
         "comp_materiale_frontale": "Matériau frontal",
         "metodo_materiale_frontale": "Surface × grammage frontal",
         "comp_adesivo": "Adhésif",
@@ -429,7 +473,7 @@ DOC = {
             "selon les connaissances actuelles du fournisseur"
         ),
         "fedrigoni_metalli": "Cd, Cr(VI), Pb et Hg non intentionnellement ajoutés au-delà des "
-                             "limites applicables (art. 5(1) : somme ≤ 100 mg/kg)",
+                             "limites applicables (art. 5(4) : somme ≤ 100 mg/kg)",
         "fedrigoni_pops": "Non intentionnellement ajoutés (Annexe I Règlement UE 2019/1021)",
     },
 }

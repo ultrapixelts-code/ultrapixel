@@ -1,6 +1,6 @@
 id_materiale,materiale_nome,tipo_normalizzato,grammatura_frontale_gmq,pct_riciclato_frontale,grammatura_adesivo_gmq,pct_riciclato_adesivo,adesivo_tipo,is_example,fonte
 ITANCIW/001-AL205 0031,MARTELE BLANC PLUS S2047N-BG45WH IMP FSC,PAP 100% (esempio),102,0 (esempio),16,0 (esempio),Acrylic (esempio),true,esempio interno
-AU266,COTTON WHITE S2047N INC-BG45WH,PAP 100% (esempio),102,0 (esempio),16,0 (esempio),Acrylic (esempio),true,esempio interno
+AU266,COTTON WHITE S2047N INC-BG45WH,PAP 100%,115,0 (nessun contenuto riciclato dichiarato),n.d.,n.d.,Gomma permanente S2047N (rubber based),false,Avery Dennison PDS AU266 (frontale 115 g/m2; liner BG45 71 g/m2 escluso; grammatura adesivo non pubblicata)
 176001,SINTETICO BIANCO 50/PE/67,PET 100%,55,>25 (dichiarato fornitore),16.5,0 (non dichiarato),Acrilico permanente,false,Roll Cover - scheda tecnica 176001 (Rev. Luglio 2025)
 FLM0368,PVC GLOSS WHITE 80 / AP901 / WG62,PVC 100%,110,n.d. (non dichiarato),n.d.,n.d.,Acrylic permanent (AP901),false,Fedrigoni - scheda tecnica FLM0368 (30/07/2025)
 FLM0372,PVC BLACK MATT / AP900 / WG62,PVC 100%,103,n.d. (non dichiarato),n.d.,n.d.,Acrylic permanent (AP900),false,Fedrigoni - scheda tecnica FLM0372 (30/07/2025)
@@ -16,7 +16,7 @@ AP515,MC PRIMECOAT FSC S2000N-rPET23,PAP 100% (esempio),80,0 (esempio),17,0 (ese
 AX150,Fasson PP60 TOP CLEAR S4000N-rPET30,PAP 100% (esempio),94,0 (esempio),17.5,0 (esempio),Acrylic permanent (esempio),true,Madiwor 24/08/2026 · FASSON · valori tecnici demo non validati
 4-RL1C-09194,NATURAL COTTON BARRIER / AP1300 / WG74,PAP 100% (esempio),119,0 (esempio),17,0 (esempio),Acrylic permanent (AP1300) (esempio),true,Madiwor 24/08/2026 · RITRAMA · valori tecnici demo non validati
 AL292,Fasson MC PRIMECOAT FSC S2045N / BG40BR IMP,PAP 100% (esempio),86,0 (esempio),19,0 (esempio),Acrylic permanent (esempio),true,Madiwor 24/08/2026 · FASSON · valori tecnici demo non validati
-AA335,EPIQUE FSC S2047N / BG45WH IMP FSC,PAP 100% (esempio),120,0 (esempio),19,0 (esempio),Acrylic permanent (esempio),true,Madiwor 24/08/2026 · FASSON · valori tecnici demo non validati
+AA335,EPIQUE FSC S2047N / BG45WH IMP FSC,PAP 100%,95,0 (nessun contenuto riciclato dichiarato),n.d.,n.d.,Gomma permanente S2047N (rubber based),false,Avery Dennison PDS AA335 (frontale 95 g/m2; liner BG45 FSC 69 g/m2 escluso; grammatura adesivo non pubblicata)
 4-RL1C-11054,MODI WHITE GREASEPROOF FSC / AP1300 / WG74,PAP 100% (esempio),100,0 (esempio),18.5,0 (esempio),Acrylic permanent (AP1300) (esempio),true,Madiwor 24/08/2026 · RITRAMA · valori tecnici demo non validati
 TransPP,Transparent PP / 30 um Permanent / Semigloss,PP 100% (esempio),60,0 (esempio),19,0 (esempio),Acrylic permanent (esempio),true,Madiwor 24/08/2026 · FASSON · valori tecnici demo non validati
 WNE0257,SIRIO PEARL ICE WHITE BARRIER FSC / AP1300 / WG74,PAP 100% (esempio),110,0 (esempio),16,0 (esempio),Acrylic permanent (AP1300) (esempio),true,Madiwor 24/08/2026 · RITRAMA · valori tecnici demo non validati
