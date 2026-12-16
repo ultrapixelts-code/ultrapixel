@@ -73,7 +73,7 @@
       "fr"
     ]
   },
-  "ui": {
+  "ui": {"industryNav": "For industry", 
     "requestSamples": "Request samples",
     "requestQuote": "Request a quote",
     "talkSpecialist": "Talk to a label specialist",

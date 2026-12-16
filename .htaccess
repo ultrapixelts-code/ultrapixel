@@ -8,6 +8,11 @@ Options -Indexes
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
+# ---------------------------------------------------------------- 0. French home requested on ultrapixel.it
+# /fr/ on ultrapixel.it was answered with a temporary 302: make it a permanent 301 to the French site.
+RewriteCond %{HTTP_HOST} ^(www\.)?ultrapixel\.it$ [NC]
+RewriteRule ^fr/?$ https://ultrapixel.fr/ [R=301,L]
+
 # ---------------------------------------------------------------- 1. old pages of the previous ultrapixel.it
 # 301 = the page moved here (visitors and Google follow); 410 = gone for good (Google drops it quickly).
 # Each old address is sent straight to its final https address, in a single hop.

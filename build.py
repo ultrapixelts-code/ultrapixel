@@ -344,6 +344,9 @@ def shell_ml(C, P, path, meta, body, extra_head="", extra_foot="", cls="", langs
         f'<a href="{e(wa_url(C))}" target="_blank" rel="noopener">WhatsApp</a>' if s.get("whatsapp") else "",
         f'<a href="{e(s["linkedin"])}" rel="noopener">LinkedIn</a>' if s["linkedin"] else "", f'<a href="{e(s["instagram"])}" rel="noopener">Instagram</a>' if s["instagram"] else "") if x)
     secs = "".join(f'<li><a href="{P}{x["slug"]}/">{e(x["title"])}</a></li>' for x in C["sectors"])
+    B2B = ("industrial-label-supply", "clp-chemical-labels", "variable-data-labels", "multilayer-booklet-labels", "barcode-logistics-labels", "private-label-labels", "blank-labels-rolls")   # pages for industrial buyers, linked from every page
+    ld = {x["slug"]: x for x in C["landings"]}
+    ind = "".join(f'<li><a href="{P}{k}/">{e(ld[k]["h1"])}</a></li>' for k in B2B if k in ld)
     settings_link = f' / <a href="{P}cookies/#settings" data-ck="open">{e(C["consent"]["settings"])}</a>' if tracking(C) else ""
     return f'''<!doctype html>
 <html lang="{C["lang"]}">
@@ -381,6 +384,7 @@ def shell_ml(C, P, path, meta, body, extra_head="", extra_foot="", cls="", langs
   <div class="cols">
     <div><span class="mi">{e(s["name"])}</span><ul>{contact}</ul></div>
     <div><span class="mi">{e(ui["sectors"])}</span><ul>{secs}</ul></div>
+    {f'<div><span class="mi">{e(ui["industryNav"])}</span><ul>{ind}</ul></div>' if ind else ""}
     <div><span class="mi">{e(ui["index"])}</span><ul>{f'<li><a href="{P}{C["designNav"][1]}/">{e(C["designNav"][0])}</a></li>' if C.get("designNav") else ""}<li><a href="{P}technologies/">{e(ui["technologies"])}</a></li><li><a href="{P}work/">{e(ui["work"])}</a></li><li><a href="{P}sustainability/">{e(C["sustainability"]["nav"])}</a></li><li><a href="{P}about/">{e(ui["about"])}</a></li>{f'<li><a href="{P}blog/">{e(C["blogNav"])}</a></li>' if C.get("blogNav") else ""}<li><a href="{P}contact/">{e(ui["contact"])}</a></li></ul></div>
     <div><span class="mi">{e(ui["contact"])}</span><ul><li><a href="{P}samples/">{e(ui["requestSamples"])}</a></li><li><a href="{P}contact/?topic=quote">{e(ui["requestQuote"])}</a></li><li><a href="{P}partners/">{e(ui["partners"])}</a></li></ul></div>
   </div>
