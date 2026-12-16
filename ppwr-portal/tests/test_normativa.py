@@ -57,8 +57,8 @@ class NormativaTests(unittest.TestCase):
     def test_catalog_counts(self):
         mats = load_materiali(MATERIALS)
         self.assertEqual(len(mats), 70)
-        self.assertEqual(sum(m["is_example"] == "true" for m in mats.values()), 46)
-        self.assertEqual(sum(m["is_example"] == "false" for m in mats.values()), 24)
+        self.assertEqual(sum(m["is_example"] == "true" for m in mats.values()), 45)
+        self.assertEqual(sum(m["is_example"] == "false" for m in mats.values()), 25)
 
     def test_example_material_prints_no_invented_numbers(self):
         with tempfile.TemporaryDirectory() as tmp:
