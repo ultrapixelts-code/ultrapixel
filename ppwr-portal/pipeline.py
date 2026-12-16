@@ -118,6 +118,7 @@ def avery_compliance(mat, lang="it"):
         return None
     L = i18n.DOC[i18n.normalize_lang(lang)]
     codes = set(re.findall(r"[A-Z]{2}\d{3}", str(mat.get("id_materiale") or "").upper()))
+    codes |= set(re.findall(r"PDS ([A-Z]{2}\d{3})", str(mat.get("fonte") or "")))
     in_annex = bool(codes & avery_data.PFAS_ANNEX_CODES)
     return {
         "identificazione": L["avery_identificazione"],
