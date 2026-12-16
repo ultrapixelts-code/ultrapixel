@@ -249,7 +249,7 @@ DOC = {
         "col_peso": "Peso (g)",
         "row_totale": "TOTALE",
         "note_missing": "<i>I valori “n.d.” o “parziale” indicano dati mancanti: non sono "
-                         "stati sostituiti con zero né con valori stimati.</i>",
+                         "stati sostituiti con zero. Le voci «STIMA UltraPixel» sono stime non fornite dal fornitore.</i>",
         "disclaimer_title": "Data di scadenza",
         "disclaimer_body": (
             "La durata di conservazione delle etichette è di un anno dalla data "
@@ -266,7 +266,7 @@ DOC = {
             "un certificato di terza parte e non attesta la riciclabilità dell'imballaggio finale (art. 6), che "
             "va valutata sull'intero imballaggio. Il fabbricante, di norma chi ordina l'imballaggio e ne "
             "decide il progetto, è l'unico responsabile della conformità. Il release liner è escluso dai pesi. "
-            "I valori «n.d.» indicano dati non disponibili: non sono stati stimati né sostituiti con zero."
+            "I valori «n.d.» indicano dati non disponibili: non sono stati sostituiti con zero. Le voci «STIMA UltraPixel» sono stime e non dati del fornitore."
         ),
         "note_unvalidated": (
             "<i>Il materiale è presente nella Tabella Materiali ma con valori tecnici non ancora validati "
@@ -379,8 +379,8 @@ DOC = {
         "col_peso": "Poids (g)",
         "row_totale": "TOTAL",
         "note_missing": "<i>Les valeurs « n.d. » ou « partiel » indiquent des "
-                         "données manquantes : elles n'ont été remplacées ni par zéro ni "
-                         "par des valeurs estimées.</i>",
+                         "données manquantes : elles n'ont pas été remplacées par "
+                         "zéro. Les lignes « ESTIMATION UltraPixel » sont des estimations non fournies par le fournisseur.</i>",
         "disclaimer_title": "Date de péremption",
         "disclaimer_body": (
             "La durée de conservation des étiquettes est d'un an à compter de la date "
@@ -399,7 +399,7 @@ DOC = {
             "(art. 6), qui doit être évaluée sur l'ensemble de l'emballage. Le fabricant, en principe celui qui "
             "commande l'emballage et en décide la conception, est seul responsable de la conformité. Le film de "
             "protection (liner) est exclu des poids. Les valeurs « n.d. » indiquent des données non disponibles : "
-            "elles n'ont été ni estimées ni remplacées par zéro."
+            "elles n'ont pas été remplacées par zéro. Les lignes « ESTIMATION UltraPixel » sont des estimations et non des données du fournisseur."
         ),
         "note_unvalidated": (
             "<i>Le matériau figure dans le Tableau des Matériaux mais avec des valeurs techniques non encore "
