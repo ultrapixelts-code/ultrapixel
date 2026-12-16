@@ -1,4 +1,6 @@
-{"For industry": "Für die Industrie", 
+{
+  "What run sizes do you handle?": "Welche Auflagen realisieren Sie?",
+  "From a few hundred labels for a first order up to 100,000 and more in a single run. Recent examples: two lots of 5,000 small identification labels for a security-equipment maker; 100,000 neutral thermal labels in 50 rolls of 2,000 for a dairy company; 110,000 labels at 5,000 per roll for a food producer exporting to Australia.": "Von wenigen hundert Etiketten für eine Erstbestellung bis zu 100.000 und mehr in einem Lauf. Aktuelle Beispiele: zwei Lose zu je 5.000 kleinen Kennzeichnungsetiketten für einen Hersteller von Sicherheitstechnik; 100.000 neutrale Thermoetiketten auf 50 Rollen zu je 2.000 für ein Molkereiunternehmen; 110.000 Etiketten mit 5.000 pro Rolle für einen Lebensmittelhersteller mit Export nach Australien.","For industry": "Für die Industrie", 
  "A coordinated range": "Ein abgestimmtes Sortiment",
  "A data file with one row per label, together with the artwork. Tell us what changes and we confirm the format.": "Eine Datendatei mit einer Zeile pro Etikett, zusammen mit dem Motiv. Sagen Sie uns, was sich ändert, und wir bestätigen das Format.",
  "A fully contoured, non-rectangular profile.": "Eine vollständig konturierte, nicht rechteckige Form.",
