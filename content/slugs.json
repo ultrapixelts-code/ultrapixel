@@ -34,7 +34,8 @@
       "blank-labels-rolls": "etichette-neutre-in-bobina",
       "clp-chemical-labels": "etichette-prodotti-chimici-clp",
       "barcode-logistics-labels": "etichette-codici-a-barre-logistica",
-      "private-label-labels": "etichette-private-label"
+      "private-label-labels": "etichette-private-label",
+      "terms": "condizioni"
     },
     "blog": {
       "digital-vs-flexo-label-printing": "stampa-etichette-digitale-o-flexo",
@@ -106,7 +107,8 @@
       "blank-labels-rolls": "etiquettes-vierges-en-bobines",
       "clp-chemical-labels": "etiquettes-produits-chimiques-clp",
       "barcode-logistics-labels": "etiquettes-codes-barres-logistique",
-      "private-label-labels": "etiquettes-marque-de-distributeur"
+      "private-label-labels": "etiquettes-marque-de-distributeur",
+      "terms": "conditions-de-vente"
     },
     "blog": {
       "digital-vs-flexo-label-printing": "impression-etiquettes-numerique-ou-flexo",
@@ -178,7 +180,8 @@
       "blank-labels-rolls": "blanko-etiketten-auf-rolle",
       "clp-chemical-labels": "clp-etiketten-chemie",
       "barcode-logistics-labels": "barcode-logistik-etiketten",
-      "private-label-labels": "etiketten-handelsmarken"
+      "private-label-labels": "etiketten-handelsmarken",
+      "terms": "verkaufsbedingungen"
     },
     "blog": {
       "digital-vs-flexo-label-printing": "digital-oder-flexodruck-etiketten",
