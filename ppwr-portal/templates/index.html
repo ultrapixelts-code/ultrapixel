@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="{{ strings.html_lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ strings.meta_description }}">
+  <title>{{ strings.page_title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script>window.PPWR_I18N = {{ strings | tojson }};</script>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('index') }}" aria-label="{{ strings.brand_aria }}">
+      <span class="brand-logo-frame" aria-hidden="true">
+        <img class="brand-logo" src="{{ url_for('static', filename='ultrapixel-logo.png') }}" alt="">
+      </span>
+    </a>
+    <div class="header-right">
+      <span class="product-name">{{ strings.product_name }}</span>
+      <nav class="lang-switch" aria-label="{{ strings.lang_switch_label }}">
+        <a href="{{ url_for('index', lang='it') }}" class="{{ 'is-active' if lang == 'it' else '' }}" aria-current="{{ 'true' if lang == 'it' else 'false' }}">IT</a>
+        <a href="{{ url_for('index', lang='fr') }}" class="{{ 'is-active' if lang == 'fr' else '' }}" aria-current="{{ 'true' if lang == 'fr' else 'false' }}">FR</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="workspace" aria-labelledby="page-title">
+      <div class="intro">
+        <p class="eyebrow">{{ strings.eyebrow }}</p>
+        <h1 id="page-title">{{ strings.heading }}</h1>
+        <p class="lead">{{ strings.lead }}</p>
+      </div>
+
+      {% if error %}
+      <div class="alert alert-error" role="alert" data-server-error>
+        <span class="alert-icon" aria-hidden="true">!</span>
+        <div>
+          <strong>{{ strings.error_title }}</strong>
+          <p>{{ error.message }}</p>
+          {% if error.details.material_id %}
+          <p class="alert-detail">{{ strings.detected_material_label }}: <code>{{ error.details.material_id }}</code></p>
+          {% endif %}
+          {% if error.details.missing_fields %}
+          <p class="alert-detail">{{ strings.missing_fields_label }}: {{ error.details.missing_fields | join(', ') }}</p>
+          {% endif %}
+          <span class="error-code">{{ strings.error_code_label }}: {{ error.code }}</span>
+        </div>
+      </div>
+      {% endif %}
+
+      <div id="client-status" class="alert" role="status" aria-live="polite" hidden></div>
+
+      <form id="upload-form" class="upload-form" action="{{ url_for('genera') }}" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="lang" value="{{ lang }}">
+        <label id="drop-zone" class="drop-zone" for="scheda">
+          <input id="scheda" name="scheda" type="file" accept="application/pdf,.pdf" required>
+          <span class="file-icon" aria-hidden="true">PDF</span>
+          <span class="drop-title">{{ strings.drop_title }}</span>
+          <span class="drop-subtitle">{{ strings.drop_subtitle }}</span>
+          <span id="file-name" class="file-name">{{ strings.drop_hint }}</span>
+        </label>
+
+        <button id="submit-button" class="primary-button" type="submit">
+          <span class="button-label">{{ strings.submit_label }}</span>
+          <span class="button-loading" hidden>{{ strings.submit_loading }}</span>
+        </button>
+      </form>
+
+      <div class="process-notes" aria-label="{{ strings.process_notes_aria }}">
+        <div><span>1</span><p><strong>{{ strings.step1 }}</strong> {{ strings.step1_rest }}</p></div>
+        <div><span>2</span><p><strong>{{ strings.step2 }}</strong> {{ strings.step2_rest }}</p></div>
+        <div><span>3</span><p><strong>{{ strings.step3 }}</strong> {{ strings.step3_rest }}</p></div>
+      </div>
+
+      <p class="privacy-note">{{ strings.privacy_note }}</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>{{ strings.footer_brand }}</span>
+  </footer>
+</body>
+</html>
