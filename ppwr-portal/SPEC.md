@@ -47,7 +47,7 @@ Peso vernice (g)              = Area etichetta (m²) × 2.8 g/m²   [COSTANTE CO
 
 **Hotfoil / stampa a caldo** (rev. 16/12/2026): nessuna stima. La massa di foil trasferita dipende da copertura grafica e fornitore e non è un dato validato: la riga resta "n.d." e il totale diventa "parziale". La vecchia stima di collaudo (area × 1,2 g/m² × 10%) è stata rimossa perché finiva nel PDF come se fosse un dato reale.
 
-**Materiali con valori di esempio** (`is_example=true`, 58 righe su 70): grammature, tipo, % riciclato e adesivo non vengono stampati. Pesi e totale = "n.d." e una nota avvisa che serve la scheda tecnica del fornitore. Solo la vernice (costante 2,8 g/m²) viene calcolata.
+**Materiali con valori di esempio** (`is_example=true`, 54 righe su 70): grammature, tipo, % riciclato e adesivo non vengono stampati. Pesi e totale = "n.d." e una nota avvisa che serve la scheda tecnica del fornitore. Solo la vernice (costante 2,8 g/m²) viene calcolata.
 
 **Screen braille**: resta trattato come **attestazione fornitore** — es. Tecnofoil dichiara che lo strato trasferito ha "spessore micrometrico che non altera la classificazione merceologica dell'imballaggio finale".
 
@@ -58,7 +58,7 @@ Peso vernice (g)              = Area etichetta (m²) × 2.8 g/m²   [COSTANTE CO
 
 ### 3.3 Tabella Materiali — schema e dati raccolti finora
 
-CSV allegato (`materiali_stub.csv`), 70 righe: 58 con valori di esempio (non stampati nelle schede) e 12 validati (Roll Cover, 9 Fedrigoni, Fasson AU266 e AA335 da scheda tecnica Avery Dennison). Le schermate mostrano 61 righe su 62 dichiarate: 60 ID univoci leggibili, perché `4-RL1C-08624` compare con due costruzioni diverse. La riga non visibile non è stata inventata.
+CSV allegato (`materiali_stub.csv`), 70 righe: 54 con valori di esempio (non stampati nelle schede) e 16 validati (Roll Cover, 9 Fedrigoni, Fasson AU266, AA335, BY186, AG628, AI540, AE630 da scheda tecnica Avery Dennison). Le schermate mostrano 61 righe su 62 dichiarate: 60 ID univoci leggibili, perché `4-RL1C-08624` compare con due costruzioni diverse. La riga non visibile non è stata inventata.
 
 Colonne: `id_materiale, materiale_nome, tipo_normalizzato, grammatura_frontale_gmq, pct_riciclato_frontale, grammatura_adesivo_gmq, pct_riciclato_adesivo, adesivo_tipo, is_example, fonte`
 
