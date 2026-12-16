@@ -112,7 +112,8 @@ class NormativaTests(unittest.TestCase):
             data, text = generate(tmp, dict(mats["AU266"]), parsed("AU266"))
         rows = {c: v for c, v, _ in data["pesi"]}
         self.assertEqual(rows["Materiale frontale"], "1.1500")   # 100x100 mm x 115 g/m2
-        self.assertEqual(rows["Adesivo"], "n.d.")                # grammatura adesivo non pubblicata
+        self.assertEqual(rows["Adesivo"], "0.2000")              # stima dichiarata 20 g/m2 (non pubblicata)
+        self.assertIn("STIMA UltraPixel", " ".join(m for _, _, m in data["pesi"]))
         self.assertFalse(data["_unvalidated"])
         self.assertIn("Avery Dennison", text)
         self.assertIn("art. 5(4)", text.lower())

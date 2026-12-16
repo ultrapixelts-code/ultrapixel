@@ -31,6 +31,9 @@ HOT_FOIL_FINISHES = [
 # micrometrico e non altera la classificazione merceologica dell'imballaggio finale)
 ATTESTATION_FINISHES = ["braille"]
 VARNISH_KEYWORDS = ["vernice", "vernis"]
+# Stima tipica adesivo acrilico permanente per etichette (15-25 g/m2), usata solo se il
+# fornitore non pubblica la grammatura; sempre dichiarata come stima nella scheda.
+ADESIVO_STIMA_GMQ = 20.0
 MISSING_PREFIXES = ("n.d.", "nd", "n/a")
 REQUIRED_MATERIAL_COLUMNS = {
     "id_materiale",
@@ -325,6 +328,7 @@ def run(scheda_path, output_path, materiali_path=None, ui_lang="it"):
     area_mq = (larghezza_mm * altezza_mm) / 1_000_000
 
     pesi = []
+    used_estimate = False
     is_example = parse_example_flag(mat["is_example"], scheda["id_materiale"], ui_lang=ui_lang)
     gram_front = parse_number(mat["grammatura_frontale_gmq"], "grammatura_frontale_gmq", ui_lang=ui_lang)
     gram_ades = parse_number(
@@ -347,7 +351,12 @@ def run(scheda_path, output_path, materiali_path=None, ui_lang="it"):
     else:
         pesi.append((L["comp_materiale_frontale"], f"{peso_frontale:.4f}", L["metodo_materiale_frontale"]))
         if ades_missing:
-            pesi.append((L["comp_adesivo"], "n.d.", L["metodo_adesivo_missing"]))
+            # Stima dichiarata (richiesta esplicita di Gabriele, 16/12/2026): valore
+            # tipico di settore, mai presentato come dato del fornitore.
+            peso_ades_stima = area_mq * ADESIVO_STIMA_GMQ
+            used_estimate = True
+            pesi.append((L["comp_adesivo"], f"{peso_ades_stima:.4f}",
+                         L["metodo_adesivo_stimato"].format(rate=ADESIVO_STIMA_GMQ)))
         else:
             pesi.append((
                 L["comp_adesivo"],
@@ -415,6 +424,8 @@ def run(scheda_path, output_path, materiali_path=None, ui_lang="it"):
     total_notes = []
     if has_missing:
         total_notes.append(L["total_note_partial"])
+    if used_estimate:
+        total_notes.append(L["total_note_estimate"])
     total_suffix = f" ({'; '.join(total_notes)})" if total_notes else ""
     peso_totale_str = f"{peso_totale:.4f} g{total_suffix}" if validated else "n.d."
 
