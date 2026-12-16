@@ -70,13 +70,14 @@ class NormativaTests(unittest.TestCase):
         self.assertNotIn("esempio", text.lower())
         self.assertIn("non ancora validati", text)
 
-    def test_hot_foil_is_never_estimated(self):
+    def test_hot_foil_is_a_declared_estimate(self):
         with tempfile.TemporaryDirectory() as tmp:
             data, text = generate(tmp, row(), parsed(finiture=["Stampa a caldo Gold"]))
-        rows = {c: v for c, v, _ in data["pesi"]}
-        self.assertEqual(rows["Stampa a caldo Gold"], "n.d.")
-        self.assertNotIn("0.0012", text)
-        self.assertIn("parziale", data["peso_totale"])
+        rows = {c: (v, m) for c, v, m in data["pesi"]}
+        v, m = rows["Stampa a caldo Gold"]
+        self.assertEqual(v, "0.0040")        # 100x100 mm x 20% x 2 g/m2
+        self.assertIn("STIMA UltraPixel", m)
+        self.assertIn("stime UltraPixel", data["peso_totale"])
 
     def test_responsibility_note_is_always_present(self):
         with tempfile.TemporaryDirectory() as tmp:

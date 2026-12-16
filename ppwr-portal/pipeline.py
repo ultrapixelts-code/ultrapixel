@@ -34,6 +34,10 @@ VARNISH_KEYWORDS = ["vernice", "vernis"]
 # Stima tipica adesivo acrilico permanente per etichette (15-25 g/m2), usata solo se il
 # fornitore non pubblica la grammatura; sempre dichiarata come stima nella scheda.
 ADESIVO_STIMA_GMQ = 20.0
+# Stima foil (richiesta di Gabriele 16/12/2026): copertura ipotizzata 20% dell'area etichetta,
+# strati trasferiti (distacco, lacca, metallo, adesivo) ~2 g/m2; supporto PET escluso perche' si stacca.
+FOIL_COPERTURA = 0.20
+FOIL_TRASFERITO_GMQ = 2.0
 MISSING_PREFIXES = ("n.d.", "nd", "n/a")
 REQUIRED_MATERIAL_COLUMNS = {
     "id_materiale",
@@ -405,7 +409,10 @@ def run(scheda_path, output_path, materiali_path=None, ui_lang="it"):
         ))
 
     for fin in hot_foil_notes:
-        pesi.append((fin, "n.d.", L["metodo_hot_foil_nd"]))
+        peso_foil = area_mq * FOIL_COPERTURA * FOIL_TRASFERITO_GMQ
+        used_estimate = True
+        pesi.append((fin, f"{peso_foil:.4f}", L["metodo_foil_stimato"].format(
+            cop=int(FOIL_COPERTURA * 100), rate=FOIL_TRASFERITO_GMQ)))
 
     for fin in attestation_notes:
         pesi.append((fin, L["value_attestation"], L["metodo_attestation"]))
