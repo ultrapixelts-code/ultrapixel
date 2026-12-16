@@ -1,7 +1,7 @@
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 from reportlab.lib import colors
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, HRFlowable
+from reportlab.platypus import KeepTogether, SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, HRFlowable
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
@@ -40,7 +40,7 @@ styles = getSampleStyleSheet()
 style_h1 = ParagraphStyle("h1", parent=styles["Heading1"], fontName=FONT_BOLD,
                            fontSize=16, textColor=BLACK, spaceAfter=2)
 style_h2 = ParagraphStyle("h2", parent=styles["Heading2"], fontName=FONT_BOLD,
-                           fontSize=11, textColor=CYAN, spaceBefore=10, spaceAfter=4)
+                           fontSize=11, textColor=CYAN, spaceBefore=6, spaceAfter=3)
 style_label = ParagraphStyle("label", parent=styles["Normal"], fontName=FONT_BOLD,
                               fontSize=9, textColor=BLACK)
 style_value = ParagraphStyle("value", parent=styles["Normal"], fontName=FONT_REGULAR,
@@ -78,7 +78,7 @@ def build_pdf(filename, data):
 
     doc = SimpleDocTemplate(filename, pagesize=A4,
                              leftMargin=MARGIN, rightMargin=MARGIN,
-                             topMargin=28 * mm, bottomMargin=11 * mm)
+                             topMargin=28 * mm, bottomMargin=14 * mm)
     story = []
 
     # Title block
@@ -116,8 +116,8 @@ def build_pdf(filename, data):
          field_row(L["label_etichette_rotolo"], data["etichette_rotolo"])[1]],
     ], colWidths=[30 * mm, 35 * mm, 40 * mm, 35 * mm])
     dim_grid.setStyle(TableStyle([
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
-        ("TOPPADDING", (0, 0), (-1, -1), 5),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
+        ("TOPPADDING", (0, 0), (-1, -1), 3),
         ("LINEBELOW", (0, 0), (-1, 0), 0.4, LIGHT_GREY),
     ]))
     story.append(dim_grid)
@@ -134,8 +134,8 @@ def build_pdf(filename, data):
          field_row(L["label_adesivo"], data["adesivo"], data["_ph_adesivo"])[1]],
     ], colWidths=[32 * mm, 62 * mm, 32 * mm, 44 * mm])
     mat_grid.setStyle(TableStyle([
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
-        ("TOPPADDING", (0, 0), (-1, -1), 5),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
+        ("TOPPADDING", (0, 0), (-1, -1), 3),
         ("LINEBELOW", (0, 0), (-1, 0), 0.4, LIGHT_GREY),
     ]))
     story.append(mat_grid)
@@ -197,7 +197,7 @@ def build_pdf(filename, data):
             Paragraph(escape(str(val)), val_style),
         ])
     total_style = style_placeholder if any(
-        warning in data["peso_totale"].lower() for warning in ("parziale", "provvisor", "partiel")
+        warning in data["peso_totale"].lower() for warning in ("parziale", "provvisor", "partiel", "n.d.")
     ) else style_value
     peso_rows.append([L["row_totale"], Paragraph(escape(str(data["peso_totale"])), total_style)])
 
@@ -216,20 +216,30 @@ def build_pdf(filename, data):
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
     ]))
     story.append(peso_table)
-    story.append(Spacer(1, 4 * mm))
+    story.append(Spacer(1, 2 * mm))
 
-    if data.get("_has_missing"):
+    if data.get("_unvalidated"):
+        story.append(Paragraph(L["note_unvalidated"], style_placeholder))
+        story.append(Spacer(1, 3 * mm))
+    if data.get("_has_missing") and not data.get("_unvalidated"):
         story.append(Paragraph(L["note_missing"], style_small))
         story.append(Spacer(1, 3 * mm))
 
-    story.append(HRFlowable(width="100%", thickness=1, color=LIGHT_GREY))
-    story.append(Spacer(1, 1 * mm))
+    tail = []
+    tail.append(HRFlowable(width="100%", thickness=1, color=LIGHT_GREY))
+    tail.append(Spacer(1, 1 * mm))
     style_disclaimer = ParagraphStyle(
         "disclaimer", parent=style_small, fontSize=6.2, leading=7.4, textColor=GREY
     )
-    story.append(Paragraph(
+    tail.append(Paragraph(
+        f"<b>{escape(L['legal_title'])}</b><br/>{escape(L['legal_body'])}",
+        style_disclaimer))
+    tail.append(Spacer(1, 2 * mm))
+    tail.append(Paragraph(
         f"<b>{escape(L['disclaimer_title'])}</b><br/>{escape(L['disclaimer_body'])}",
         style_disclaimer))
+
+    story.append(KeepTogether(tail))
 
     def footer(c, doc_):
         c.saveState()

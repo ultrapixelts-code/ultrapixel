@@ -14,11 +14,9 @@ from generate_template import build_pdf
 MATERIALI_CSV = Path(__file__).with_name("materiali_stub.csv")
 VERNICE_RATE_GMQ = 2.8  # g/mq, CONFERMATO su 2 datasheet indipendenti
 
-# Valori volutamente inventati per il collaudo richiesto il 24/08/2026.
-# Non sono dati fornitore e non devono essere usati in produzione: il PDF li marca
-# come DEMO e mostra un avviso "NON INVIARE AL CLIENTE".
-HOT_FOIL_RATE_GMQ_DEMO = 1.2
-HOT_FOIL_COVERAGE_DEMO = 0.10
+# Stampa a caldo: la massa di foil trasferita dipende dalla copertura grafica e dal
+# fornitore del foil. Nessun valore stimato o inventato viene stampato nella scheda:
+# finche' non esiste un dato validato la riga resta "n.d." (regola: non inventare).
 # Le finiture vengono lette a testo libero dalla Scheda Tecnica Madiwor: possono
 # restare in italiano anche su una scheda altrimenti francese (e viceversa), quindi
 # le parole chiave di riconoscimento coprono entrambe le lingue.
@@ -67,10 +65,10 @@ def fedrigoni_compliance(mat, lang="it"):
     Tabella Materiali.
     """
     source = str(mat.get("fonte") or "")
+    L = i18n.DOC[i18n.normalize_lang(lang)]
     if not source.lower().startswith("fedrigoni"):
         return None
 
-    L = i18n.DOC[i18n.normalize_lang(lang)]
     material_type = str(mat.get("tipo_normalizzato") or "").upper()
     identification_map = {
         "PAP": L["fedrigoni_identification_pap"],
@@ -102,6 +100,26 @@ def fedrigoni_compliance(mat, lang="it"):
         "pops": L["fedrigoni_pops"],
         "fonti": f"{FEDRIGONI_COMPLIANCE_SOURCE}; {FEDRIGONI_RECYCLABILITY_SOURCE}",
         "_pfas_missing": pfas_missing,
+    }
+
+
+def missing_compliance(lang="it"):
+    """Blocco 'dichiarazioni fornitore' quando non c'e' una dichiarazione acquisita.
+
+    Meglio una riga esplicita 'n.d.' che il silenzio: il cliente non deve poter
+    leggere l'assenza del blocco come conformita' implicita (art. 5 PPWR).
+    """
+    L = i18n.DOC[i18n.normalize_lang(lang)]
+    nd = L["conf_not_acquired"]
+    return {
+        "identificazione": nd,
+        "riciclabilita": L["fedrigoni_riciclabilita"],
+        "liner": nd,
+        "pfas": nd,
+        "metalli_pesanti": nd,
+        "pops": nd,
+        "fonti": "—",
+        "_pfas_missing": True,
     }
 
 
@@ -295,33 +313,41 @@ def run(scheda_path, output_path, materiali_path=None, ui_lang="it"):
     pct_front = parse_pct(mat["pct_riciclato_frontale"], "pct_riciclato_frontale", ui_lang=ui_lang)
     pct_ades = parse_pct(mat["pct_riciclato_adesivo"], "pct_riciclato_adesivo", ui_lang=ui_lang)
 
-    peso_frontale = area_mq * gram_front
-    peso_adesivo = area_mq * gram_ades if gram_ades is not None else 0.0
-    pesi.append((L["comp_materiale_frontale"], f"{peso_frontale:.4f}", L["metodo_materiale_frontale"]))
-    if ades_missing:
-        pesi.append((L["comp_adesivo"], "n.d.", L["metodo_adesivo_missing"]))
+    validated = not is_example
+    peso_frontale = area_mq * gram_front if validated else 0.0
+    peso_adesivo = area_mq * gram_ades if (validated and gram_ades is not None) else 0.0
+    if not validated:
+        # Riga della Tabella Materiali con valori di esempio/non validati: nessun
+        # numero di esempio finisce in un documento destinato al cliente.
+        pesi.append((L["comp_materiale_frontale"], "n.d.", L["metodo_unvalidated"]))
+        pesi.append((L["comp_adesivo"], "n.d.", L["metodo_unvalidated"]))
+        pct_riciclato, pct_is_missing = L["pct_unvalidated"], True
+        materiale_tipo = adesivo = "n.d."
     else:
-        pesi.append((
-            L["comp_adesivo"],
-            f"{peso_adesivo:.4f}",
-            L["metodo_adesivo"] + L["metodo_adesivo_liner_note"],
-        ))
-
-    pct_riciclato, pct_is_missing = percentage_label(
-        pct_front,
-        pct_ades,
-        peso_frontale,
-        peso_adesivo,
-        ades_missing=ades_missing,
-        is_example=is_example,
-        lang=doc_lang,
-        ui_lang=ui_lang,
-    )
-    materiale_tipo = clean_provisional_label(mat["tipo_normalizzato"]) or "n.d."
-    adesivo = clean_provisional_label(mat["adesivo_tipo"]) or "n.d."
+        pesi.append((L["comp_materiale_frontale"], f"{peso_frontale:.4f}", L["metodo_materiale_frontale"]))
+        if ades_missing:
+            pesi.append((L["comp_adesivo"], "n.d.", L["metodo_adesivo_missing"]))
+        else:
+            pesi.append((
+                L["comp_adesivo"],
+                f"{peso_adesivo:.4f}",
+                L["metodo_adesivo"] + L["metodo_adesivo_liner_note"],
+            ))
+        pct_riciclato, pct_is_missing = percentage_label(
+            pct_front,
+            pct_ades,
+            peso_frontale,
+            peso_adesivo,
+            ades_missing=ades_missing,
+            is_example=False,
+            lang=doc_lang,
+            ui_lang=ui_lang,
+        )
+        materiale_tipo = clean_provisional_label(mat["tipo_normalizzato"]) or "n.d."
+        adesivo = clean_provisional_label(mat["adesivo_tipo"]) or "n.d."
     tipo_is_missing = is_missing(materiale_tipo)
     adesivo_is_missing = is_missing(adesivo)
-    conformita = fedrigoni_compliance(mat, lang=doc_lang)
+    conformita = fedrigoni_compliance(mat, lang=doc_lang) or missing_compliance(doc_lang)
 
     hot_foil_notes = []
     attestation_notes = []
@@ -348,14 +374,7 @@ def run(scheda_path, output_path, materiali_path=None, ui_lang="it"):
         ))
 
     for fin in hot_foil_notes:
-        peso_hot_foil = area_mq * HOT_FOIL_RATE_GMQ_DEMO * HOT_FOIL_COVERAGE_DEMO
-        pesi.append((
-            fin,
-            f"{peso_hot_foil:.4f}",
-            L["metodo_hot_foil"].format(
-                rate=HOT_FOIL_RATE_GMQ_DEMO, coverage=f"{HOT_FOIL_COVERAGE_DEMO:.0%}"
-            ),
-        ))
+        pesi.append((fin, "n.d.", L["metodo_hot_foil_nd"]))
 
     for fin in attestation_notes:
         pesi.append((fin, L["value_attestation"], L["metodo_attestation"]))
@@ -371,12 +390,11 @@ def run(scheda_path, output_path, materiali_path=None, ui_lang="it"):
             pass
     peso_totale = sum(numeric_weights)
     has_missing = any(v == "n.d." for _, v, _ in pesi)
-    has_example_values = is_example or bool(hot_foil_notes)
     total_notes = []
     if has_missing:
         total_notes.append(L["total_note_partial"])
     total_suffix = f" ({'; '.join(total_notes)})" if total_notes else ""
-    peso_totale_str = f"{peso_totale:.4f} g{total_suffix}"
+    peso_totale_str = f"{peso_totale:.4f} g{total_suffix}" if validated else "n.d."
 
     data = {
         "descrizione": scheda["descrizione"],
@@ -401,8 +419,9 @@ def run(scheda_path, output_path, materiali_path=None, ui_lang="it"):
         "_ph_pct": pct_is_missing,
         "_ph_adesivo": adesivo_is_missing,
         "_has_example": False,
+        "_unvalidated": not validated,
         "_has_missing": has_missing or pct_is_missing or tipo_is_missing or adesivo_is_missing
-                        or bool(conformita and conformita["_pfas_missing"]),
+                        or bool(conformita and conformita["_pfas_missing"]) or not validated,
         "_has_placeholder": has_missing or pct_is_missing or tipo_is_missing or adesivo_is_missing,
     }
 

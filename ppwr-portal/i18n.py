@@ -240,7 +240,7 @@ DOC = {
         "conf_pfas": "PFAS",
         "conf_metalli": "Metalli pesanti",
         "conf_pops": "POPs",
-        "conf_riciclabilita": "Riciclabilita",
+        "conf_riciclabilita": "Riciclabilità",
         "conf_liner": "Release liner",
         "conf_fonti": "Fonti:",
         "section_finiture": "PROCESSI DI FINITURA",
@@ -258,6 +258,25 @@ DOC = {
             "lavorazione, le etichette devono essere condizionate nell'ambiente operativo per almeno 24 ore."
         ),
         "page_label": "Pagina",
+        "legal_title": "Natura del documento e responsabilità (Reg. UE 2025/40)",
+        "legal_body": (
+            "Scheda informativa sul componente etichetta, redatta da UltraPixel sulla base dei dati e delle "
+            "dichiarazioni dei fornitori indicati, per consentire al fabbricante dell'imballaggio finale di "
+            "valutare la conformità (artt. 16 e 38). Non è la dichiarazione di conformità UE (art. 39), non è "
+            "un certificato di terza parte e non attesta la riciclabilità dell'imballaggio finale (art. 6), che "
+            "va valutata sull'intero imballaggio. Il fabbricante, di norma chi ordina l'imballaggio e ne "
+            "decide il progetto, è l'unico responsabile della conformità. Il release liner è escluso dai pesi. "
+            "I valori «n.d.» indicano dati non disponibili: non sono stati stimati né sostituiti con zero."
+        ),
+        "note_unvalidated": (
+            "<i>Il materiale è presente nella Tabella Materiali ma con valori tecnici non ancora validati "
+            "(grammature, tipo, % riciclato, adesivo): non sono riportati. Acquisire la scheda tecnica del "
+            "fornitore prima di usare questa scheda.</i>"
+        ),
+        "metodo_unvalidated": "Valore non validato: scheda tecnica del fornitore da acquisire",
+        "pct_unvalidated": "n.d. — dati del materiale non ancora validati",
+        "metodo_hot_foil_nd": "Massa di foil trasferita non dichiarata dal fornitore: non stimata",
+        "conf_not_acquired": "n.d. — dichiarazione del fornitore non ancora acquisita",
         "comp_materiale_frontale": "Materiale frontale",
         "metodo_materiale_frontale": "Area × grammatura frontale",
         "comp_adesivo": "Adesivo",
@@ -286,18 +305,22 @@ DOC = {
             "per alcune carte premium greaseproof"
         ),
         "fedrigoni_pfas_ok": (
-            "Non intenzionalmente aggiunti; sulla base delle evidenze disponibili il fornitore "
-            "dichiara conformita alle soglie PPWR"
+            "Non intenzionalmente aggiunti; il fornitore dichiara conformità alle soglie PPWR. "
+            "Art. 5(5), solo imballaggi a contatto con alimenti dal 12/08/2026: 25 ppb singolo PFAS, "
+            "250 ppb somma, 50 ppm PFAS totali"
         ),
         "fedrigoni_riciclabilita": (
-            "Non riciclabile come materiale autoadesivo a se stante; la riciclabilita deve "
-            "essere valutata sull'intero sistema di imballaggio"
+            "Non riciclabile come materiale autoadesivo a sé stante; la riciclabilità deve "
+            "essere valutata sull'intero sistema di imballaggio (art. 6(1) PPWR dal 12/08/2026; "
+            "criteri di progettazione per il riciclo, art. 6(2), dal 01/01/2030 o 24 mesi dopo "
+            "l'atto delegato, Comunicazione C/2026/3084)"
         ),
         "fedrigoni_liner": (
             "Escluso dall'imballaggio; non riciclabile nei flussi standard carta/plastica "
             "secondo le attuali conoscenze del fornitore"
         ),
-        "fedrigoni_metalli": "Cd, Cr(VI), Pb e Hg non intenzionalmente aggiunti oltre i limiti applicabili",
+        "fedrigoni_metalli": "Cd, Cr(VI), Pb e Hg non intenzionalmente aggiunti oltre i limiti applicabili "
+                         "(art. 5(1): somma ≤ 100 mg/kg)",
         "fedrigoni_pops": "Non intenzionalmente aggiunti (Allegato I Reg. UE 2019/1021)",
     },
     "fr": {
@@ -342,6 +365,26 @@ DOC = {
             "l'environnement de travail pendant au moins 24 heures."
         ),
         "page_label": "Page",
+        "legal_title": "Nature du document et responsabilité (Règl. UE 2025/40)",
+        "legal_body": (
+            "Fiche d'information sur le composant étiquette, établie par UltraPixel à partir des données et des "
+            "déclarations des fournisseurs indiqués, afin de permettre au fabricant de l'emballage final "
+            "d'évaluer la conformité (art. 16 et 38). Elle n'est pas la déclaration de conformité UE (art. 39), "
+            "n'est pas un certificat de tierce partie et n'atteste pas la recyclabilité de l'emballage final "
+            "(art. 6), qui doit être évaluée sur l'ensemble de l'emballage. Le fabricant, en principe celui qui "
+            "commande l'emballage et en décide la conception, est seul responsable de la conformité. Le film de "
+            "protection (liner) est exclu des poids. Les valeurs « n.d. » indiquent des données non disponibles : "
+            "elles n'ont été ni estimées ni remplacées par zéro."
+        ),
+        "note_unvalidated": (
+            "<i>Le matériau figure dans le Tableau des Matériaux mais avec des valeurs techniques non encore "
+            "validées (grammages, type, % recyclé, adhésif) : elles ne sont pas reportées. Obtenir la fiche "
+            "technique du fournisseur avant d'utiliser cette fiche.</i>"
+        ),
+        "metodo_unvalidated": "Valeur non validée : fiche technique du fournisseur à obtenir",
+        "pct_unvalidated": "n.d. — données du matériau non encore validées",
+        "metodo_hot_foil_nd": "Masse de foil transférée non déclarée par le fournisseur : non estimée",
+        "conf_not_acquired": "n.d. — déclaration du fournisseur non encore obtenue",
         "comp_materiale_frontale": "Matériau frontal",
         "metodo_materiale_frontale": "Surface × grammage frontal",
         "comp_adesivo": "Adhésif",
@@ -371,18 +414,22 @@ DOC = {
         ),
         "fedrigoni_pfas_ok": (
             "Non intentionnellement ajoutés ; sur la base des éléments disponibles, le "
-            "fournisseur déclare la conformité aux seuils PPWR"
+            "fournisseur déclare la conformité aux seuils PPWR. Art. 5(5), uniquement emballages en "
+            "contact avec les aliments à partir du 12/08/2026 : 25 ppb par PFAS, 250 ppb somme, "
+            "50 ppm PFAS totaux"
         ),
         "fedrigoni_riciclabilita": (
             "Non recyclable en tant que matériau autocollant à part entière ; la "
-            "recyclabilité doit être évaluée sur l'ensemble du système d'emballage"
+            "recyclabilité doit être évaluée sur l'ensemble du système d'emballage (art. 6(1) PPWR à "
+            "partir du 12/08/2026 ; critères de conception pour le recyclage, art. 6(2), à partir du "
+            "01/01/2030 ou 24 mois après l'acte délégué, Communication C/2026/3084)"
         ),
         "fedrigoni_liner": (
             "Exclu de l'emballage ; non recyclable dans les filières standard papier/plastique "
             "selon les connaissances actuelles du fournisseur"
         ),
         "fedrigoni_metalli": "Cd, Cr(VI), Pb et Hg non intentionnellement ajoutés au-delà des "
-                             "limites applicables",
+                             "limites applicables (art. 5(1) : somme ≤ 100 mg/kg)",
         "fedrigoni_pops": "Non intentionnellement ajoutés (Annexe I Règlement UE 2019/1021)",
     },
 }

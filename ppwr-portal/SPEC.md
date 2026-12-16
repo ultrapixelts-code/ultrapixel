@@ -45,7 +45,9 @@ Peso vernice (g)              = Area etichetta (m²) × 2.8 g/m²   [COSTANTE CO
 
 **Il liner/protezione NON va mai incluso**: si stacca in fase di applicazione e non fa parte dell'imballaggio finale (confermato sia dalla struttura a strati Roll Cover sia dalla dichiarazione Tecnofoil).
 
-**Hotfoil / stampa a caldo**: dal 24/08/2026 il prototipo applica, su richiesta esplicita, una stima volutamente inventata per il solo collaudo: `area × 1,2 g/m² × copertura ipotetica 10%` per ciascuna finitura rilevata. Non è un dato fornitore: il risultato è sempre marcato come DEMO e il PDF riporta banner e filigrana `NON INVIARE AL CLIENTE`. In produzione la stima va sostituita con massa trasferita e copertura grafica validate.
+**Hotfoil / stampa a caldo** (rev. 16/12/2026): nessuna stima. La massa di foil trasferita dipende da copertura grafica e fornitore e non è un dato validato: la riga resta "n.d." e il totale diventa "parziale". La vecchia stima di collaudo (area × 1,2 g/m² × 10%) è stata rimossa perché finiva nel PDF come se fosse un dato reale.
+
+**Materiali con valori di esempio** (`is_example=true`, 60 righe su 70): grammature, tipo, % riciclato e adesivo non vengono stampati. Pesi e totale = "n.d." e una nota avvisa che serve la scheda tecnica del fornitore. Solo la vernice (costante 2,8 g/m²) viene calcolata.
 
 **Screen braille**: resta trattato come **attestazione fornitore** — es. Tecnofoil dichiara che lo strato trasferito ha "spessore micrometrico che non altera la classificazione merceologica dell'imballaggio finale".
 
@@ -56,7 +58,7 @@ Peso vernice (g)              = Area etichetta (m²) × 2.8 g/m²   [COSTANTE CO
 
 ### 3.3 Tabella Materiali — schema e dati raccolti finora
 
-CSV allegato (`materiali_stub.csv`), 69 righe: 60 valori di esempio (2 originali + 58 importati dalle schermate Madiwor del 24/08/2026) e 9 reali (Roll Cover + 8 Fedrigoni). Le schermate mostrano 61 righe su 62 dichiarate: 60 ID univoci leggibili, perché `4-RL1C-08624` compare con due costruzioni diverse. La riga non visibile non è stata inventata.
+CSV allegato (`materiali_stub.csv`), 70 righe: 60 con valori di esempio (non stampati nelle schede) e 10 validati (Roll Cover + 9 Fedrigoni). Le schermate mostrano 61 righe su 62 dichiarate: 60 ID univoci leggibili, perché `4-RL1C-08624` compare con due costruzioni diverse. La riga non visibile non è stata inventata.
 
 Colonne: `id_materiale, materiale_nome, tipo_normalizzato, grammatura_frontale_gmq, pct_riciclato_frontale, grammatura_adesivo_gmq, pct_riciclato_adesivo, adesivo_tipo, is_example, fonte`
 
@@ -68,7 +70,9 @@ Colonne: `id_materiale, materiale_nome, tipo_normalizzato, grammatura_frontale_g
 
 PDF generato con reportlab, layout a sezioni (dimensioni, materiale PPWR, finiture, tabella pesi con colonna "metodo" trasparente su come ogni numero è stato calcolato). Campi senza dato reale mostrati in arancione con nota esplicita "valore di esempio" — mai un numero silenziosamente inventato.
 
-**Disclaimer legale incluso** (da mantenere sempre): la responsabilità di conformità PPWR complessiva è di chi immette l'imballaggio finito sul mercato (i clienti di UltraPixel), non del fornitore del componente etichetta — principio confermato esplicitamente dalla dichiarazione Fedrigoni allegata.
+**Nota legale inclusa in ogni PDF** (da mantenere sempre, rev. 16/12/2026), allineata al Reg. (UE) 2025/40 e alla Comunicazione C/2026/3084: la scheda è informazione del fornitore ai sensi dell'art. 16 per consentire al fabbricante dell'imballaggio finale la valutazione (art. 38); non è la dichiarazione UE di conformità (art. 39), non è un certificato di terza parte, non attesta la riciclabilità dell'imballaggio finale (art. 6). Il fabbricante (di norma chi ordina l'imballaggio e ne decide il progetto) è l'unico responsabile della conformità.
+
+**Blocco dichiarazioni fornitore**: per i materiali Fedrigoni riporta PFAS (art. 5(5): solo imballaggi a contatto con alimenti, dal 12/08/2026; 25 ppb singolo, 250 ppb somma, 50 ppm totali), metalli pesanti (art. 5(1): somma Pb+Cd+Hg+CrVI ≤ 100 mg/kg) e riciclabilità (art. 6(1) dal 12/08/2026; criteri art. 6(2) dal 01/01/2030 o 24 mesi dopo l'atto delegato). Per gli altri materiali ogni riga dice "n.d. — dichiarazione del fornitore non ancora acquisita": l'assenza di dato non va mai letta come conformità.
 
 ## 4. Deploy
 
