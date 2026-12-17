@@ -35,7 +35,8 @@
       "clp-chemical-labels": "etichette-prodotti-chimici-clp",
       "barcode-logistics-labels": "etichette-codici-a-barre-logistica",
       "private-label-labels": "etichette-private-label",
-      "terms": "condizioni"
+      "terms": "condizioni",
+      "ppwr-label-data-sheets": "schede-tecniche-ppwr-etichette"
     },
     "blog": {
       "digital-vs-flexo-label-printing": "stampa-etichette-digitale-o-flexo",
@@ -108,7 +109,8 @@
       "clp-chemical-labels": "etiquettes-produits-chimiques-clp",
       "barcode-logistics-labels": "etiquettes-codes-barres-logistique",
       "private-label-labels": "etiquettes-marque-de-distributeur",
-      "terms": "conditions-de-vente"
+      "terms": "conditions-de-vente",
+      "ppwr-label-data-sheets": "fiches-techniques-ppwr-etiquettes"
     },
     "blog": {
       "digital-vs-flexo-label-printing": "impression-etiquettes-numerique-ou-flexo",
@@ -181,7 +183,8 @@
       "clp-chemical-labels": "clp-etiketten-chemie",
       "barcode-logistics-labels": "barcode-logistik-etiketten",
       "private-label-labels": "etiketten-handelsmarken",
-      "terms": "verkaufsbedingungen"
+      "terms": "verkaufsbedingungen",
+      "ppwr-label-data-sheets": "ppwr-datenblaetter-etiketten"
     },
     "blog": {
       "digital-vs-flexo-label-printing": "digital-oder-flexodruck-etiketten",

@@ -2208,6 +2208,110 @@
         "title": "Labels for private-label products: many versions in one order | UltraPixel",
         "description": "Labels for manufacturers and co-packers producing for several brands: many versions of the same format in one order, artwork changes without plates, consistent colour, from short runs to very large volumes."
       }
+    },
+    {
+      "slug": "ppwr-label-data-sheets",
+      "sector": "industrial",
+      "eyebrow": "For packaging and compliance teams",
+      "h1": "PPWR data sheets for labels: composition, masses and supplier data",
+      "lead": "The EU packaging regulation (PPWR, Regulation (EU) 2025/40) applies from 12 August 2026, and packaging manufacturers and brand owners ask their label suppliers for the composition of every label. UltraPixel prepares a technical sheet for each label type: facestock, adhesive, varnish and foil, with the mass of each per label and the statements published by the material suppliers.",
+      "cap": [
+        "One sheet for each label type: front, back, neck, and so on",
+        "Facestock: material, grammage and recycled content when the supplier declares it",
+        "Adhesive type and its mass per label",
+        "Varnish and hot foil mass per label",
+        "Total mass of the label, with the release liner not counted",
+        "Statements from the material suppliers on substances and recyclability, quoted with their source",
+        "Values that are not available are shown as not available, never replaced by zero",
+        "Sheets in Italian or French"
+      ],
+      "apps": [
+        "Wine, oil and food producers that bottle and pack under their own brand",
+        "Packaging manufacturers collecting component data",
+        "Quality and compliance teams of brand owners",
+        "Procurement teams qualifying label suppliers"
+      ],
+      "mats": [
+        "Papers and films, with data taken from the material supplier's technical sheets",
+        "Adhesive and release liner as listed by the supplier"
+      ],
+      "tech": [
+        "Digital printing",
+        "Hot foil",
+        "Die-cutting"
+      ],
+      "faq": [
+        [
+          "What is the PPWR?",
+          "The EU Packaging and Packaging Waste Regulation, Regulation (EU) 2025/40. It applies from 12 August 2026 and covers, among other things, substances in packaging, recyclability and labelling."
+        ],
+        [
+          "What data does the label sheet contain?",
+          "The materials in the label (facestock, adhesive, varnish, hot foil), the mass of each per label, the total mass without the release liner, the recycled content when the supplier declares it, and the supplier statements on substances and recyclability with their source."
+        ],
+        [
+          "Where do the values come from?",
+          "From the technical sheets and compliance statements published by the material suppliers. Masses are worked out from the label area and the supplier's grammage."
+        ],
+        [
+          "What if the supplier does not publish a value?",
+          "The sheet shows it as not available. Where UltraPixel estimates a value, such as the typical adhesive weight or the hot foil, the sheet says it is an UltraPixel estimate and not supplier data."
+        ],
+        [
+          "Is the release liner included in the mass?",
+          "No. The liner stays on the roll and is removed when the label is applied, so the label mass does not include it."
+        ],
+        [
+          "Is the sheet a certificate or a declaration of conformity?",
+          "No. It is technical information about the label. Conformity and recyclability are assessed on the whole packaging, so the declaration belongs to whoever places the packaging on the market. We supply the label data it needs."
+        ],
+        [
+          "Which labels can you issue a sheet for?",
+          "For labels produced by UltraPixel on materials whose supplier data we hold. If a material is not covered yet, we tell you which value is missing and ask the supplier for it."
+        ],
+        [
+          "In which languages are the sheets?",
+          "Italian and French."
+        ],
+        [
+          "How do I get the sheets for my labels?",
+          "Send us the label codes or the product list and we reply with one sheet per label type."
+        ]
+      ],
+      "shots": [
+        [
+          "L-35",
+          "Finished rolls",
+          "c-rolls.webp",
+          ""
+        ],
+        [
+          "L-36",
+          "Production floor",
+          "c-press-line.webp",
+          ""
+        ]
+      ],
+      "links": [
+        [
+          "Industrial label supply",
+          "industrial-label-supply/"
+        ],
+        [
+          "PPWR and labels: what the regulation means for labels",
+          "blog/ppwr-and-labels/"
+        ],
+        [
+          "Sustainability",
+          "sustainability/"
+        ]
+      ],
+      "cta": "quote",
+      "macro": "c-press-line.webp",
+      "meta": {
+        "title": "PPWR data sheets for labels: composition and masses | UltraPixel",
+        "description": "Technical sheets for self-adhesive labels under the EU packaging regulation (PPWR): materials, adhesive, varnish and foil, mass per label and supplier statements, one sheet for each label type."
+      }
     }
   ],
   "work": {

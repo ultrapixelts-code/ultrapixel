@@ -344,7 +344,7 @@ def shell_ml(C, P, path, meta, body, extra_head="", extra_foot="", cls="", langs
         f'<a href="{e(wa_url(C))}" target="_blank" rel="noopener">WhatsApp</a>' if s.get("whatsapp") else "",
         f'<a href="{e(s["linkedin"])}" rel="noopener">LinkedIn</a>' if s["linkedin"] else "", f'<a href="{e(s["instagram"])}" rel="noopener">Instagram</a>' if s["instagram"] else "") if x)
     secs = "".join(f'<li><a href="{P}{x["slug"]}/">{e(x["title"])}</a></li>' for x in C["sectors"])
-    B2B = ("industrial-label-supply", "clp-chemical-labels", "variable-data-labels", "multilayer-booklet-labels", "barcode-logistics-labels", "private-label-labels", "blank-labels-rolls")   # pages for industrial buyers, linked from every page
+    B2B = ("industrial-label-supply", "clp-chemical-labels", "variable-data-labels", "multilayer-booklet-labels", "barcode-logistics-labels", "private-label-labels", "blank-labels-rolls", "ppwr-label-data-sheets")   # pages for industrial buyers, linked from every page
     ld = {x["slug"]: x for x in C["landings"]}
     ind = "".join(f'<li><a href="{P}{k}/">{e(ld[k]["h1"])}</a></li>' for k in B2B if k in ld)
     settings_link = f' / <a href="{P}cookies/#settings" data-ck="open">{e(C["consent"]["settings"])}</a>' if tracking(C) else ""
