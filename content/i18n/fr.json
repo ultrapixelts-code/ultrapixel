@@ -1264,5 +1264,17 @@
   "Italian and French.": "En italien et en français.",
   "How do I get the sheets for my labels?": "Comment obtenir les fiches pour mes étiquettes ?",
   "Send us the label codes or the product list and we reply with one sheet per label type.": "Envoyez-nous les codes des étiquettes ou la liste des produits et nous répondons avec une fiche par type d'étiquette.",
-  "PPWR and labels: what the regulation means for labels": "PPWR et étiquettes : ce que change le règlement"
+  "PPWR and labels: what the regulation means for labels": "PPWR et étiquettes : ce que change le règlement",
+  "Generate the sheet": "Générer la fiche",
+  "Upload the label's SKU sheet and download the PPWR sheet": "Téléversez la fiche SKU de l'étiquette et téléchargez la fiche PPWR",
+  "Upload the PDF sheet that UltraPixel issued for your label (the SKU sheet). The system reads the material code, looks up the supplier data and prepares the PPWR sheet as a PDF, in the language of the sheet you uploaded.": "Téléversez le PDF de la fiche qu'UltraPixel a établie pour votre étiquette (la fiche SKU). Le système lit le code du matériau, recherche les données du fournisseur et prépare la fiche PPWR en PDF, dans la langue de la fiche téléversée.",
+  "PDF of the SKU sheet": "PDF de la fiche SKU",
+  "PDF, up to 10 MB.": "PDF, jusqu'à 10 Mo.",
+  "Generate the PPWR sheet": "Générer la fiche PPWR",
+  "Generating the sheet… the first request can take up to a minute.": "Génération en cours… la première requête peut prendre jusqu'à une minute.",
+  "Done: the PPWR sheet has been downloaded.": "Terminé : la fiche PPWR a été téléchargée.",
+  "The request could not be completed. Try again or write to info@ultrapixel.it.": "La requête n'a pas pu aboutir. Réessayez ou écrivez à info@ultrapixel.it.",
+  "Choose a PDF first.": "Choisissez d'abord un PDF.",
+  "The file is larger than 10 MB: send it to info@ultrapixel.it.": "Le fichier dépasse 10 Mo : envoyez-le à info@ultrapixel.it.",
+  "The file is used only to prepare the sheet and is not stored. Values not published by the material supplier are shown as not available; UltraPixel estimates are marked as such.": "Le fichier sert uniquement à préparer la fiche et n'est pas archivé. Les valeurs non publiées par le fournisseur du matériau sont indiquées comme non disponibles ; les estimations d'UltraPixel sont signalées comme telles."
 }

@@ -1263,5 +1263,17 @@
   "Italian and French.": "Auf Italienisch und Französisch.",
   "How do I get the sheets for my labels?": "Wie erhalte ich die Datenblätter für meine Etiketten?",
   "Send us the label codes or the product list and we reply with one sheet per label type.": "Senden Sie uns die Etikettencodes oder die Produktliste, und wir antworten mit einem Datenblatt je Etikettentyp.",
-  "PPWR and labels: what the regulation means for labels": "PPWR und Etiketten: was die Verordnung ändert"
+  "PPWR and labels: what the regulation means for labels": "PPWR und Etiketten: was die Verordnung ändert",
+  "Generate the sheet": "Datenblatt erstellen",
+  "Upload the label's SKU sheet and download the PPWR sheet": "Laden Sie das SKU-Blatt des Etiketts hoch und laden Sie das PPWR-Datenblatt herunter",
+  "Upload the PDF sheet that UltraPixel issued for your label (the SKU sheet). The system reads the material code, looks up the supplier data and prepares the PPWR sheet as a PDF, in the language of the sheet you uploaded.": "Laden Sie das PDF-Blatt hoch, das UltraPixel für Ihr Etikett ausgestellt hat (das SKU-Blatt). Das System liest den Materialcode, sucht die Lieferantendaten und erstellt das PPWR-Datenblatt als PDF, in der Sprache des hochgeladenen Blatts.",
+  "PDF of the SKU sheet": "PDF des SKU-Blatts",
+  "PDF, up to 10 MB.": "PDF, bis zu 10 MB.",
+  "Generate the PPWR sheet": "PPWR-Datenblatt erstellen",
+  "Generating the sheet… the first request can take up to a minute.": "Das Datenblatt wird erstellt… die erste Anfrage kann bis zu einer Minute dauern.",
+  "Done: the PPWR sheet has been downloaded.": "Fertig: Das PPWR-Datenblatt wurde heruntergeladen.",
+  "The request could not be completed. Try again or write to info@ultrapixel.it.": "Die Anfrage konnte nicht abgeschlossen werden. Versuchen Sie es erneut oder schreiben Sie an info@ultrapixel.it.",
+  "Choose a PDF first.": "Wählen Sie zuerst eine PDF-Datei.",
+  "The file is larger than 10 MB: send it to info@ultrapixel.it.": "Die Datei ist größer als 10 MB: Senden Sie sie an info@ultrapixel.it.",
+  "The file is used only to prepare the sheet and is not stored. Values not published by the material supplier are shown as not available; UltraPixel estimates are marked as such.": "Die Datei dient nur zur Erstellung des Datenblatts und wird nicht gespeichert. Vom Materiallieferanten nicht veröffentlichte Werte werden als nicht verfügbar ausgewiesen; Schätzungen von UltraPixel sind als solche gekennzeichnet."
 }

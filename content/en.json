@@ -2306,6 +2306,21 @@
           "sustainability/"
         ]
       ],
+      "tool": {
+        "eyebrow": "Generate the sheet",
+        "h2": "Upload the label's SKU sheet and download the PPWR sheet",
+        "lead": "Upload the PDF sheet that UltraPixel issued for your label (the SKU sheet). The system reads the material code, looks up the supplier data and prepares the PPWR sheet as a PDF, in the language of the sheet you uploaded.",
+        "pick": "PDF of the SKU sheet",
+        "hint": "PDF, up to 10 MB.",
+        "button": "Generate the PPWR sheet",
+        "busy": "Generating the sheet… the first request can take up to a minute.",
+        "ok": "Done: the PPWR sheet has been downloaded.",
+        "conn": "The request could not be completed. Try again or write to info@ultrapixel.it.",
+        "nofile": "Choose a PDF first.",
+        "big": "The file is larger than 10 MB: send it to info@ultrapixel.it.",
+        "note": "The file is used only to prepare the sheet and is not stored. Values not published by the material supplier are shown as not available; UltraPixel estimates are marked as such.",
+        "endpoint": "https://ultrapixel-ppwr-portale.onrender.com/genera"
+      },
       "cta": "quote",
       "macro": "c-press-line.webp",
       "meta": {

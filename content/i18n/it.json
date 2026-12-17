@@ -1284,5 +1284,17 @@
   "Italian and French.": "In italiano e in francese.",
   "How do I get the sheets for my labels?": "Come ottengo le schede per le mie etichette?",
   "Send us the label codes or the product list and we reply with one sheet per label type.": "Mandaci i codici delle etichette o l'elenco dei prodotti e rispondiamo con una scheda per ogni tipo di etichetta.",
-  "PPWR and labels: what the regulation means for labels": "PPWR ed etichette: cosa cambia con il regolamento"
+  "PPWR and labels: what the regulation means for labels": "PPWR ed etichette: cosa cambia con il regolamento",
+  "Generate the sheet": "Genera la scheda",
+  "Upload the label's SKU sheet and download the PPWR sheet": "Carica la scheda SKU dell'etichetta e scarica la scheda PPWR",
+  "Upload the PDF sheet that UltraPixel issued for your label (the SKU sheet). The system reads the material code, looks up the supplier data and prepares the PPWR sheet as a PDF, in the language of the sheet you uploaded.": "Carica il PDF della scheda che UltraPixel ha emesso per la tua etichetta (la scheda SKU). Il sistema legge il codice del materiale, cerca i dati del fornitore e prepara la scheda PPWR in PDF, nella lingua della scheda caricata.",
+  "PDF of the SKU sheet": "PDF della scheda SKU",
+  "PDF, up to 10 MB.": "PDF, fino a 10 MB.",
+  "Generate the PPWR sheet": "Genera la scheda PPWR",
+  "Generating the sheet… the first request can take up to a minute.": "Generazione in corso… la prima richiesta può richiedere fino a un minuto.",
+  "Done: the PPWR sheet has been downloaded.": "Fatto: la scheda PPWR è stata scaricata.",
+  "The request could not be completed. Try again or write to info@ultrapixel.it.": "Non è stato possibile completare la richiesta. Riprova o scrivi a info@ultrapixel.it.",
+  "Choose a PDF first.": "Scegli prima un PDF.",
+  "The file is larger than 10 MB: send it to info@ultrapixel.it.": "Il file supera i 10 MB: mandacelo a info@ultrapixel.it.",
+  "The file is used only to prepare the sheet and is not stored. Values not published by the material supplier are shown as not available; UltraPixel estimates are marked as such.": "Il file serve solo a preparare la scheda e non viene archiviato. I valori non pubblicati dal fornitore del materiale sono indicati come non disponibili; le stime UltraPixel sono indicate come tali."
 }

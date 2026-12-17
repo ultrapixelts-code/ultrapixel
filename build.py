@@ -663,6 +663,21 @@ def sector_ml(C, P, x, n):
     return shell_ml(C, P, f'{P}{x["slug"]}/', x["meta"], body, extra_head=faq_ld(d["faq"]), cls=f'phys-{x["key"]}', sector=x["key"])
 
 
+def ppwr_tool(C, x):
+    """Upload form of the PPWR landing: posts the label's sheet PDF to the portal on Render and downloads the PPWR sheet (assets/ppwr.js)."""
+    t = x.get("tool")
+    if not t:
+        return ""
+    attrs = " ".join(f'data-{k}="{e(t[k])}"' for k in ("busy", "ok", "conn", "nofile", "big"))
+    return (f'<section class="sec ppwr-tool" id="ppwr-tool"><span class="mi">{e(t["eyebrow"])}</span><h2 class="h2" style="margin:14px 0 22px;font-size:clamp(30px,3.8vw,60px);max-width:22ch">{e(t["h2"])}</h2><p class="lead">{e(t["lead"])}</p>'
+            f'<form class="form" id="ppwr-form" data-endpoint="{e(t["endpoint"])}" data-lang="{"fr" if C["lang"] == "fr" else "it"}" {attrs} novalidate style="margin-top:34px;max-width:760px">'
+            f'<label class="full">{e(t["pick"])}<input id="ppwr-file" name="scheda" type="file" accept="application/pdf,.pdf" required><small class="mi dim">{e(t["hint"])}</small></label>'
+            f'<div class="full"><button class="cta pill" type="submit">{e(t["button"])} ↗</button></div>'
+            f'<p class="form-msg mi" id="ppwr-msg" role="status" aria-live="polite" hidden></p></form>'
+            f'<p class="mi dim" style="margin-top:26px;max-width:70ch">{e(t["note"])}</p></section><hr class="spl">'
+            f'<script src="/assets/ppwr.js" defer></script>')
+
+
 def landing_ml(C, P, x):
     ui = C["ui"]; sec = next(s for s in C["sectors"] if s["key"] == x["sector"])
     media = (f'<figure class="lmedia" data-light><img src="/assets/{e(x["macro"])}" alt="" loading="lazy" width="1400" height="1050" data-par></figure>'
@@ -672,6 +687,7 @@ def landing_ml(C, P, x):
     col = lambda t, items: f'<div><span class="mi">{e(t)}</span><ul class="rows">{"".join(f"<li>{e(i)}</li>" for i in items)}</ul></div>'
     body = (f'<section class="lhero"><div class="say"><span class="mi">{e(x.get("eyebrow") or sec["title"])} / {e(ui["answer"])}</span><h1 class="h2">{e(x["h1"])}</h1><p class="lead">{e(x["lead"])}</p><div class="ctas">{cta}</div></div>'
             f'<div class="med">{media}</div><div class="motif" aria-hidden="true"></div></section><hr class="spl">'
+            + ppwr_tool(C, x) +
             f'<section class="sec w"><div class="tri">{col(ui["capability"], x["cap"])}{col(ui["applications"], x["apps"])}{col(ui["materials"], x["mats"])}</div>'
             f'<div style="margin-top:clamp(34px,5vw,70px)"><span class="mi">{e(ui["technologies"])}</span>{tech_links(C, P, x["tech"])}</div></section><hr class="spl">'
             f'<section class="sec">{top(ui["questions"], C["wine"]["faq"]["h2"])}{faq_block(C, x["faq"])}</section><hr class="spl">'
