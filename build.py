@@ -670,7 +670,7 @@ def ppwr_tool(C, x):
         return ""
     attrs = " ".join(f'data-{k}="{e(t[k])}"' for k in ("busy", "ok", "conn", "nofile", "big"))
     return (f'<section class="sec ppwr-tool" id="ppwr-tool"><span class="mi">{e(t["eyebrow"])}</span><h2 class="h2" style="margin:14px 0 22px;font-size:clamp(30px,3.8vw,60px);max-width:22ch">{e(t["h2"])}</h2><p class="lead">{e(t["lead"])}</p>'
-            f'<form class="form" id="ppwr-form" data-endpoint="{e(t["endpoint"])}" data-lang="{"fr" if C["lang"] == "fr" else "it"}" {attrs} novalidate style="margin-top:34px;max-width:760px">'
+            f'<form class="form" id="ppwr-form" data-lang="{"fr" if C["lang"] == "fr" else "it"}" {attrs} novalidate style="margin-top:34px;max-width:760px">'
             f'<label class="full">{e(t["pick"])}<input id="ppwr-file" name="scheda" type="file" accept="application/pdf,.pdf" required><small class="mi dim">{e(t["hint"])}</small></label>'
             f'<div class="full"><button class="cta pill" type="submit">{e(t["button"])} ↗</button></div>'
             f'<p class="form-msg mi" id="ppwr-msg" role="status" aria-live="polite" hidden></p></form>'

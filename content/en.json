@@ -2318,8 +2318,7 @@
         "conn": "The request could not be completed. Try again or write to info@ultrapixel.it.",
         "nofile": "Choose a PDF first.",
         "big": "The file is larger than 10 MB: send it to info@ultrapixel.it.",
-        "note": "The file is used only to prepare the sheet and is not stored. Values not published by the material supplier are shown as not available; UltraPixel estimates are marked as such.",
-        "endpoint": "https://ultrapixel-ppwr-portale.onrender.com/genera"
+        "note": "The file is used only to prepare the sheet and is not stored. Values not published by the material supplier are shown as not available; UltraPixel estimates are marked as such."
       },
       "cta": "quote",
       "macro": "c-press-line.webp",
