@@ -2,37 +2,38 @@
 <html lang="{{ strings.html_lang }}">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="{{ strings.meta_description }}">
+  <meta name="robots" content="noindex">
   <title>{{ strings.page_title }}</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='site/favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='site/fonts.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='site/ml.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='portal.css') }}">
   <script>window.PPWR_I18N = {{ strings | tojson }};</script>
   <script src="{{ url_for('static', filename='app.js') }}" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="{{ url_for('index') }}" aria-label="{{ strings.brand_aria }}">
-      <span class="brand-logo-frame" aria-hidden="true">
-        <img class="brand-logo" src="{{ url_for('static', filename='ultrapixel-logo.png') }}" alt="">
-      </span>
-    </a>
-    <div class="header-right">
-      <span class="product-name">{{ strings.product_name }}</span>
-      <nav class="lang-switch" aria-label="{{ strings.lang_switch_label }}">
-        <a href="{{ url_for('index', lang='it') }}" class="{{ 'is-active' if lang == 'it' else '' }}" aria-current="{{ 'true' if lang == 'it' else 'false' }}">IT</a>
-        <a href="{{ url_for('index', lang='fr') }}" class="{{ 'is-active' if lang == 'fr' else '' }}" aria-current="{{ 'true' if lang == 'fr' else 'false' }}">FR</a>
+  <header class="ppwr-head">
+    <a class="logo" href="{{ url_for('index') }}" aria-label="{{ strings.brand_aria }}"><img src="{{ url_for('static', filename='site/logo.png') }}" alt="UltraPixel" width="370" height="133"></a>
+    <div class="right">
+      <span class="pn">{{ strings.product_name }}</span>
+      <nav class="lsw" aria-label="{{ strings.lang_switch_label }}">
+        <a href="{{ url_for('index', lang='it') }}" hreflang="it" lang="it" {% if lang == 'it' %}aria-current="true"{% endif %}>IT</a>
+        <a href="{{ url_for('index', lang='fr') }}" hreflang="fr" lang="fr" {% if lang == 'fr' %}aria-current="true"{% endif %}>FR</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="workspace" aria-labelledby="page-title">
-      <div class="intro">
-        <p class="eyebrow">{{ strings.eyebrow }}</p>
-        <h1 id="page-title">{{ strings.heading }}</h1>
-        <p class="lead">{{ strings.lead }}</p>
-      </div>
+    <section class="phead ppwr-intro" aria-labelledby="page-title">
+      <span class="mi">{{ strings.eyebrow }}</span>
+      <h1 id="page-title" class="h2">{{ strings.heading }}</h1>
+      <p class="lead">{{ strings.lead }}</p>
+    </section>
+    <hr class="spl">
 
+    <section class="sec w ppwr">
       {% if error %}
       <div class="alert alert-error" role="alert" data-server-error>
         <span class="alert-icon" aria-hidden="true">!</span>
@@ -62,24 +63,25 @@
           <span id="file-name" class="file-name">{{ strings.drop_hint }}</span>
         </label>
 
-        <button id="submit-button" class="primary-button" type="submit">
-          <span class="button-label">{{ strings.submit_label }}</span>
+        <button id="submit-button" class="cta pill primary-button" type="submit">
+          <span class="button-label">{{ strings.submit_label }} ↗</span>
           <span class="button-loading" hidden>{{ strings.submit_loading }}</span>
         </button>
       </form>
 
       <div class="process-notes" aria-label="{{ strings.process_notes_aria }}">
-        <div><span>1</span><p><strong>{{ strings.step1 }}</strong> {{ strings.step1_rest }}</p></div>
-        <div><span>2</span><p><strong>{{ strings.step2 }}</strong> {{ strings.step2_rest }}</p></div>
-        <div><span>3</span><p><strong>{{ strings.step3 }}</strong> {{ strings.step3_rest }}</p></div>
+        <div><span>01</span><p><strong>{{ strings.step1 }}</strong> {{ strings.step1_rest }}</p></div>
+        <div><span>02</span><p><strong>{{ strings.step2 }}</strong> {{ strings.step2_rest }}</p></div>
+        <div><span>03</span><p><strong>{{ strings.step3 }}</strong> {{ strings.step3_rest }}</p></div>
       </div>
 
       <p class="privacy-note">{{ strings.privacy_note }}</p>
     </section>
   </main>
 
-  <footer>
-    <span>{{ strings.footer_brand }}</span>
+  <footer class="ftr2">
+    <img class="flogo" src="{{ url_for('static', filename='site/logo.png') }}" alt="UltraPixel" width="370" height="133" loading="lazy">
+    <p class="mi dim legal">© UltraPixel Srl / Via J. Ressel 3, 34018 San Dorligo della Valle (TS), Italy / <a href="mailto:info@ultrapixel.it">info@ultrapixel.it</a> / <a href="tel:+39040817222">+39 040 817222</a></p>
   </footer>
 </body>
 </html>
