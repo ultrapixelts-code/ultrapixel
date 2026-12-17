@@ -76,6 +76,29 @@ def create_app(test_config=None):
             strings=i18n.UI[ui_lang],
         ), status
 
+    ALLOWED_ORIGINS = {
+        "https://ultrapixel.it", "https://www.ultrapixel.it",
+        "https://ultrapixel.fr", "https://www.ultrapixel.fr",
+    }
+
+    @app.before_request
+    def cors_preflight():
+        # Le pagine PPWR di ultrapixel.it / .fr inviano la scheda a /genera da un altro dominio.
+        if request.method == "OPTIONS" and request.path == "/genera":
+            return app.make_response(("", 204))
+
+    @app.after_request
+    def add_cors_headers(response):
+        origin = request.headers.get("Origin")
+        if origin in ALLOWED_ORIGINS and request.path == "/genera":
+            response.headers["Access-Control-Allow-Origin"] = origin
+            response.headers["Access-Control-Allow-Methods"] = "POST, OPTIONS"
+            response.headers["Access-Control-Allow-Headers"] = "Accept"
+            response.headers["Access-Control-Expose-Headers"] = "Content-Disposition"
+            response.headers["Access-Control-Max-Age"] = "600"
+            response.headers["Vary"] = "Origin"
+        return response
+
     @app.after_request
     def add_security_headers(response):
         response.headers["Cache-Control"] = "no-store"
